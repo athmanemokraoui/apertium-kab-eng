@@ -231,11 +231,12 @@ clean-local:
 ## Test
 ###############################################################################
 
+
 test: all
-	echo "house" | apertium -d . -f line kab-eng | tee .test-mt
+	echo "axxam" | apertium -d . kab-eng > .test-mt
 	@echo "house" > .test-ref
 	@diff .test-ref .test-mt
-	echo "house" | apertium -d . -f line eng-kab | tee .test-mt
-	@echo "house" > .test-ref
+	echo "house" | apertium -d . eng-kab > .test-mt
+	@echo "axxam" > .test-ref
 	@diff .test-ref .test-mt
-	@rm .test-ref .test-mt
+	@rm -f .test-ref .test-mt
