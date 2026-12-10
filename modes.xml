@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<modes>
+
+  <!-- kab → eng -->
+
+  <mode name="kab-eng" install="yes" gendebug="yes">
+    <pipeline>
+
+      <program name="lt-proc -w">
+        <file name="kab-eng.automorf.bin"/>
+      </program>
+
+
+      <program name="cg-proc -w">
+        <file name="kab-eng.rlx.bin"/>
+      </program>
+      <program name="apertium-tagger -g $2">
+        <file name="kab-eng.prob"/>
+      </program>
+      <program name="apertium-pretransfer"/>
+      <program name="lt-proc -b">
+        <file name="kab-eng.autobil.bin"/>
+      </program>
+      <program name="lrx-proc -m">
+        <file name="kab-eng.autolex.bin"/>
+      </program>
+
+      <program name="apertium-transfer -b">
+        <file name="apertium-kab-eng.kab-eng.t1x"/>
+        <file name="kab-eng.t1x.bin"/>
+      </program>
+      <program name="apertium-interchunk">
+        <file name="apertium-kab-eng.kab-eng.t2x"/>
+        <file name="kab-eng.t2x.bin"/>
+      </program>
+      <program name="apertium-postchunk">
+        <file name="apertium-kab-eng.kab-eng.t3x"/>
+        <file name="kab-eng.t3x.bin"/>
+      </program>
+
+      <program name="lt-proc $1">
+        <file name="kab-eng.autogen.bin"/>
+      </program>
+      <program name="lt-proc -p">
+        <file name="kab-eng.autopgen.bin"/>
+      </program>
+    </pipeline>
+  </mode>
+
+  <!-- eng → kab -->
+
+  <mode name="eng-kab" install="yes" gendebug="yes">
+    <pipeline>
+
+      <program name="lt-proc -w">
+        <file name="eng-kab.automorf.bin"/>
+      </program>
+
+
+      <program name="cg-proc -w">
+        <file name="eng-kab.rlx.bin"/>
+      </program>
+      <program name="apertium-tagger -g $2">
+        <file name="eng-kab.prob"/>
+      </program>
+
+      <program name="apertium-pretransfer"/>
+      <program name="lt-proc -b">
+        <file name="eng-kab.autobil.bin"/>
+      </program>
+      <program name="lrx-proc -m">
+        <file name="eng-kab.autolex.bin"/>
+      </program>
+
+      <program name="apertium-transfer -b">
+        <file name="apertium-kab-eng.eng-kab.t1x"/>
+        <file name="eng-kab.t1x.bin"/>
+      </program>
+      <program name="apertium-interchunk">
+        <file name="apertium-kab-eng.eng-kab.t2x"/>
+        <file name="eng-kab.t2x.bin"/>
+      </program>
+      <program name="apertium-postchunk">
+        <file name="apertium-kab-eng.eng-kab.t3x"/>
+        <file name="eng-kab.t3x.bin"/>
+      </program>
+
+      <program name="lt-proc $1">
+        <file name="eng-kab.autogen.bin"/>
+      </program>
+      <program name="lt-proc -p">
+        <file name="eng-kab.autopgen.bin"/>
+      </program>
+    </pipeline>
+  </mode>
+</modes>
+
