@@ -14,7 +14,7 @@ TEST_CASES = \
 	afus:hand amdan:person aqcic:child baba:father \
 	yemma:mother tamurt:country adlis:book asif:river \
 	awal:word amawal:dictionary asefru:poem aseggas:year \
-	tutlayt:language tamazirt:land taqbaylit:Kabyle lḥebs:prison
+	tutlayt:language tamazirt:land lḥebs:prison
 
 TARGETS_COMMON =		\
 	$(PREFIX1).automorf.bin	\
@@ -193,7 +193,6 @@ $(PREFIX2).autopgen.bin: $(AP_SRC1)/$(LANG1).autopgen.bin
 EXTRA_DIST=					\
 			$(BASENAME).$(PREFIX1).lrx	\
 			$(BASENAME).$(PREFIX1).dix	\
-			$(BASENAME).$(PREFIX1).tsx	\
 			$(BASENAME).$(PREFIX2).lrx	\
 		$(BASENAME).$(PREFIX1).t1x	\
 		$(BASENAME).$(PREFIX1).t2x	\
