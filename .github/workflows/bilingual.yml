@@ -7,8 +7,34 @@ on:
   pull_request:
 
 jobs:
-  call-workflow:
-    uses: apertium/github-actions/.github/workflows/bilingual-build.yml@master
-    with:
-      lang1: apertium-kab
-      lang2: apertium-eng
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          wget https://apertium.projectjj.com/apt/install-nightly.sh -O - | sudo bash
+          sudo apt-get install -qfy apertium-all-dev python3
+      - name: Checkout apertium-kab
+        uses: actions/checkout@v4
+        with:
+          repository: athmanemokraoui/apertium-kab
+          path: tmp-lang/apertium-kab
+      - name: Checkout apertium-eng
+        uses: actions/checkout@v4
+        with:
+          repository: apertium/apertium-eng
+          path: tmp-lang/apertium-eng
+      - name: Configure monolinguals
+        run: |
+          (cd tmp-lang/apertium-kab && ./autogen.sh)
+          (cd tmp-lang/apertium-eng && ./autogen.sh)
+      - name: Build
+        run: |
+          ./autogen.sh --with-lang1=tmp-lang/apertium-kab --with-lang2=tmp-lang/apertium-eng
+          make -j2 langs
+      - name: Test
+        run: make test
+      - name: Install
+        run: sudo make install
