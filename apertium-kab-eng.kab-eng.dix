@@ -118,6 +118,9 @@
       <e><p><l>taqbaylit<s n="n"/><s n="f"/></l><r>Kabyle<s n="n"/></r></p></e>
       <e><p><l>lḥebs<s n="n"/><s n="m"/></l><r>prison<s n="n"/></r></p></e>
 
+      <e><p><l>ini<s n="vblex"/></l><r>say<s n="vblex"/></r></p></e>
+      <e><p><l>ni<s n="vblex"/></l><r>be threaded<s n="vblex"/></r></p></e>
+
       <e><re>[.\?;:!…¿¶]</re><p><l><s n="sent"/></l><r><s n="sent"/></r></p></e>
       <e><re>,</re>          <p><l><s n="cm"/></l>  <r><s n="cm"/></r></p></e>
    </section>
