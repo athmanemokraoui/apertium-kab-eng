@@ -9,6 +9,13 @@ PREFIX2=$(LANG2)-$(LANG1)
 
 BASENAME=apertium-$(PREFIX1)
 
+TEST_CASES = \
+	axxam|house argaz|man tameṭṭut|woman abrid|road \
+	afus|hand amdan|person aqcic|child baba|father \
+	yemma|mother tamurt|country adlis|book asif|river \
+	awal|word amawal|dictionary asefru|poem aseggas|year \
+	tutlayt|language tamazirt|land taqbaylit|Kabyle lḥebs|prison
+
 TARGETS_COMMON =		\
 	$(PREFIX1).automorf.bin	\
 	$(PREFIX1).prob		\
@@ -184,9 +191,10 @@ $(PREFIX2).autopgen.bin: $(AP_SRC1)/$(LANG1).autopgen.bin
 ###############################################################################
 
 EXTRA_DIST=					\
-		$(BASENAME).$(PREFIX1).lrx	\
-		$(BASENAME).$(PREFIX1).dix	\
-		$(BASENAME).$(PREFIX2).lrx	\
+			$(BASENAME).$(PREFIX1).lrx	\
+			$(BASENAME).$(PREFIX1).dix	\
+			$(BASENAME).$(PREFIX1).tsx	\
+			$(BASENAME).$(PREFIX2).lrx	\
 		$(BASENAME).$(PREFIX1).t1x	\
 		$(BASENAME).$(PREFIX1).t2x	\
 		$(BASENAME).$(PREFIX1).t3x	\
@@ -233,10 +241,13 @@ clean-local:
 
 
 test: all
-	echo "axxam" | apertium -d . kab-eng > .test-mt
-	@echo "house" > .test-ref
-	@diff .test-ref .test-mt
-	echo "house" | apertium -d . eng-kab > .test-mt
-	@echo "axxam" > .test-ref
-	@diff .test-ref .test-mt
+	@set -e; for pair in $(TEST_CASES); do \
+		kab=$${pair%|*}; eng=$${pair#*|}; \
+		printf '%s\n' "$${kab}" | apertium -d . kab-eng > .test-mt; \
+		printf '%s\n' "$${eng}" > .test-ref; \
+		diff .test-ref .test-mt; \
+		printf '%s\n' "$${eng}" | apertium -d . eng-kab > .test-mt; \
+		printf '%s\n' "$${kab}" > .test-ref; \
+		diff .test-ref .test-mt; \
+	done
 	@rm -f .test-ref .test-mt
