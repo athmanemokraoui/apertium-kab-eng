@@ -97,26 +97,26 @@
 
    <section id="main" type="standard">
       <!-- Define entries within <e> here. -->
-      <e><p><l>axxam<s n="n"/><s n="m"/><s n="sg"/></l><r>house<s n="n"/><s n="sg"/></r></p></e>
-      <e><p><l>argaz<s n="n"/><s n="m"/><s n="sg"/></l><r>man<s n="n"/><s n="sg"/></r></p></e>
-      <e><p><l>tameṭṭut<s n="n"/><s n="f"/><s n="sg"/></l><r>woman<s n="n"/><s n="sg"/></r></p></e>
-      <e><p><l>abrid<s n="n"/><s n="m"/><s n="sg"/></l><r>road<s n="n"/><s n="sg"/></r></p></e>
-      <e><p><l>afus<s n="n"/><s n="m"/><s n="sg"/></l><r>hand<s n="n"/><s n="sg"/></r></p></e>
-      <e><p><l>amdan<s n="n"/><s n="m"/><s n="sg"/></l><r>person<s n="n"/><s n="sg"/></r></p></e>
-      <e><p><l>aqcic<s n="n"/><s n="m"/><s n="sg"/></l><r>child<s n="n"/><s n="sg"/></r></p></e>
-      <e><p><l>baba<s n="n"/><s n="m"/><s n="sg"/></l><r>father<s n="n"/><s n="sg"/></r></p></e>
-      <e><p><l>yemma<s n="n"/><s n="f"/><s n="sg"/></l><r>mother<s n="n"/><s n="sg"/></r></p></e>
-      <e><p><l>tamurt<s n="n"/><s n="f"/><s n="sg"/></l><r>country<s n="n"/><s n="sg"/></r></p></e>
-      <e><p><l>adlis<s n="n"/><s n="m"/><s n="sg"/></l><r>book<s n="n"/><s n="sg"/></r></p></e>
-      <e><p><l>asif<s n="n"/><s n="m"/><s n="sg"/></l><r>river<s n="n"/><s n="sg"/></r></p></e>
-      <e><p><l>awal<s n="n"/><s n="m"/><s n="sg"/></l><r>word<s n="n"/><s n="sg"/></r></p></e>
-      <e><p><l>amawal<s n="n"/><s n="m"/><s n="sg"/></l><r>dictionary<s n="n"/><s n="sg"/></r></p></e>
-      <e><p><l>asefru<s n="n"/><s n="m"/><s n="sg"/></l><r>poem<s n="n"/><s n="sg"/></r></p></e>
-      <e><p><l>aseggas<s n="n"/><s n="m"/><s n="sg"/></l><r>year<s n="n"/><s n="sg"/></r></p></e>
-      <e><p><l>tutlayt<s n="n"/><s n="f"/><s n="sg"/></l><r>language<s n="n"/><s n="sg"/></r></p></e>
-      <e><p><l>tamazirt<s n="n"/><s n="f"/><s n="sg"/></l><r>land<s n="n"/><s n="sg"/></r></p></e>
-      <e><p><l>taqbaylit<s n="n"/><s n="f"/><s n="sg"/></l><r>Kabyle<s n="n"/><s n="sg"/></r></p></e>
-      <e><p><l>lḥebs<s n="n"/><s n="m"/><s n="sg"/></l><r>prison<s n="n"/><s n="sg"/></r></p></e>
+      <e><p><l>axxam<s n="n"/><s n="m"/></l><r>house<s n="n"/></r></p></e>
+      <e><p><l>argaz<s n="n"/><s n="m"/></l><r>man<s n="n"/></r></p></e>
+      <e><p><l>tameṭṭut<s n="n"/><s n="f"/></l><r>woman<s n="n"/></r></p></e>
+      <e><p><l>abrid<s n="n"/><s n="m"/></l><r>road<s n="n"/></r></p></e>
+      <e><p><l>afus<s n="n"/><s n="m"/></l><r>hand<s n="n"/></r></p></e>
+      <e><p><l>amdan<s n="n"/><s n="m"/></l><r>person<s n="n"/></r></p></e>
+      <e><p><l>aqcic<s n="n"/><s n="m"/></l><r>child<s n="n"/></r></p></e>
+      <e><p><l>baba<s n="n"/><s n="m"/></l><r>father<s n="n"/></r></p></e>
+      <e><p><l>yemma<s n="n"/><s n="f"/></l><r>mother<s n="n"/></r></p></e>
+      <e><p><l>tamurt<s n="n"/><s n="f"/></l><r>country<s n="n"/></r></p></e>
+      <e><p><l>adlis<s n="n"/><s n="m"/></l><r>book<s n="n"/></r></p></e>
+      <e><p><l>asif<s n="n"/><s n="m"/></l><r>river<s n="n"/></r></p></e>
+      <e><p><l>awal<s n="n"/><s n="m"/></l><r>word<s n="n"/></r></p></e>
+      <e><p><l>amawal<s n="n"/><s n="m"/></l><r>dictionary<s n="n"/></r></p></e>
+      <e><p><l>asefru<s n="n"/><s n="m"/></l><r>poem<s n="n"/></r></p></e>
+      <e><p><l>aseggas<s n="n"/><s n="m"/></l><r>year<s n="n"/></r></p></e>
+      <e><p><l>tutlayt<s n="n"/><s n="f"/></l><r>language<s n="n"/></r></p></e>
+      <e><p><l>tamazirt<s n="n"/><s n="f"/></l><r>land<s n="n"/></r></p></e>
+      <e><p><l>taqbaylit<s n="n"/><s n="f"/></l><r>Kabyle<s n="n"/></r></p></e>
+      <e><p><l>lḥebs<s n="n"/><s n="m"/></l><r>prison<s n="n"/></r></p></e>
 
       <e><re>[.\?;:!…¿¶]</re><p><l><s n="sent"/></l><r><s n="sent"/></r></p></e>
       <e><re>,</re>          <p><l><s n="cm"/></l>  <r><s n="cm"/></r></p></e>
