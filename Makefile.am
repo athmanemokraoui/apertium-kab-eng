@@ -10,11 +10,11 @@ PREFIX2=$(LANG2)-$(LANG1)
 BASENAME=apertium-$(PREFIX1)
 
 TEST_CASES = \
-	axxam|house argaz|man tameṭṭut|woman abrid|road \
-	afus|hand amdan|person aqcic|child baba|father \
-	yemma|mother tamurt|country adlis|book asif|river \
-	awal|word amawal|dictionary asefru|poem aseggas|year \
-	tutlayt|language tamazirt|land taqbaylit|Kabyle lḥebs|prison
+	axxam:house argaz:man tameṭṭut:woman abrid:road \
+	afus:hand amdan:person aqcic:child baba:father \
+	yemma:mother tamurt:country adlis:book asif:river \
+	awal:word amawal:dictionary asefru:poem aseggas:year \
+	tutlayt:language tamazirt:land taqbaylit:Kabyle lḥebs:prison
 
 TARGETS_COMMON =		\
 	$(PREFIX1).automorf.bin	\
@@ -242,7 +242,7 @@ clean-local:
 
 test: all
 	@set -e; for pair in $(TEST_CASES); do \
-		kab=$${pair%|*}; eng=$${pair#*|}; \
+		kab=$${pair%:*}; eng=$${pair#*:}; \
 		printf '%s\n' "$${kab}" | apertium -d . kab-eng > .test-mt; \
 		printf '%s\n' "$${eng}" > .test-ref; \
 		diff .test-ref .test-mt; \
