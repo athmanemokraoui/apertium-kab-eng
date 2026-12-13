@@ -156,6 +156,28 @@
     <e><p><l>ur<s n="prt"/></l><r>not<s n="adv"/></r></p></e>
     <e><p><l>ad<s n="prt"/></l><r>will<s n="vaux"/><s n="inf"/></r></p></e>
     <e><p><l>bɣu<s n="vblex"/></l><r>want<s n="vblex"/></r></p></e>
+
+    <!-- 7 function words + 10 top Tatoeba nouns + ili->be -->
+    <e><p><l>s<s n="pr"/></l><r>with<s n="pr"/></r></p></e>
+    <e><p><l>ɣer<s n="pr"/></l><r>to<s n="pr"/></r></p></e>
+    <e r="LR"><p><l>di<s n="pr"/></l><r>in<s n="pr"/></r></p></e>
+    <e><p><l>kan<s n="adv"/></l><r>only<s n="adv"/></r></p></e>
+    <e><p><l>da<s n="adv"/></l><r>here<s n="adv"/></r></p></e>
+    <e><p><l>mliḥ<s n="adv"/></l><r>well<s n="adv"/></r></p></e>
+    <e><p><l>neɣ<s n="cnj"/></l><r>or<s n="cnjcoo"/></r></p></e>
+
+    <e><p><l>isem<s n="n"/><s n="m"/></l><r>name<s n="n"/></r></p></e>
+    <e r="LR"><p><l>lweqt<s n="n"/><s n="m"/></l><r>time<s n="n"/></r></p></e>
+    <e><p><l>akud<s n="n"/><s n="m"/></l><r>time<s n="n"/></r></p></e>
+    <e><p><l>aqjun<s n="n"/><s n="m"/></l><r>dog<s n="n"/></r></p></e>
+    <e><p><l>tiṭ<s n="n"/><s n="f"/></l><r>eye<s n="n"/></r></p></e>
+    <e><p><l>agrud<s n="n"/><s n="m"/></l><r>child<s n="n"/></r></p></e>
+    <e><p><l>amcic<s n="n"/><s n="m"/></l><r>cat<s n="n"/></r></p></e>
+    <e><p><l>tabrat<s n="n"/><s n="f"/></l><r>letter<s n="n"/></r></p></e>
+    <e><p><l>ul<s n="n"/><s n="m"/></l><r>heart<s n="n"/></r></p></e>
+    <e><p><l>taɣawsa<s n="n"/><s n="f"/></l><r>thing<s n="n"/></r></p></e>
+
+    <e><p><l>ili<s n="vblex"/></l><r>be<s n="vbser"/></r></p></e>
   </section>
 </dictionary>
 
