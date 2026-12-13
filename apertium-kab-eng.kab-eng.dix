@@ -123,7 +123,19 @@
 
       <e><re>[.\?;:!…¿¶]</re><p><l><s n="sent"/></l><r><s n="sent"/></r></p></e>
       <e><re>,</re>          <p><l><s n="cm"/></l>  <r><s n="cm"/></r></p></e>
-   </section>
+       <e><p><l>zmer<s n="vblex"/></l><r>can<s n="vblex"/></r></p></e>
+    <e><p><l>ḥemmel<s n="vblex"/></l><r>love<s n="vblex"/></r></p></e>
+    <e><p><l>xdem<s n="vblex"/></l><r>work<s n="vblex"/></r></p></e>
+    <e><p><l>qqim<s n="vblex"/></l><r>stay<s n="vblex"/></r></p></e>
+    <e><p><l>ffeɣ<s n="vblex"/></l><r>go out<s n="vblex"/></r></p></e>
+    <e><p><l>qqel<s n="vblex"/></l><r>become<s n="vblex"/></r></p></e>
+    <e><p><l>ruḥ<s n="vblex"/></l><r>go<s n="vblex"/></r></p></e>
+    <e><p><l>zdeɣ<s n="vblex"/></l><r>live<s n="vblex"/></r></p></e>
+    <e><p><l>ttu<s n="vblex"/></l><r>forget<s n="vblex"/></r></p></e>
+    <e><p><l>kkes<s n="vblex"/></l><r>remove<s n="vblex"/></r></p></e>
+    <e><p><l>ṭṭef<s n="vblex"/></l><r>hold<s n="vblex"/></r></p></e>
+    <e><p><l>ḥbes<s n="vblex"/></l><r>stop<s n="vblex"/></r></p></e>
+  </section>
 </dictionary>
 
 <!--
