@@ -97,6 +97,7 @@
     <sdef n="cnj" c="Conjunction"/>
     <sdef n="mf"/>
     <sdef n="obj"/>
+    <sdef n="subj"/>
   </sdefs>
 
    <section id="main" type="standard">
@@ -260,6 +261,22 @@
     <e><p><l>aya<s n="prn"/></l><r>this<s n="prn"/><s n="dem"/><s n="mf"/><s n="sg"/></r></p></e>
     <e r="LR"><p><l>win<s n="prn"/></l><r>who<s n="prn"/><s n="itg"/><s n="mf"/><s n="sp"/></r></p></e>
     <e><p><l>tidet<s n="n"/><s n="f"/></l><r>truth<s n="n"/></r></p></e>
+
+    <!-- Independent personal pronouns + mi + ass + EN articles -->
+    <e><p><l>nekk<s n="prn"/><s n="pers"/><s n="p1"/><s n="mf"/><s n="sg"/></l><r>prpers<s n="prn"/><s n="subj"/><s n="p1"/><s n="mf"/><s n="sg"/></r></p></e>
+    <e><p><l>kečč<s n="prn"/><s n="pers"/><s n="p2"/><s n="m"/><s n="sg"/></l><r>prpers<s n="prn"/><s n="subj"/><s n="p2"/><s n="mf"/><s n="sp"/></r></p></e>
+    <e r="LR"><p><l>kem<s n="prn"/><s n="pers"/><s n="p2"/><s n="f"/><s n="sg"/></l><r>prpers<s n="prn"/><s n="subj"/><s n="p2"/><s n="mf"/><s n="sp"/></r></p></e>
+    <e><p><l>netta<s n="prn"/><s n="pers"/><s n="p3"/><s n="m"/><s n="sg"/></l><r>prpers<s n="prn"/><s n="subj"/><s n="p3"/><s n="m"/><s n="sg"/></r></p></e>
+    <e><p><l>nettat<s n="prn"/><s n="pers"/><s n="p3"/><s n="f"/><s n="sg"/></l><r>prpers<s n="prn"/><s n="subj"/><s n="p3"/><s n="f"/><s n="sg"/></r></p></e>
+    <e><p><l>nekni<s n="prn"/><s n="pers"/><s n="p1"/><s n="mf"/><s n="pl"/></l><r>prpers<s n="prn"/><s n="subj"/><s n="p1"/><s n="mf"/><s n="pl"/></r></p></e>
+    <e r="LR"><p><l>kunwi<s n="prn"/><s n="pers"/><s n="p2"/><s n="m"/><s n="pl"/></l><r>prpers<s n="prn"/><s n="subj"/><s n="p2"/><s n="mf"/><s n="sp"/></r></p></e>
+    <e r="LR"><p><l>kunemti<s n="prn"/><s n="pers"/><s n="p2"/><s n="f"/><s n="pl"/></l><r>prpers<s n="prn"/><s n="subj"/><s n="p2"/><s n="mf"/><s n="sp"/></r></p></e>
+    <e><p><l>nutni<s n="prn"/><s n="pers"/><s n="p3"/><s n="m"/><s n="pl"/></l><r>prpers<s n="prn"/><s n="subj"/><s n="p3"/><s n="mf"/><s n="pl"/></r></p></e>
+    <e r="LR"><p><l>nutenti<s n="prn"/><s n="pers"/><s n="p3"/><s n="f"/><s n="pl"/></l><r>prpers<s n="prn"/><s n="subj"/><s n="p3"/><s n="mf"/><s n="pl"/></r></p></e>
+    <e><p><l>mi<s n="cnj"/></l><r>when<s n="cnjadv"/></r></p></e>
+    <e><p><l>ass<s n="n"/><s n="m"/></l><r>day<s n="n"/></r></p></e>
+    <e r="RL"><p><l>art<s n="det"/></l><r>the<s n="det"/><s n="def"/><s n="sp"/></r></p></e>
+    <e r="RL"><p><l>art<s n="det"/></l><r>a<s n="det"/><s n="ind"/><s n="sg"/></r></p></e>
   </section>
 </dictionary>
 

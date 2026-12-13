@@ -4,6 +4,9 @@
     <def-cat n="nom">
       <cat-item tags="n.*"/>
     </def-cat>
+    <def-cat n="det">
+      <cat-item tags="det.*"/>
+    </def-cat>
     <def-cat n="verb">
       <cat-item tags="vblex.*"/>
     </def-cat>
@@ -40,6 +43,13 @@
   </section-def-macros>
 
   <section-rules>
+    <rule comment="REGLA: DROP DET">
+      <pattern>
+        <pattern-item n="det"/>
+      </pattern>
+      <action/>
+    </rule>
+
     <rule comment="REGLA: VERB">
       <pattern>
         <pattern-item n="verb"/>
