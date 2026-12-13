@@ -4,12 +4,29 @@
     <def-cat n="nom">
       <cat-item tags="n.*"/>
     </def-cat>
+    <def-cat n="verb">
+      <cat-item tags="vblex.*"/>
+      <cat-item tags="vbmod.*"/>
+    </def-cat>
     <def-cat n="sent">
       <cat-item tags="sent"/>
     </def-cat>
   </section-def-cats>
 
   <section-def-attrs>
+    <def-attr n="a_vtype">
+      <attr-item tags="vblex"/>
+      <attr-item tags="vbmod"/>
+    </def-attr>
+    <def-attr n="a_tense">
+      <attr-item tags="past"/>
+      <attr-item tags="prs"/>
+      <attr-item tags="impf"/>
+      <attr-item tags="neg"/>
+      <attr-item tags="imp"/>
+      <attr-item tags="pres"/>
+      <attr-item tags="inf"/>
+    </def-attr>
     <def-attr n="a_cas">
       <attr-item tags="nom"/>
     </def-attr>
@@ -21,14 +38,43 @@
 
   <section-def-macros>
     <def-macro n="test" npar="1">
-          <let>
-            <var n="number"/>
-            <lit v=""/>
-          </let>
+      <let><var n="number"/><lit v=""/></let>
     </def-macro>
   </section-def-macros>
 
   <section-rules>
+    <rule comment="REGLA: VERB">
+      <pattern>
+        <pattern-item n="verb"/>
+      </pattern>
+      <action>
+        <choose>
+          <when>
+            <test><equal><clip pos="1" side="tl" part="a_tense"/><lit-tag v="past"/></equal></test>
+            <let><clip pos="1" side="tl" part="a_tense"/><lit-tag v="past"/></let>
+          </when>
+          <when>
+            <test><equal><clip pos="1" side="tl" part="a_tense"/><lit-tag v="imp"/></equal></test>
+            <let><clip pos="1" side="tl" part="a_tense"/><lit-tag v="inf"/></let>
+          </when>
+          <otherwise>
+            <let><clip pos="1" side="tl" part="a_tense"/><lit-tag v="pres"/></let>
+          </otherwise>
+        </choose>
+        <out>
+          <chunk name="verb" case="caseFirstWord">
+            <tags><tag><lit-tag v="SV"/></tag></tags>
+            <lu>
+              <clip pos="1" side="tl" part="lemh"/>
+              <clip pos="1" side="tl" part="a_vtype"/>
+              <clip pos="1" side="tl" part="a_tense"/>
+              <clip pos="1" side="tl" part="lemq"/>
+            </lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
     <rule comment="REGLA: SENT">
       <pattern>
         <pattern-item n="sent"/>
@@ -36,25 +82,11 @@
       <action>
         <out>
           <chunk name="sent" case="caseFirstWord">
-            <tags>
-              <tag><lit-tag v="SENT"/></tag>
-            </tags>
-            <lu>
-              <clip pos="1" side="tl" part="whole"/>
-            </lu>
+            <tags><tag><lit-tag v="SENT"/></tag></tags>
+            <lu><clip pos="1" side="tl" part="whole"/></lu>
           </chunk>
         </out>
       </action>
     </rule>
   </section-rules>
 </transfer>
-
-<!--
-Resources:
-    http://wiki.apertium.org/wiki/Chunking:_A_full_example
-    http://wiki.apertium.org/wiki/Chunking
-    http://wiki.apertium.org/wiki/Apertium_New_Language_Pair_HOWTO#Transfer_rules
-    http://wiki.apertium.org/wiki/A_long_introduction_to_transfer_rules
-    http://wiki.apertium.org/wiki/Transfer#Adding_structural_transfer_.28grammar.29_rules
--->
-
