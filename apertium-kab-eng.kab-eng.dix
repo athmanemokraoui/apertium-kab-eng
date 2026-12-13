@@ -253,6 +253,13 @@
     <e><p><l>mlil<s n="vblex"/></l><r>meet<s n="vblex"/></r></p></e>
     <e><p><l>kemmel<s n="vblex"/></l><r>continue<s n="vblex"/></r></p></e>
     <e><p><l>azen<s n="vblex"/></l><r>send<s n="vblex"/></r></p></e>
+
+    <!-- Tatoeba top function words + tidet -->
+    <e r="LR"><p><l>i<s n="pr"/></l><r>to<s n="pr"/></r></p></e>
+    <e r="LR"><p><l>ayen<s n="prn"/></l><r>what<s n="prn"/><s n="itg"/><s n="mf"/><s n="sp"/></r></p></e>
+    <e><p><l>aya<s n="prn"/></l><r>this<s n="prn"/><s n="dem"/><s n="mf"/><s n="sg"/></r></p></e>
+    <e r="LR"><p><l>win<s n="prn"/></l><r>who<s n="prn"/><s n="itg"/><s n="mf"/><s n="sp"/></r></p></e>
+    <e><p><l>tidet<s n="n"/><s n="f"/></l><r>truth<s n="n"/></r></p></e>
   </section>
 </dictionary>
 
