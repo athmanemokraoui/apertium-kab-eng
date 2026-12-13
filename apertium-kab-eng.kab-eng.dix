@@ -201,6 +201,58 @@
     <e r="LR"><p><l>d<s n="prt"/></l><r>be<s n="vbser"/><s n="pres"/><s n="p3"/><s n="sg"/></r></p></e>
     <e r="LR"><p><l>ara<s n="prt"/></l><r>ara<s n="prt"/></r></p></e>
     <e><p><l>iyi<s n="prn"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p1"/><s n="mf"/><s n="sg"/></r></p></e>
+
+    <!-- 50 frequent Kabyle verbs -->
+    <e><p><l>ɣer<s n="vblex"/></l><r>read<s n="vblex"/></r></p></e>
+    <e><p><l>ẓer<s n="vblex"/></l><r>see<s n="vblex"/></r></p></e>
+    <e><p><l>sɛu<s n="vblex"/></l><r>have<s n="vblex"/></r></p></e>
+    <e><p><l>ddu<s n="vblex"/></l><r>walk<s n="vblex"/></r></p></e>
+    <e><p><l>awi<s n="vblex"/></l><r>take<s n="vblex"/></r></p></e>
+    <e><p><l>ekk<s n="vblex"/></l><r>pass<s n="vblex"/></r></p></e>
+    <e><p><l>err<s n="vblex"/></l><r>return<s n="vblex"/></r></p></e>
+    <e><p><l>efk<s n="vblex"/></l><r>give<s n="vblex"/></r></p></e>
+    <e><p><l>af<s n="vblex"/></l><r>find<s n="vblex"/></r></p></e>
+    <e><p><l>eg<s n="vblex"/></l><r>do<s n="vblex"/></r></p></e>
+    <e><p><l>aru<s n="vblex"/></l><r>write<s n="vblex"/></r></p></e>
+    <e><p><l>ečč<s n="vblex"/></l><r>eat<s n="vblex"/></r></p></e>
+    <e><p><l>issin<s n="vblex"/></l><r>know<s n="vblex"/></r></p></e>
+    <e><p><l>idir<s n="vblex"/></l><r>live<s n="vblex"/></r></p></e>
+    <e><p><l>eǧǧ<s n="vblex"/></l><r>leave<s n="vblex"/></r></p></e>
+    <e><p><l>agi<s n="vblex"/></l><r>refuse<s n="vblex"/></r></p></e>
+    <e r="LR"><p><l>uɣal<s n="vblex"/></l><r>return<s n="vblex"/></r></p></e>
+    <e><p><l>wali<s n="vblex"/></l><r>watch<s n="vblex"/></r></p></e>
+    <e><p><l>rnu<s n="vblex"/></l><r>add<s n="vblex"/></r></p></e>
+    <e><p><l>laq<s n="vblex"/></l><r>need<s n="vblex"/></r></p></e>
+    <e><p><l>aweḍ<s n="vblex"/></l><r>arrive<s n="vblex"/></r></p></e>
+    <e><p><l>mmet<s n="vblex"/></l><r>die<s n="vblex"/></r></p></e>
+    <e><p><l>sel<s n="vblex"/></l><r>hear<s n="vblex"/></r></p></e>
+    <e><p><l>bdu<s n="vblex"/></l><r>begin<s n="vblex"/></r></p></e>
+    <e r="LR"><p><l>medd<s n="vblex"/></l><r>pass<s n="vblex"/></r></p></e>
+    <e><p><l>sew<s n="vblex"/></l><r>drink<s n="vblex"/></r></p></e>
+    <e><p><l>ban<s n="vblex"/></l><r>appear<s n="vblex"/></r></p></e>
+    <e><p><l>nneḍ<s n="vblex"/></l><r>turn<s n="vblex"/></r></p></e>
+    <e><p><l>ɛiwen<s n="vblex"/></l><r>help<s n="vblex"/></r></p></e>
+    <e><p><l>ezg<s n="vblex"/></l><r>suit<s n="vblex"/></r></p></e>
+    <e r="LR"><p><l>ɛeddi<s n="vblex"/></l><r>pass<s n="vblex"/></r></p></e>
+    <e><p><l>bɣeḍ<s n="vblex"/></l><r>hate<s n="vblex"/></r></p></e>
+    <e><p><l>kcem<s n="vblex"/></l><r>enter<s n="vblex"/></r></p></e>
+    <e><p><l>kker<s n="vblex"/></l><r>rise<s n="vblex"/></r></p></e>
+    <e><p><l>ḍru<s n="vblex"/></l><r>happen<s n="vblex"/></r></p></e>
+    <e><p><l>ɣli<s n="vblex"/></l><r>fall<s n="vblex"/></r></p></e>
+    <e><p><l>fhem<s n="vblex"/></l><r>understand<s n="vblex"/></r></p></e>
+    <e><p><l>swu<s n="vblex"/></l><r>cost<s n="vblex"/></r></p></e>
+    <e><p><l>ssiwel<s n="vblex"/></l><r>call<s n="vblex"/></r></p></e>
+    <e><p><l>ɛreḍ<s n="vblex"/></l><r>try<s n="vblex"/></r></p></e>
+    <e><p><l>ffer<s n="vblex"/></l><r>hide<s n="vblex"/></r></p></e>
+    <e><p><l>urar<s n="vblex"/></l><r>play<s n="vblex"/></r></p></e>
+    <e><p><l>wet<s n="vblex"/></l><r>hit<s n="vblex"/></r></p></e>
+    <e><p><l>ssiweḍ<s n="vblex"/></l><r>deliver<s n="vblex"/></r></p></e>
+    <e><p><l>qbel<s n="vblex"/></l><r>accept<s n="vblex"/></r></p></e>
+    <e><p><l>cfu<s n="vblex"/></l><r>remember<s n="vblex"/></r></p></e>
+    <e><p><l>beddel<s n="vblex"/></l><r>change<s n="vblex"/></r></p></e>
+    <e><p><l>mlil<s n="vblex"/></l><r>meet<s n="vblex"/></r></p></e>
+    <e><p><l>kemmel<s n="vblex"/></l><r>continue<s n="vblex"/></r></p></e>
+    <e><p><l>azen<s n="vblex"/></l><r>send<s n="vblex"/></r></p></e>
   </section>
 </dictionary>
 
