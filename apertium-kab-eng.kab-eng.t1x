@@ -4,6 +4,12 @@
     <def-cat n="nom">
       <cat-item tags="n.*"/>
     </def-cat>
+    <def-cat n="prt_ara">
+      <cat-item lemma="ara" tags="prt"/>
+    </def-cat>
+    <def-cat n="prt_d">
+      <cat-item lemma="d" tags="prt"/>
+    </def-cat>
     <def-cat n="prt_ad">
       <cat-item lemma="ad" tags="prt"/>
     </def-cat>
@@ -59,6 +65,27 @@
   </section-def-macros>
 
   <section-rules>
+    <rule comment="REGLA: DROP ARA">
+      <pattern>
+        <pattern-item n="prt_ara"/>
+      </pattern>
+      <action/>
+    </rule>
+
+    <rule comment="REGLA: D (predicative is)">
+      <pattern>
+        <pattern-item n="prt_d"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="vbser" case="caseFirstWord">
+            <tags><tag><lit-tag v="SV"/></tag></tags>
+            <lu><clip pos="1" side="tl" part="whole"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
     <rule comment="REGLA: AD + VERB (future/aorist)">
       <pattern>
         <pattern-item n="prt_ad"/>

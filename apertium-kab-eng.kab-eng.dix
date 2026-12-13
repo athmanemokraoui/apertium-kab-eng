@@ -96,6 +96,7 @@
     <sdef n="prt" c="Particle"/>
     <sdef n="cnj" c="Conjunction"/>
     <sdef n="mf"/>
+    <sdef n="obj"/>
   </sdefs>
 
    <section id="main" type="standard">
@@ -178,6 +179,28 @@
     <e><p><l>taɣawsa<s n="n"/><s n="f"/></l><r>thing<s n="n"/></r></p></e>
 
     <e><p><l>ili<s n="vblex"/></l><r>be<s n="vbser"/></r></p></e>
+
+    <!-- 17 top Tatoeba nouns + d/ara -->
+    <e><p><l>taddart<s n="n"/><s n="f"/></l><r>village<s n="n"/></r></p></e>
+    <e><p><l>tasarut<s n="n"/><s n="f"/></l><r>key<s n="n"/></r></p></e>
+    <e><p><l>tamellalt<s n="n"/><s n="f"/></l><r>egg<s n="n"/></r></p></e>
+    <e><p><l>tuɣmest<s n="n"/><s n="f"/></l><r>tooth<s n="n"/></r></p></e>
+    <e><p><l>ameddakel<s n="n"/><s n="m"/></l><r>friend<s n="n"/></r></p></e>
+    <e r="LR"><p><l>amdakkel<s n="n"/><s n="m"/></l><r>friend<s n="n"/></r></p></e>
+    <e><p><l>tamacint<s n="n"/><s n="f"/></l><r>train<s n="n"/></r></p></e>
+    <e><p><l>aselkim<s n="n"/><s n="m"/></l><r>computer<s n="n"/></r></p></e>
+    <e r="LR"><p><l>aydi<s n="n"/><s n="m"/></l><r>dog<s n="n"/></r></p></e>
+    <e><p><l>igenni<s n="n"/><s n="m"/></l><r>sky<s n="n"/></r></p></e>
+    <e><p><l>tamdint<s n="n"/><s n="f"/></l><r>city<s n="n"/></r></p></e>
+    <e><p><l>adrar<s n="n"/><s n="m"/></l><r>mountain<s n="n"/></r></p></e>
+    <e><p><l>ayyur<s n="n"/><s n="m"/></l><r>moon<s n="n"/></r></p></e>
+    <e><p><l>iṭij<s n="n"/><s n="m"/></l><r>sun<s n="n"/></r></p></e>
+    <e><p><l>aksum<s n="n"/><s n="m"/></l><r>meat<s n="n"/></r></p></e>
+    <e><p><l>ikerri<s n="n"/><s n="m"/></l><r>sheep<s n="n"/></r></p></e>
+    <e><p><l>amedya<s n="n"/><s n="m"/></l><r>example<s n="n"/></r></p></e>
+    <e r="LR"><p><l>d<s n="prt"/></l><r>be<s n="vbser"/><s n="pres"/><s n="p3"/><s n="sg"/></r></p></e>
+    <e r="LR"><p><l>ara<s n="prt"/></l><r>ara<s n="prt"/></r></p></e>
+    <e><p><l>iyi<s n="prn"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p1"/><s n="mf"/><s n="sg"/></r></p></e>
   </section>
 </dictionary>
 
