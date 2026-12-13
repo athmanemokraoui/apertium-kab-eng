@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <transfer default="chunk">
   <section-def-cats>
+    <def-cat n="pr_px">
+      <cat-item tags="pr.px.*"/>
+    </def-cat>
+    <def-cat n="prn_subj">
+      <cat-item tags="prn.pers.*"/>
+    </def-cat>
     <def-cat n="nom">
       <cat-item tags="n.*"/>
     </def-cat>
@@ -54,6 +60,11 @@
       <attr-item tags="pl"/>
       <attr-item tags="sp"/>
     </def-attr>
+    <def-attr n="a_gen">
+      <attr-item tags="m"/>
+      <attr-item tags="f"/>
+      <attr-item tags="mf"/>
+    </def-attr>
     <def-attr n="a_cas">
       <attr-item tags="nom"/>
     </def-attr>
@@ -70,6 +81,125 @@
   </section-def-macros>
 
   <section-rules>
+    <rule comment="REGLA: PRN + D (nekk d -> I am, etc.)">
+      <pattern>
+        <pattern-item n="prn_subj"/>
+        <pattern-item n="prt_d"/>
+      </pattern>
+      <action>
+        <choose>
+          <when>
+            <test><and>
+              <equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p1"/></equal>
+              <equal><clip pos="1" side="sl" part="a_nbr"/><lit-tag v="sg"/></equal>
+            </and></test>
+            <let><clip pos="2" side="tl" part="a_pers"/><lit-tag v="p1"/></let>
+            <let><clip pos="2" side="tl" part="a_nbr"/><lit-tag v="sg"/></let>
+          </when>
+          <when>
+            <test><and>
+              <equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p3"/></equal>
+              <equal><clip pos="1" side="sl" part="a_nbr"/><lit-tag v="sg"/></equal>
+            </and></test>
+            <let><clip pos="2" side="tl" part="a_pers"/><lit-tag v="p3"/></let>
+            <let><clip pos="2" side="tl" part="a_nbr"/><lit-tag v="sg"/></let>
+          </when>
+          <otherwise>
+            <let><clip pos="2" side="tl" part="a_pers"/><lit-tag v="p2"/></let>
+            <let><clip pos="2" side="tl" part="a_nbr"/><lit-tag v="pl"/></let>
+          </otherwise>
+        </choose>
+        <out>
+          <chunk name="prn_cop" case="caseFirstWord">
+            <tags><tag><lit-tag v="SV"/></tag></tags>
+            <lu><clip pos="1" side="tl" part="whole"/></lu>
+            <b pos="1"/>
+            <lu>
+              <clip pos="2" side="tl" part="lemh"/>
+              <lit-tag v="vbser"/>
+              <lit-tag v="pres"/>
+              <clip pos="2" side="tl" part="a_pers"/>
+              <clip pos="2" side="tl" part="a_nbr"/>
+              <clip pos="2" side="tl" part="lemq"/>
+            </lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: PR + PX (fell-i -> on me, yid-s -> with him)">
+      <pattern>
+        <pattern-item n="pr_px"/>
+      </pattern>
+      <action>
+        <choose>
+          <when>
+            <test><and>
+              <equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p1"/></equal>
+              <equal><clip pos="1" side="sl" part="a_nbr"/><lit-tag v="sg"/></equal>
+            </and></test>
+            <out>
+              <chunk name="pp" case="caseFirstWord">
+                <tags><tag><lit-tag v="PP"/></tag></tags>
+                <lu><clip pos="1" side="tl" part="lemh"/><lit-tag v="pr"/></lu>
+                <b/>
+                <lu><lit v="prpers"/><lit-tag v="prn"/><lit-tag v="obj"/><lit-tag v="p1"/><lit-tag v="mf"/><lit-tag v="sg"/></lu>
+              </chunk>
+            </out>
+          </when>
+          <when>
+            <test><equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p2"/></equal></test>
+            <out>
+              <chunk name="pp" case="caseFirstWord">
+                <tags><tag><lit-tag v="PP"/></tag></tags>
+                <lu><clip pos="1" side="tl" part="lemh"/><lit-tag v="pr"/></lu>
+                <b/>
+                <lu><lit v="prpers"/><lit-tag v="prn"/><lit-tag v="obj"/><lit-tag v="p2"/><lit-tag v="mf"/><lit-tag v="sp"/></lu>
+              </chunk>
+            </out>
+          </when>
+          <when>
+            <test><and>
+              <equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p1"/></equal>
+              <equal><clip pos="1" side="sl" part="a_nbr"/><lit-tag v="pl"/></equal>
+            </and></test>
+            <out>
+              <chunk name="pp" case="caseFirstWord">
+                <tags><tag><lit-tag v="PP"/></tag></tags>
+                <lu><clip pos="1" side="tl" part="lemh"/><lit-tag v="pr"/></lu>
+                <b/>
+                <lu><lit v="prpers"/><lit-tag v="prn"/><lit-tag v="obj"/><lit-tag v="p1"/><lit-tag v="mf"/><lit-tag v="pl"/></lu>
+              </chunk>
+            </out>
+          </when>
+          <when>
+            <test><and>
+              <equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p3"/></equal>
+              <equal><clip pos="1" side="sl" part="a_nbr"/><lit-tag v="pl"/></equal>
+            </and></test>
+            <out>
+              <chunk name="pp" case="caseFirstWord">
+                <tags><tag><lit-tag v="PP"/></tag></tags>
+                <lu><clip pos="1" side="tl" part="lemh"/><lit-tag v="pr"/></lu>
+                <b/>
+                <lu><lit v="prpers"/><lit-tag v="prn"/><lit-tag v="obj"/><lit-tag v="p3"/><lit-tag v="mf"/><lit-tag v="pl"/></lu>
+              </chunk>
+            </out>
+          </when>
+          <otherwise>
+            <out>
+              <chunk name="pp" case="caseFirstWord">
+                <tags><tag><lit-tag v="PP"/></tag></tags>
+                <lu><clip pos="1" side="tl" part="lemh"/><lit-tag v="pr"/></lu>
+                <b/>
+                <lu><lit v="prpers"/><lit-tag v="prn"/><lit-tag v="obj"/><lit-tag v="p3"/><lit-tag v="m"/><lit-tag v="sg"/></lu>
+              </chunk>
+            </out>
+          </otherwise>
+        </choose>
+      </action>
+    </rule>
+
     <rule comment="REGLA: NOM (strip ann)">
       <pattern>
         <pattern-item n="nom"/>

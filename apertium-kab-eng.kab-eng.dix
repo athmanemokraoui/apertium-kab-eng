@@ -277,6 +277,7 @@
     <e><p><l>ass<s n="n"/><s n="m"/></l><r>day<s n="n"/></r></p></e>
     <e r="RL"><p><l>art<s n="det"/></l><r>the<s n="det"/><s n="def"/><s n="sp"/></r></p></e>
     <e r="RL"><p><l>art<s n="det"/></l><r>a<s n="det"/><s n="ind"/><s n="sg"/></r></p></e>
+    <e r="LR"><p><l>yid<s n="pr"/></l><r>with<s n="pr"/></r></p></e>
   </section>
 </dictionary>
 
