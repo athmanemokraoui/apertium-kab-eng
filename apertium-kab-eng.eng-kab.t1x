@@ -7,6 +7,9 @@
     <def-cat n="det">
       <cat-item tags="det.*"/>
     </def-cat>
+    <def-cat n="prn">
+      <cat-item tags="prn.*"/>
+    </def-cat>
     <def-cat n="verb">
       <cat-item tags="vblex.*"/>
     </def-cat>
@@ -24,6 +27,22 @@
       <attr-item tags="imp"/>
       <attr-item tags="prs"/>
     </def-attr>
+    <def-attr n="a_pers">
+      <attr-item tags="p1"/>
+      <attr-item tags="p2"/>
+      <attr-item tags="p3"/>
+    </def-attr>
+    <def-attr n="a_num">
+      <attr-item tags="sg"/>
+      <attr-item tags="pl"/>
+      <attr-item tags="sp"/>
+    </def-attr>
+    <def-attr n="a_gen">
+      <attr-item tags="m"/>
+      <attr-item tags="f"/>
+      <attr-item tags="mf"/>
+      <attr-item tags="nt"/>
+    </def-attr>
     <def-attr n="a_cas">
       <attr-item tags="nom"/>
     </def-attr>
@@ -31,6 +50,9 @@
 
   <section-def-vars>
     <def-var n="number"/>
+    <def-var n="v_tense"/>
+    <def-var n="v_num"/>
+    <def-var n="v_gen"/>
   </section-def-vars>
 
   <section-def-macros>
@@ -43,11 +65,114 @@
   </section-def-macros>
 
   <section-rules>
+    <rule comment="REGLA: DET NOM">
+      <pattern>
+        <pattern-item n="det"/>
+        <pattern-item n="nom"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="nom" case="caseFirstWord">
+            <tags><tag><lit-tag v="SN"/></tag></tags>
+            <lu><clip pos="2" side="tl" part="whole"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
     <rule comment="REGLA: DROP DET">
       <pattern>
         <pattern-item n="det"/>
       </pattern>
       <action/>
+    </rule>
+
+    <rule comment="REGLA: PRN VERB">
+      <pattern>
+        <pattern-item n="prn"/>
+        <pattern-item n="verb"/>
+      </pattern>
+      <action>
+        <choose>
+          <when>
+            <test><equal><clip pos="2" side="tl" part="a_tense"/><lit-tag v="past"/></equal></test>
+            <let><var n="v_tense"/><lit-tag v="past"/></let>
+          </when>
+          <otherwise>
+            <let><var n="v_tense"/><lit-tag v="prs"/></let>
+          </otherwise>
+        </choose>
+        <choose>
+          <when>
+            <test><equal><clip pos="1" side="tl" part="a_num"/><lit-tag v="pl"/></equal></test>
+            <let><var n="v_num"/><lit-tag v="pl"/></let>
+          </when>
+          <otherwise>
+            <let><var n="v_num"/><lit-tag v="sg"/></let>
+          </otherwise>
+        </choose>
+        <choose>
+          <when>
+            <test><equal><clip pos="1" side="tl" part="a_gen"/><lit-tag v="f"/></equal></test>
+            <let><var n="v_gen"/><lit-tag v="f"/></let>
+          </when>
+          <otherwise>
+            <let><var n="v_gen"/><lit-tag v="m"/></let>
+          </otherwise>
+        </choose>
+        <choose>
+          <when>
+            <test>
+              <or>
+                <equal><clip pos="1" side="tl" part="a_pers"/><lit-tag v="p3"/></equal>
+                <and>
+                  <equal><clip pos="1" side="tl" part="a_pers"/><lit-tag v="p2"/></equal>
+                  <equal><var n="v_num"/><lit-tag v="pl"/></equal>
+                </and>
+              </or>
+            </test>
+            <out>
+              <chunk name="prn" case="caseFirstWord">
+                <tags><tag><lit-tag v="SN"/></tag></tags>
+                <lu><clip pos="1" side="tl" part="whole"/></lu>
+              </chunk>
+              <b pos="1"/>
+              <chunk name="verb" case="caseFirstWord">
+                <tags><tag><lit-tag v="SV"/></tag></tags>
+                <lu>
+                  <clip pos="2" side="tl" part="lemh"/>
+                  <lit-tag v="vblex"/>
+                  <var n="v_tense"/>
+                  <clip pos="1" side="tl" part="a_pers"/>
+                  <var n="v_num"/>
+                  <var n="v_gen"/>
+                  <clip pos="2" side="tl" part="lemq"/>
+                </lu>
+              </chunk>
+            </out>
+          </when>
+          <otherwise>
+            <out>
+              <chunk name="prn" case="caseFirstWord">
+                <tags><tag><lit-tag v="SN"/></tag></tags>
+                <lu><clip pos="1" side="tl" part="whole"/></lu>
+              </chunk>
+              <b pos="1"/>
+              <chunk name="verb" case="caseFirstWord">
+                <tags><tag><lit-tag v="SV"/></tag></tags>
+                <lu>
+                  <clip pos="2" side="tl" part="lemh"/>
+                  <lit-tag v="vblex"/>
+                  <var n="v_tense"/>
+                  <clip pos="1" side="tl" part="a_pers"/>
+                  <var n="v_num"/>
+                  <clip pos="2" side="tl" part="lemq"/>
+                </lu>
+              </chunk>
+            </out>
+          </otherwise>
+        </choose>
+      </action>
     </rule>
 
     <rule comment="REGLA: VERB">
@@ -111,13 +236,3 @@
     </rule>
   </section-rules>
 </transfer>
-
-<!--
-Resources:
-    http://wiki.apertium.org/wiki/Chunking:_A_full_example
-    http://wiki.apertium.org/wiki/Chunking
-    http://wiki.apertium.org/wiki/Apertium_New_Language_Pair_HOWTO#Transfer_rules
-    http://wiki.apertium.org/wiki/A_long_introduction_to_transfer_rules
-    http://wiki.apertium.org/wiki/Transfer#Adding_structural_transfer_.28grammar.29_rules
--->
-

@@ -278,6 +278,14 @@
     <e r="RL"><p><l>art<s n="det"/></l><r>the<s n="det"/><s n="def"/><s n="sp"/></r></p></e>
     <e r="RL"><p><l>art<s n="det"/></l><r>a<s n="det"/><s n="ind"/><s n="sg"/></r></p></e>
     <e r="LR"><p><l>yid<s n="pr"/></l><r>with<s n="pr"/></r></p></e>
+    <e><p><l>amek<s n="adv"/></l><r>how<s n="adv"/><s n="itg"/></r></p></e>
+    <e r="LR"><p><l>acḥal<s n="adv"/></l><r>how<s n="adv"/><s n="itg"/></r></p></e>
+    <e><p><l>ala<s n="adv"/></l><r>no<s n="adv"/></r></p></e>
+    <e><p><l>akka<s n="adv"/></l><r>thus<s n="adv"/></r></p></e>
+    <e><p><l>dakken<s n="cnj"/></l><r>that<s n="cnjsub"/></r></p></e>
+    <e r="LR"><p><l>mačči<s n="adv"/></l><r>not<s n="adv"/></r></p></e>
+    <e r="LR"><p><l>naɣ<s n="adv"/></l><r>or<s n="cnjcoo"/></r></p></e>
+    <e r="LR"><p><l>iman<s n="prn"/></l><r>myself<s n="prn"/><s n="ref"/><s n="p1"/><s n="mf"/><s n="sg"/></r></p></e>
   </section>
 </dictionary>
 

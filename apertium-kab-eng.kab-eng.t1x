@@ -29,6 +29,15 @@
     <def-cat n="sent">
       <cat-item tags="sent"/>
     </def-cat>
+    <def-cat n="achal">
+      <cat-item lemma="acḥal" tags="adv"/>
+    </def-cat>
+    <def-cat n="iman">
+      <cat-item lemma="iman" tags="prn.px.*"/>
+    </def-cat>
+    <def-cat n="ay_prt">
+      <cat-item lemma="ay" tags="prt"/>
+    </def-cat>
   </section-def-cats>
 
   <section-def-attrs>
@@ -68,6 +77,7 @@
     <def-attr n="a_cas">
       <attr-item tags="nom"/>
     </def-attr>
+    <def-attr n="a_num"><attr-item tags="sg"/><attr-item tags="pl"/></def-attr>
   </section-def-attrs>
 
   <section-def-vars>
@@ -81,6 +91,61 @@
   </section-def-macros>
 
   <section-rules>
+    <rule comment="REGLA: ACHAL">
+      <pattern>
+        <pattern-item n="achal"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="adv" case="caseFirstWord">
+            <tags><tag><lit-tag v="ADV"/></tag></tags>
+            <lu><lit v="how"/><lit-tag v="adv"/><lit-tag v="itg"/></lu>
+            <b/>
+            <lu><lit v="much"/><lit-tag v="adv"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: DROP AY">
+      <pattern>
+        <pattern-item n="ay_prt"/>
+      </pattern>
+      <action/>
+    </rule>
+
+    <rule comment="REGLA: IMAN">
+      <pattern>
+        <pattern-item n="iman"/>
+      </pattern>
+      <action>
+        <choose>
+          <when>
+            <test><and><equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p1"/></equal><equal><clip pos="1" side="sl" part="a_num"/><lit-tag v="sg"/></equal></and></test>
+            <out><chunk name="prn" case="caseFirstWord"><tags><tag><lit-tag v="SN"/></tag></tags><lu><lit v="myself"/><lit-tag v="prn"/><lit-tag v="ref"/><lit-tag v="p1"/><lit-tag v="mf"/><lit-tag v="sg"/></lu></chunk></out>
+          </when>
+          <when>
+            <test><and><equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p2"/></equal><equal><clip pos="1" side="sl" part="a_num"/><lit-tag v="sg"/></equal></and></test>
+            <out><chunk name="prn" case="caseFirstWord"><tags><tag><lit-tag v="SN"/></tag></tags><lu><lit v="yourself"/><lit-tag v="prn"/><lit-tag v="ref"/><lit-tag v="p2"/><lit-tag v="mf"/><lit-tag v="sg"/></lu></chunk></out>
+          </when>
+          <when>
+            <test><and><equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p3"/></equal><equal><clip pos="1" side="sl" part="a_num"/><lit-tag v="sg"/></equal></and></test>
+            <out><chunk name="prn" case="caseFirstWord"><tags><tag><lit-tag v="SN"/></tag></tags><lu><lit v="himself"/><lit-tag v="prn"/><lit-tag v="ref"/><lit-tag v="p3"/><lit-tag v="m"/><lit-tag v="sg"/></lu></chunk></out>
+          </when>
+          <when>
+            <test><and><equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p1"/></equal><equal><clip pos="1" side="sl" part="a_num"/><lit-tag v="pl"/></equal></and></test>
+            <out><chunk name="prn" case="caseFirstWord"><tags><tag><lit-tag v="SN"/></tag></tags><lu><lit v="ourselves"/><lit-tag v="prn"/><lit-tag v="ref"/><lit-tag v="p1"/><lit-tag v="mf"/><lit-tag v="pl"/></lu></chunk></out>
+          </when>
+          <when>
+            <test><and><equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p2"/></equal><equal><clip pos="1" side="sl" part="a_num"/><lit-tag v="pl"/></equal></and></test>
+            <out><chunk name="prn" case="caseFirstWord"><tags><tag><lit-tag v="SN"/></tag></tags><lu><lit v="yourselves"/><lit-tag v="prn"/><lit-tag v="ref"/><lit-tag v="p2"/><lit-tag v="mf"/><lit-tag v="pl"/></lu></chunk></out>
+          </when>
+          <otherwise>
+            <out><chunk name="prn" case="caseFirstWord"><tags><tag><lit-tag v="SN"/></tag></tags><lu><lit v="themselves"/><lit-tag v="prn"/><lit-tag v="ref"/><lit-tag v="p3"/><lit-tag v="mf"/><lit-tag v="pl"/></lu></chunk></out>
+          </otherwise>
+        </choose>
+      </action>
+    </rule>
     <rule comment="REGLA: PRN + D (nekk d -> I am, etc.)">
       <pattern>
         <pattern-item n="prn_subj"/>
