@@ -4,6 +4,9 @@
     <def-cat n="nom">
       <cat-item tags="n.*"/>
     </def-cat>
+    <def-cat n="prt_ad">
+      <cat-item lemma="ad" tags="prt"/>
+    </def-cat>
     <def-cat n="verb">
       <cat-item tags="vblex.*"/>
       <cat-item tags="vbmod.*"/>
@@ -43,6 +46,29 @@
   </section-def-macros>
 
   <section-rules>
+    <rule comment="REGLA: AD + VERB (future/aorist)">
+      <pattern>
+        <pattern-item n="prt_ad"/>
+        <pattern-item n="verb"/>
+      </pattern>
+      <action>
+        <let><clip pos="2" side="tl" part="a_tense"/><lit-tag v="inf"/></let>
+        <out>
+          <chunk name="fut_verb" case="caseFirstWord">
+            <tags><tag><lit-tag v="SV"/></tag></tags>
+            <lu><clip pos="1" side="tl" part="whole"/></lu>
+            <b pos="1"/>
+            <lu>
+              <clip pos="2" side="tl" part="lemh"/>
+              <clip pos="2" side="tl" part="a_vtype"/>
+              <clip pos="2" side="tl" part="a_tense"/>
+              <clip pos="2" side="tl" part="lemq"/>
+            </lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
     <rule comment="REGLA: VERB">
       <pattern>
         <pattern-item n="verb"/>
