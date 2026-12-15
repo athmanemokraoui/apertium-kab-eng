@@ -12,6 +12,7 @@
     </def-cat>
     <def-cat n="verb">
       <cat-item tags="vblex.*"/>
+      <cat-item tags="vbser.*"/>
     </def-cat>
     <def-cat n="sent">
       <cat-item tags="sent"/>
