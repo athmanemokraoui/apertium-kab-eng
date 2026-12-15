@@ -199,7 +199,7 @@
               <equal><clip pos="1" side="tl" part="a_pers"/><lit-tag v="p3"/></equal>
               <and>
                 <equal><clip pos="1" side="tl" part="a_pers"/><lit-tag v="p2"/></equal>
-                <equal><clip pos="1" side="tl" part="a_nbr"/><lit-tag v="pl"/></equal>
+                <equal><clip pos="1" side="tl" part="a_num"/><lit-tag v="pl"/></equal>
               </and>
             </or></test>
             <out>
