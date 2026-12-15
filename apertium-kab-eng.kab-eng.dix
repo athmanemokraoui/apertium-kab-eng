@@ -413,7 +413,35 @@
     <e r="LR"><p><l>aḍen<s n="vblex"/></l><r>suffer<s n="vblex"/></r></p></e>
     <e><p><l>ɛyu<s n="vblex"/></l><r>tire<s n="vblex"/></r></p></e>
     <e><p><l>fru<s n="vblex"/></l><r>solve<s n="vblex"/></r></p></e>
-  </section>
+
+      <!-- Batch v0.5.2 : top lemmas from dev split -->
+      <e><p><l>ḥmel<s n="vblex"/></l><r>love<s n="vblex"/></r></p></e>
+      <e><p><l>nadi<s n="vblex"/></l><r>search<s n="vblex"/></r></p></e>
+      <e><p><l>ɛlem<s n="vblex"/></l><r>learn<s n="vblex"/></r></p></e>
+      <e><p><l>dder<s n="vblex"/></l><r>live<s n="vblex"/></r></p></e>
+      <e><p><l>ḥulfu<s n="vblex"/></l><r>feel<s n="vblex"/></r></p></e>
+      <e><p><l>rǧu<s n="vblex"/></l><r>wait<s n="vblex"/></r></p></e>
+      <e><p><l>lḥu<s n="vblex"/></l><r>walk<s n="vblex"/></r></p></e>
+      <e><p><l>ɣil<s n="vblex"/></l><r>think<s n="vblex"/></r></p></e>
+      <e><p><l>muqel<s n="vblex"/></l><r>look<s n="vblex"/></r></p></e>
+      <e><p><l>hder<s n="vblex"/></l><r>speak<s n="vblex"/></r></p></e>
+      <e><p><l>ssirem<s n="vblex"/></l><r>hope<s n="vblex"/></r></p></e>
+      <e><p><l>ddem<s n="vblex"/></l><r>take<s n="vblex"/></r></p></e>
+      <e><p><l>ru<s n="vblex"/></l><r>cry<s n="vblex"/></r></p></e>
+      <e><p><l>cnu<s n="vblex"/></l><r>sing<s n="vblex"/></r></p></e>
+      <e><p><l>xemmem<s n="vblex"/></l><r>think<s n="vblex"/></r></p></e>
+      <e><p><l>gzem<s n="vblex"/></l><r>cut<s n="vblex"/></r></p></e>
+      <e><p><l>werǧin<s n="adv"/></l><r>never<s n="adv"/></r></p></e>
+      <e><p><l>ayɣer<s n="adv"/></l><r>why<s n="adv"/><s n="itg"/></r></p></e>
+      <e><p><l>anida<s n="adv"/></l><r>where<s n="adv"/><s n="itg"/></r></p></e>
+      <e><p><l>kullec<s n="prn"/></l><r>everything<s n="prn"/><s n="ind"/><s n="mf"/><s n="sg"/></r></p></e>
+      <e><p><l>acemma<s n="prn"/></l><r>anything<s n="prn"/><s n="ind"/><s n="mf"/><s n="sg"/></r></p></e>
+      <e><p><l>wa<s n="prn"/><s n="dem"/><s n="m"/><s n="sg"/></l><r>this<s n="prn"/><s n="dem"/><s n="mf"/><s n="sg"/></r></p></e>
+      <e><p><l>ta<s n="prn"/><s n="dem"/><s n="f"/><s n="sg"/></l><r>this<s n="prn"/><s n="dem"/><s n="mf"/><s n="sg"/></r></p></e>
+      <e><p><l>arraw<s n="n"/><s n="m"/></l><r>child<s n="n"/></r></p></e>
+      <e><p><l>tama<s n="n"/><s n="f"/></l><r>side<s n="n"/></r></p></e>
+
+</section>
 </dictionary>
 
 <!--
