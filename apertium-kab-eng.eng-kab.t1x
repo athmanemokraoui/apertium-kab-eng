@@ -17,6 +17,48 @@
     <def-cat n="sent">
       <cat-item tags="sent"/>
     </def-cat>
+
+    <def-cat n="adj">
+      <cat-item tags="adj"/>
+      <cat-item tags="adj.*"/>
+    </def-cat>
+    <def-cat n="np">
+      <cat-item tags="np.*"/>
+    </def-cat>
+    <def-cat n="v_sign">
+      <cat-item lemma="sign" tags="vblex.*"/>
+      <cat-item lemma="Sign" tags="vblex.*"/>
+    </def-cat>
+    <def-cat n="pr_deg">
+      <cat-item lemma="in" tags="pr"/>
+      <cat-item lemma="in" tags="adv"/>
+    </def-cat>
+    <def-cat n="v_nadi">
+      <cat-item lemma="search" tags="vblex.*"/>
+      <cat-item lemma="Search" tags="vblex.*"/>
+    </def-cat>
+    <def-cat n="vb_ili">
+      <cat-item lemma="be" tags="vbser.*"/>
+      <cat-item lemma="Be" tags="vbser.*"/>
+    </def-cat>
+    <def-cat n="v_hulfu">
+      <cat-item lemma="feel" tags="vblex.*"/>
+      <cat-item lemma="Feel" tags="vblex.*"/>
+    </def-cat>
+    <def-cat n="adj_asaedi">
+      <cat-item lemma="lucky" tags="adj.*"/>
+      <cat-item lemma="Lucky" tags="adj.*"/>
+      <cat-item lemma="lucky" tags="adj"/>
+      <cat-item lemma="Lucky" tags="adj"/>
+    </def-cat>
+    <def-cat n="nom_takebbanit">
+      <cat-item lemma="business" tags="n.*"/>
+      <cat-item lemma="Business" tags="n.*"/>
+    </def-cat>
+    <def-cat n="nom_tifrat">
+      <cat-item lemma="solution" tags="n.*"/>
+      <cat-item lemma="Solution" tags="n.*"/>
+    </def-cat>
   </section-def-cats>
 
   <section-def-attrs>
@@ -47,6 +89,9 @@
     <def-attr n="a_cas">
       <attr-item tags="nom"/>
     </def-attr>
+    <def-attr n="a_state">
+      <attr-item tags="ann"/>
+    </def-attr>
   </section-def-attrs>
 
   <section-def-vars>
@@ -66,6 +111,156 @@
   </section-def-macros>
 
   <section-rules>
+
+    <rule comment="UI: I'm Feeling Lucky -> Sɛiɣ zzher">
+      <pattern>
+        <pattern-item n="prn"/>
+        <pattern-item n="vb_ili"/>
+        <pattern-item n="v_hulfu"/>
+        <pattern-item n="adj_asaedi"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="default" case="caseFirstWord">
+            <tags><tag><lit-tag v="default"/></tag></tags>
+            <lu>
+              <lit v="Sɛu"/>
+              <lit-tag v="vblex.past.p1.sg"/>
+            </lu>
+            <b pos="1"/>
+            <lu>
+              <lit v="zzher"/>
+              <lit-tag v="n.m.sg"/>
+            </lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+    <rule comment="UI: Sign in -> Kcem">
+      <pattern>
+        <pattern-item n="v_sign"/>
+        <pattern-item n="pr_deg"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="default" case="caseFirstWord">
+            <tags><tag><lit-tag v="default"/></tag></tags>
+            <lu>
+              <clip pos="1" side="tl" part="lem"/>
+              <lit-tag v="vblex.imp.p2.sg"/>
+            </lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+    <rule comment="UI: Business Solutions -> Tifratin i tkebbaniyin">
+      <pattern>
+        <pattern-item n="nom_takebbanit"/>
+        <pattern-item n="nom_tifrat"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="default" case="caseFirstWord">
+            <tags><tag><lit-tag v="default"/></tag></tags>
+            <lu>
+              <clip pos="2" side="tl" part="whole"/>
+            </lu>
+            <b pos="1"/>
+            <lu>
+              <lit v="i"/>
+              <lit-tag v="pr"/>
+            </lu>
+            <b/>
+            <lu>
+              <lit v="takebbanit"/>
+              <lit-tag v="n.f.pl.ann"/>
+            </lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+    <rule comment="UI: NP Search -> Anadi NP">
+      <pattern>
+        <pattern-item n="np"/>
+        <pattern-item n="v_nadi"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="default" case="caseFirstWord">
+            <tags><tag><lit-tag v="default"/></tag></tags>
+            <lu>
+              <lit v="Anadi"/>
+              <lit-tag v="n.m.sg"/>
+            </lu>
+            <b pos="1"/>
+            <lu>
+              <clip pos="1" side="tl" part="whole"/>
+            </lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: ADJ NOM -> NOM ADJ">
+      <pattern>
+        <pattern-item n="adj"/>
+        <pattern-item n="nom"/>
+      </pattern>
+      <action>
+        <choose>
+          <when>
+            <test><equal><clip pos="2" side="tl" part="a_num"/><lit v=""/></equal></test>
+            <let><clip pos="2" side="tl" part="a_num"/><lit-tag v="sg"/></let>
+          </when>
+        </choose>
+        <let><var n="v_gen"/><clip pos="1" side="tl" part="lem"/></let>
+        <modify-case><var n="v_gen"/><lit v="aa"/></modify-case>
+        <let><var n="v_num"/><clip pos="2" side="tl" part="lem"/></let>
+        <modify-case><var n="v_num"/><lit v="Aa"/></modify-case>
+        <out>
+          <chunk name="nom" case="caseFirstWord">
+            <tags><tag><lit-tag v="SN"/></tag></tags>
+            <lu>
+              <var n="v_num"/>
+              <lit-tag v="n"/>
+              <clip pos="2" side="tl" part="a_gen"/>
+              <clip pos="2" side="tl" part="a_num"/>
+            </lu>
+            <b pos="1"/>
+            <lu>
+              <var n="v_gen"/>
+              <lit-tag v="adj"/>
+              <clip pos="2" side="tl" part="a_gen"/>
+              <clip pos="2" side="tl" part="a_num"/>
+            </lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: ADJ (force sg if empty)">
+      <pattern>
+        <pattern-item n="adj"/>
+      </pattern>
+      <action>
+        <choose>
+          <when>
+            <test><equal><clip pos="1" side="tl" part="a_num"/><lit v=""/></equal></test>
+            <let><clip pos="1" side="tl" part="a_num"/><lit-tag v="sg"/></let>
+          </when>
+        </choose>
+        <out>
+          <chunk name="default" case="caseFirstWord">
+            <tags><tag><lit-tag v="default"/></tag></tags>
+            <lu><clip pos="1" side="tl" part="whole"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
     <rule comment="REGLA: DET NOM">
       <pattern>
         <pattern-item n="det"/>

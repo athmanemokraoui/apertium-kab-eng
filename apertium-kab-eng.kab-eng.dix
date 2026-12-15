@@ -441,6 +441,22 @@
       <e><p><l>arraw<s n="n"/><s n="m"/></l><r>child<s n="n"/></r></p></e>
       <e><p><l>tama<s n="n"/><s n="f"/></l><r>side<s n="n"/></r></p></e>
 
+
+      <!-- Google UI & Web essentials -->
+      <e><p><l>tugna<s n="n"/><s n="f"/></l><r>image<s n="n"/></r></p></e>
+      <e><p><l>anadi<s n="n"/><s n="m"/></l><r>search<s n="n"/></r></p></e>
+      <e r="RL"><p><l>leqqayen<s n="adj"/><s n="m"/></l><r>advanced<s n="adj"/></r></p></e>
+      <e><p><l>adellel<s n="n"/><s n="m"/></l><r>advertising<s n="n"/></r></p></e>
+      <e><p><l>tifrat<s n="n"/><s n="f"/></l><r>solution<s n="n"/></r></p></e>
+      <e><p><l>takebbanit<s n="n"/><s n="f"/></l><r>business<s n="n"/></r></p></e>
+      <e><p><l>tabaḍnit<s n="n"/><s n="f"/></l><r>privacy<s n="n"/></r></p></e>
+      <e><p><l>tawtilt<s n="n"/><s n="f"/></l><r>term<s n="n"/></r></p></e>
+      <e><p><l>asaɛdi<s n="adj"/><s n="m"/></l><r>lucky<s n="adj"/><s n="sint"/></r></p></e>
+      <e><p><l>ɣef<s n="pr"/></l><r>about<s n="pr"/></r></p></e>
+      <e><p><l>Google<s n="np"/><s n="al"/></l><r>Google<s n="np"/><s n="al"/></r></p></e>
+
+      <e r="RL"><p><l>kcem<s n="vblex"/></l><r>sign<s n="vblex"/></r></p></e>
+      <e r="RL"><p><l>zzher<s n="n"/><s n="m"/></l><r>luck<s n="n"/></r></p></e>
 </section>
 </dictionary>
 
