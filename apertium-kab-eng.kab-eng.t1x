@@ -336,32 +336,44 @@
       <action>
         <choose>
           <when>
-            <test><equal><clip pos="1" side="tl" part="a_tense"/><lit-tag v="past"/></equal></test>
-            <let><clip pos="1" side="tl" part="a_tense"/><lit-tag v="past"/></let>
-          </when>
-          <when>
             <test><equal><clip pos="1" side="tl" part="a_tense"/><lit-tag v="imp"/></equal></test>
-            <let><clip pos="1" side="tl" part="a_tense"/><lit-tag v="inf"/></let>
-            <let><clip pos="1" side="tl" part="a_pers"/><lit v=""/></let>
-            <let><clip pos="1" side="tl" part="a_nbr"/><lit v=""/></let>
+            <out>
+              <chunk name="vbser" case="caseFirstWord">
+                <tags><tag><lit-tag v="SV"/></tag></tags>
+                <lu>
+                  <clip pos="1" side="tl" part="lemh"/>
+                  <clip pos="1" side="tl" part="a_vtype"/>
+                  <lit-tag v="inf"/>
+                  <clip pos="1" side="tl" part="lemq"/>
+                </lu>
+              </chunk>
+            </out>
           </when>
           <otherwise>
-            <let><clip pos="1" side="tl" part="a_tense"/><lit-tag v="pres"/></let>
+            <choose>
+              <when>
+                <test><equal><clip pos="1" side="tl" part="a_tense"/><lit-tag v="past"/></equal></test>
+                <let><clip pos="1" side="tl" part="a_tense"/><lit-tag v="past"/></let>
+              </when>
+              <otherwise>
+                <let><clip pos="1" side="tl" part="a_tense"/><lit-tag v="pres"/></let>
+              </otherwise>
+            </choose>
+            <out>
+              <chunk name="vbser" case="caseFirstWord">
+                <tags><tag><lit-tag v="SV"/></tag></tags>
+                <lu>
+                  <clip pos="1" side="tl" part="lemh"/>
+                  <clip pos="1" side="tl" part="a_vtype"/>
+                  <clip pos="1" side="tl" part="a_tense"/>
+                  <clip pos="1" side="tl" part="a_pers"/>
+                  <clip pos="1" side="tl" part="a_nbr"/>
+                  <clip pos="1" side="tl" part="lemq"/>
+                </lu>
+              </chunk>
+            </out>
           </otherwise>
         </choose>
-        <out>
-          <chunk name="vbser" case="caseFirstWord">
-            <tags><tag><lit-tag v="SV"/></tag></tags>
-            <lu>
-              <clip pos="1" side="tl" part="lemh"/>
-              <clip pos="1" side="tl" part="a_vtype"/>
-              <clip pos="1" side="tl" part="a_tense"/>
-              <clip pos="1" side="tl" part="a_pers"/>
-              <clip pos="1" side="tl" part="a_nbr"/>
-              <clip pos="1" side="tl" part="lemq"/>
-            </lu>
-          </chunk>
-        </out>
       </action>
     </rule>
 
