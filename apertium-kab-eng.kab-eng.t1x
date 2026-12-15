@@ -40,6 +40,8 @@
     </def-cat>
     <def-cat n="ay_prt">
       <cat-item lemma="ay" tags="prt"/>
+      <cat-item lemma="la" tags="prt"/>
+      <cat-item lemma="La" tags="prt"/>
     </def-cat>
   </section-def-cats>
 
