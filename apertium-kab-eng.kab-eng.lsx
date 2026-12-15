@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dictionary type="separable">
+  <alphabet>abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàâäéèêëîïôöùûüçǧḥṛṣṭẓɛɣčČǦḤṚṢṬẒƐƔ-</alphabet>
+  <sdefs>
+    <sdef n="adv"/>
+    <sdef n="prt"/>
+    <sdef n="vblex"/>
+    <sdef n="prn"/>
+    <sdef n="neg"/>
+  </sdefs>
+  <pardefs>
+    <pardef n="any_vblex">
+      <e><p><l><s n="vblex"/></l><r><s n="vblex"/></r></p><re>.*</re></e>
+    </pardef>
+  </pardefs>
+  <section id="main" type="standard">
+    <!-- Marqueur de négation discontinu ur ... ara (sans ou avec pronom/particule) -->
+    <e lm="ur_ara">
+      <p><l>ur<s n="adv"/><t/></l><r>ur<s n="adv"/><s n="neg"/><t/></r></p>
+      <par n="any_vblex"/>
+      <p><l><t/>ara<s n="adv"/></l><r><t/>ara<s n="adv"/><s n="neg"/></r></p>
+    </e>
+  </section>
+</dictionary>

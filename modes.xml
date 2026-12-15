@@ -18,6 +18,9 @@
         <file name="kab-eng.prob"/>
       </program>
       <program name="apertium-pretransfer"/>
+      <program name="lsx-proc">
+        <file name="kab-eng.autoseq.bin"/>
+      </program>
       <program name="lt-proc -b">
         <file name="kab-eng.autobil.bin"/>
       </program>
@@ -65,6 +68,9 @@
       </program>
 
       <program name="apertium-pretransfer"/>
+      <program name="lsx-proc">
+        <file name="eng-kab.autoseq.bin"/>
+      </program>
       <program name="lt-proc -b">
         <file name="eng-kab.autobil.bin"/>
       </program>

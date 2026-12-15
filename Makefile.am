@@ -22,6 +22,7 @@ TARGETS_COMMON =		\
 	$(PREFIX1).rlx.bin	\
 	$(PREFIX1).autobil.bin	\
 	$(PREFIX1).autolex.bin	\
+	$(PREFIX1).autoseq.bin	\
 	$(PREFIX1).autogen.bin	\
 	$(PREFIX1).autopgen.bin	\
 	$(PREFIX1).t1x.bin	\
@@ -32,6 +33,7 @@ TARGETS_COMMON =		\
 	$(PREFIX2).rlx.bin	\
 	$(PREFIX2).autobil.bin	\
 	$(PREFIX2).autolex.bin	\
+	$(PREFIX2).autoseq.bin	\
 	$(PREFIX2).autogen.bin	\
 	$(PREFIX2).autopgen.bin	\
 	$(PREFIX2).t1x.bin	\
@@ -145,6 +147,12 @@ $(PREFIX1).autolex.bin: $(BASENAME).$(PREFIX1).lrx
 $(PREFIX2).autolex.bin: $(BASENAME).$(PREFIX2).lrx
 	lrx-comp $< $@
 
+$(PREFIX1).autoseq.bin: $(BASENAME).$(PREFIX1).lsx
+	lsx-comp lr $< $@
+
+$(PREFIX2).autoseq.bin: $(BASENAME).$(PREFIX2).lsx
+	lsx-comp lr $< $@
+
 
 ###############################################################################
 ## Structural transfer rules
@@ -194,6 +202,8 @@ EXTRA_DIST=					\
 			$(BASENAME).$(PREFIX1).lrx	\
 			$(BASENAME).$(PREFIX1).dix	\
 			$(BASENAME).$(PREFIX2).lrx	\
+			$(BASENAME).$(PREFIX1).lsx	\
+			$(BASENAME).$(PREFIX2).lsx	\
 		$(BASENAME).$(PREFIX1).t1x	\
 		$(BASENAME).$(PREFIX1).t2x	\
 		$(BASENAME).$(PREFIX1).t3x	\

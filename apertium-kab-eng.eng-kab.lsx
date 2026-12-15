@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dictionary type="separable">
+  <alphabet>abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'-</alphabet>
+  <sdefs>
+    <sdef n="vblex"/>
+    <sdef n="adv"/>
+    <sdef n="pr"/>
+    <sdef n="sep"/>
+  </sdefs>
+  <pardefs>
+    <pardef n="v_tags">
+      <e><p><l><s n="vblex"/></l><r><s n="vblex"/></r></p><re>.*</re></e>
+    </pardef>
+  </pardefs>
+  <section id="main" type="standard">
+    <!-- Verbes à particule anglais fréquents -->
+    <e lm="look for">
+      <p><l>look</l><r>look# for</r></p>
+      <par n="v_tags"/>
+      <p><l><t/>for<s n="pr"/></l><r></r></p>
+    </e>
+    <e lm="wake up">
+      <p><l>wake</l><r>wake# up</r></p>
+      <par n="v_tags"/>
+      <p><l><t/>up<s n="adv"/></l><r></r></p>
+    </e>
+    <e lm="come back">
+      <p><l>come</l><r>come# back</r></p>
+      <par n="v_tags"/>
+      <p><l><t/>back<s n="adv"/></l><r></r></p>
+    </e>
+  </section>
+</dictionary>
