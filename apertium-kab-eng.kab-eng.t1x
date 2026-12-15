@@ -52,6 +52,7 @@
       <attr-item tags="impf"/>
       <attr-item tags="neg"/>
       <attr-item tags="imp"/>
+      <attr-item tags="pprs"/>
       <attr-item tags="pres"/>
       <attr-item tags="inf"/>
     </def-attr>
