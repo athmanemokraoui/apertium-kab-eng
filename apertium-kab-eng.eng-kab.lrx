@@ -11,6 +11,11 @@
       <select lemma="energía" tags="n.*"/>
     </match>
   </rule>
+  <rule>
+    <match lemma="live" tags="vblex.*">
+      <select lemma="zdeɣ" tags="vblex.*"/>
+    </match>
+  </rule>
 </rules>
 
 <!--

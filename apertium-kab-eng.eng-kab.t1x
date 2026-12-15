@@ -10,6 +10,14 @@
     <def-cat n="prn">
       <cat-item tags="prn.*"/>
     </def-cat>
+    <def-cat n="adv_how">
+      <cat-item lemma="how" tags="adv.itg"/>
+      <cat-item lemma="How" tags="adv.itg"/>
+    </def-cat>
+    <def-cat n="adv_far">
+      <cat-item lemma="far" tags="adv"/>
+      <cat-item lemma="far" tags="adj.*"/>
+    </def-cat>
     <def-cat n="v_do">
       <cat-item lemma="do" tags="vblex.*"/>
       <cat-item lemma="do" tags="vbdo.*"/>
@@ -253,6 +261,84 @@
 
 
 
+
+    
+    <rule comment="REGLA: HOW + FAR (Acḥal i yebɛed wanda)">
+      <pattern>
+        <pattern-item n="adv_how"/>
+        <pattern-item n="adv_far"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="adv" case="caseFirstWord">
+            <tags><tag><lit-tag v="ADV"/></tag></tags>
+            <lu><lit v="acḥal"/><lit-tag v="adv"/></lu>
+            <b pos="1"/>
+            <lu><lit v="i"/><lit-tag v="pr"/></lu>
+            <b/>
+            <lu><lit v="bɛed"/><lit-tag v="vblex.past.p3.sg.m"/></lu>
+            <b/>
+            <lu><lit v="wanda"/><lit-tag v="adv"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: DO + PRN + VERB (question)">
+      <pattern>
+        <pattern-item n="v_do"/>
+        <pattern-item n="prn"/>
+        <pattern-item n="verb"/>
+      </pattern>
+      <action>
+        <choose>
+          <when>
+            <test><or>
+              <equal><clip pos="1" side="sl" part="a_tense"/><lit-tag v="past"/></equal>
+              <equal><clip pos="3" side="tl" part="lemh"/><lit v="issin"/></equal>
+            </or></test>
+            <let><var n="v_tense"/><lit-tag v="past"/></let>
+          </when>
+          <otherwise>
+            <let><var n="v_tense"/><lit-tag v="impf"/></let>
+          </otherwise>
+        </choose>
+        <choose>
+          <when>
+            <test><equal><clip pos="2" side="tl" part="a_pers"/><lit-tag v="p3"/></equal></test>
+            <out>
+              <chunk name="verb" case="caseFirstWord">
+                <tags><tag><lit-tag v="SV"/></tag></tags>
+                <lu>
+                  <clip pos="3" side="tl" part="lemh"/>
+                  <lit-tag v="vblex"/>
+                  <var n="v_tense"/>
+                  <clip pos="2" side="tl" part="a_pers"/>
+                  <clip pos="2" side="tl" part="a_num"/>
+                  <clip pos="2" side="tl" part="a_gen"/>
+                  <clip pos="3" side="tl" part="lemq"/>
+                </lu>
+              </chunk>
+            </out>
+          </when>
+          <otherwise>
+            <out>
+              <chunk name="verb" case="caseFirstWord">
+                <tags><tag><lit-tag v="SV"/></tag></tags>
+                <lu>
+                  <clip pos="3" side="tl" part="lemh"/>
+                  <lit-tag v="vblex"/>
+                  <var n="v_tense"/>
+                  <clip pos="2" side="tl" part="a_pers"/>
+                  <clip pos="2" side="tl" part="a_num"/>
+                  <clip pos="3" side="tl" part="lemq"/>
+                </lu>
+              </chunk>
+            </out>
+          </otherwise>
+        </choose>
+      </action>
+    </rule>
 
     <rule comment="REGLA: PRN + DO + NOT + VERB - Ur V ara">
       <pattern>
