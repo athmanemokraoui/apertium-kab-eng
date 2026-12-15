@@ -10,6 +10,9 @@
     <def-cat n="nom">
       <cat-item tags="n.*"/>
     </def-cat>
+    <def-cat n="prt_ur">
+      <cat-item lemma="ur" tags="prt"/>
+    </def-cat>
     <def-cat n="prt_ara">
       <cat-item lemma="ara" tags="prt"/>
     </def-cat>
@@ -92,6 +95,95 @@
   </section-def-macros>
 
   <section-rules>
+
+    <rule comment="REGLA: UR + AD + VERB (future negative)">
+      <pattern>
+        <pattern-item n="prt_ur"/>
+        <pattern-item n="prt_ad"/>
+        <pattern-item n="verb"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="fut_verb" case="caseFirstWord">
+            <tags><tag><lit-tag v="SV"/></tag></tags>
+            <lu><lit v="will"/><lit-tag v="vaux.inf"/></lu>
+            <b pos="1"/>
+            <lu><lit v="not"/><lit-tag v="adv"/></lu>
+            <b pos="2"/>
+            <lu>
+              <clip pos="3" side="tl" part="lemh"/>
+              <clip pos="3" side="tl" part="a_vtype"/>
+              <lit-tag v="inf"/>
+              <clip pos="3" side="tl" part="lemq"/>
+            </lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: UR + VERB (negation)">
+      <pattern>
+        <pattern-item n="prt_ur"/>
+        <pattern-item n="verb"/>
+      </pattern>
+      <action>
+        <choose>
+          <when>
+            <test><equal><clip pos="2" side="tl" part="a_vtype"/><lit-tag v="vbmod"/></equal></test>
+            <out>
+              <chunk name="verb" case="caseFirstWord">
+                <tags><tag><lit-tag v="SV"/></tag></tags>
+                <lu>
+                  <clip pos="2" side="tl" part="lemh"/>
+                  <lit-tag v="vbmod.pres"/>
+                </lu>
+                <b pos="1"/>
+                <lu><lit v="not"/><lit-tag v="adv"/></lu>
+              </chunk>
+            </out>
+          </when>
+          <when>
+            <test><or>
+              <equal><clip pos="2" side="sl" part="a_tense"/><lit-tag v="neg"/></equal>
+              <equal><clip pos="2" side="sl" part="a_tense"/><lit-tag v="past"/></equal>
+            </or></test>
+            <out>
+              <chunk name="verb" case="caseFirstWord">
+                <tags><tag><lit-tag v="SV"/></tag></tags>
+                <lu><lit v="do"/><lit-tag v="vbdo.past"/></lu>
+                <b pos="1"/>
+                <lu><lit v="not"/><lit-tag v="adv"/></lu>
+                <b/>
+                <lu>
+                  <clip pos="2" side="tl" part="lemh"/>
+                  <clip pos="2" side="tl" part="a_vtype"/>
+                  <lit-tag v="inf"/>
+                  <clip pos="2" side="tl" part="lemq"/>
+                </lu>
+              </chunk>
+            </out>
+          </when>
+          <otherwise>
+            <out>
+              <chunk name="verb" case="caseFirstWord">
+                <tags><tag><lit-tag v="SV"/></tag></tags>
+                <lu><lit v="do"/><lit-tag v="vbdo.pres"/></lu>
+                <b pos="1"/>
+                <lu><lit v="not"/><lit-tag v="adv"/></lu>
+                <b/>
+                <lu>
+                  <clip pos="2" side="tl" part="lemh"/>
+                  <clip pos="2" side="tl" part="a_vtype"/>
+                  <lit-tag v="inf"/>
+                  <clip pos="2" side="tl" part="lemq"/>
+                </lu>
+              </chunk>
+            </out>
+          </otherwise>
+        </choose>
+      </action>
+    </rule>
+
     <rule comment="REGLA: ACHAL">
       <pattern>
         <pattern-item n="achal"/>
