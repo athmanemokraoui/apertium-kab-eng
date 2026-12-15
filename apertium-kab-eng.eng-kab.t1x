@@ -175,6 +175,7 @@
     <def-var n="v_tense"/>
     <def-var n="v_num"/>
     <def-var n="v_gen"/>
+      <def-var n="v_achal"/>
   </section-def-vars>
 
   <section-def-macros>
@@ -269,10 +270,12 @@
         <pattern-item n="adv_far"/>
       </pattern>
       <action>
+        <let><var n="v_achal"/><lit v="acḥal"/></let>
+        <modify-case><var n="v_achal"/><clip pos="1" side="sl" part="lemh"/></modify-case>
         <out>
           <chunk name="adv" case="caseFirstWord">
             <tags><tag><lit-tag v="ADV"/></tag></tags>
-            <lu><lit v="acḥal"/><lit-tag v="adv"/></lu>
+            <lu><var n="v_achal"/><lit-tag v="adv"/></lu>
             <b pos="1"/>
             <lu><lit v="i"/><lit-tag v="pr"/></lu>
             <b/>

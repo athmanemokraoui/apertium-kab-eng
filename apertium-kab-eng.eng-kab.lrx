@@ -16,6 +16,18 @@
       <select lemma="zdeɣ" tags="vblex.*"/>
     </match>
   </rule>
+  <rule weight="0.5">
+    <match lemma="from" tags="pr">
+      <select lemma="seg" tags="pr"/>
+    </match>
+  </rule>
+  <rule weight="2.0">
+    <match lemma="far"/>
+    <repeat from="0" upto="6"><match/></repeat>
+    <match lemma="from" tags="pr">
+      <select lemma="ɣef" tags="pr"/>
+    </match>
+  </rule>
 </rules>
 
 <!--

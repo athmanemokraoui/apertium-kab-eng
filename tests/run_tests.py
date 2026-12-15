@@ -17,7 +17,7 @@ CASES = [
     ("eng-kab", "I do not know", "Ur ssineɣ ara"),
     ("eng-kab", "Do you know?", "tessneḍ?"),
     ("eng-kab", "Do you live here?", "tzeddɣeḍ da?"),
-    ("eng-kab", "How far do you live from here?", "acḥal i yebɛed wanda tzeddɣeḍ seg da?"),
+    ("eng-kab", "How far do you live from here?", "Acḥal i yebɛed wanda tzeddɣeḍ ɣef da?"),
     ("kab-eng", "Ur yečči ara", "did not eat"),
     ("kab-eng", "Ur ẓriɣ ara", "did not see"),
     ("kab-eng", "Ur ad iruḥ ara", "will not go"),
