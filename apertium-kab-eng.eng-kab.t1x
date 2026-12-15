@@ -623,8 +623,8 @@
                   <lit-tag v="vblex"/>
                   <lit-tag v="past"/>
                   <lit-tag v="p3"/>
-                  <lit-tag v="m"/>
                   <lit-tag v="sg"/>
+                  <lit-tag v="m"/>
                 </lu>
               </chunk>
             </out>
