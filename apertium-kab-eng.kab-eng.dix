@@ -98,6 +98,7 @@
     <sdef n="mf"/>
     <sdef n="obj"/>
     <sdef n="subj"/>
+    <sdef n="stat" c="State verb"/>
   </sdefs>
 
    <section id="main" type="standard">
@@ -504,6 +505,17 @@
       <e r="LR"><p><l>dayen<s n="adv"/></l><r>enough<s n="adv"/></r></p></e>
       <e r="LR"><p><l>aneggaru<s n="adj"/><s n="m"/></l><r>last<s n="adj"/></r></p></e>
       <e r="LR"><p><l>tubeṛ<s n="n"/><s n="m"/></l><r>October<s n="np"/><s n="al"/></r></p></e>
+      <e r="RL"><p><l>mecṭuḥ<s n="vblex"/><s n="stat"/></l><r>small<s n="adj"/><s n="sint"/></r></p></e>
+      <e r="RL"><p><l>ifsus<s n="vblex"/><s n="stat"/></l><r>light<s n="adj"/><s n="sint"/></r></p></e>
+      <e r="RL"><p><l>aẓay<s n="vblex"/><s n="stat"/></l><r>heavy<s n="adj"/><s n="sint"/></r></p></e>
+      <e r="RL"><p><l>ishil<s n="vblex"/><s n="stat"/></l><r>easy<s n="adj"/><s n="sint"/></r></p></e>
+      <e r="RL"><p><l>irxis<s n="vblex"/><s n="stat"/></l><r>cheap<s n="adj"/><s n="sint"/></r></p></e>
+      <e r="RL"><p><l>iwzil<s n="vblex"/><s n="stat"/></l><r>short<s n="adj"/><s n="sint"/></r></p></e>
+      <e r="RL"><p><l>uzur<s n="vblex"/><s n="stat"/></l><r>thick<s n="adj"/><s n="sint"/></r></p></e>
+      <e r="RL"><p><l>zegzew<s n="vblex"/><s n="stat"/></l><r>green<s n="adj"/><s n="sint"/></r></p></e>
+      <e r="RL"><p><l>iwriɣ<s n="vblex"/><s n="stat"/></l><r>yellow<s n="adj"/><s n="sint"/></r></p></e>
+      <e r="RL"><p><l>iẓid<s n="vblex"/><s n="stat"/></l><r>sweet<s n="adj"/><s n="sint"/></r></p></e>
+      <e r="RL"><p><l>mucaɛ<s n="vblex"/><s n="stat"/></l><r>famous<s n="adj"/></r></p></e>
 </section>
 </dictionary>
 

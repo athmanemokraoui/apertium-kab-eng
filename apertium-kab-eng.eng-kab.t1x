@@ -14,6 +14,10 @@
       <cat-item lemma="do" tags="vblex.*"/>
       <cat-item lemma="do" tags="vbdo.*"/>
     </def-cat>
+    <def-cat n="v_stat">
+      <cat-item tags="vblex.stat"/>
+      <cat-item tags="vblex.stat.*"/>
+    </def-cat>
     <def-cat n="verb">
       <cat-item tags="vblex.*"/>
       <cat-item tags="vbser.*"/>
@@ -172,6 +176,79 @@
   </section-def-macros>
 
   <section-rules>
+
+    <rule comment="REGLA: PRN + BE + STAT -> Verbe d'état (§10.3)">
+      <pattern>
+        <pattern-item n="prn"/>
+        <pattern-item n="vb_ili"/>
+        <pattern-item n="v_stat"/>
+      </pattern>
+      <action>
+        <choose>
+          <when>
+            <test><equal><clip pos="1" side="tl" part="a_gen"/><lit-tag v="f"/></equal></test>
+            <let><var n="v_gen"/><lit-tag v="f"/></let>
+          </when>
+          <otherwise>
+            <let><var n="v_gen"/><lit-tag v="m"/></let>
+          </otherwise>
+        </choose>
+        <choose>
+          <when>
+            <test><or>
+              <equal><clip pos="1" side="tl" part="a_pers"/><lit-tag v="p3"/></equal>
+              <and>
+                <equal><clip pos="1" side="tl" part="a_pers"/><lit-tag v="p2"/></equal>
+                <equal><clip pos="1" side="tl" part="a_nbr"/><lit-tag v="pl"/></equal>
+              </and>
+            </or></test>
+            <out>
+              <chunk name="verb" case="caseFirstWord">
+                <tags><tag><lit-tag v="SV"/></tag></tags>
+                <lu>
+                  <clip pos="3" side="tl" part="lemh"/>
+                  <lit-tag v="vblex.past"/>
+                  <clip pos="1" side="tl" part="a_pers"/>
+                  <clip pos="1" side="tl" part="a_num"/>
+                  <var n="v_gen"/>
+                </lu>
+              </chunk>
+            </out>
+          </when>
+          <otherwise>
+            <out>
+              <chunk name="verb" case="caseFirstWord">
+                <tags><tag><lit-tag v="SV"/></tag></tags>
+                <lu>
+                  <clip pos="3" side="tl" part="lemh"/>
+                  <lit-tag v="vblex.past"/>
+                  <clip pos="1" side="tl" part="a_pers"/>
+                  <clip pos="1" side="tl" part="a_num"/>
+                </lu>
+              </chunk>
+            </out>
+          </otherwise>
+        </choose>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: V_STAT fallback">
+      <pattern>
+        <pattern-item n="v_stat"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="verb" case="caseFirstWord">
+            <tags><tag><lit-tag v="SV"/></tag></tags>
+            <lu>
+              <clip pos="1" side="tl" part="lemh"/>
+              <lit-tag v="vblex.past.p3.sg.m"/>
+            </lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
 
     <rule comment="REGLA: PRN + DO + NOT + VERB -> Ur V ara">
       <pattern>
