@@ -517,6 +517,15 @@
       <e r="RL"><p><l>iẓid<s n="vblex"/><s n="stat"/></l><r>sweet<s n="adj"/><s n="sint"/></r></p></e>
       <e r="RL"><p><l>mucaɛ<s n="vblex"/><s n="stat"/></l><r>famous<s n="adj"/></r></p></e>
       <e r="RL"><p><l>netta<s n="prn"/><s n="pers"/><s n="p3"/><s n="m"/><s n="sg"/></l><r>prpers<s n="prn"/><s n="subj"/><s n="p3"/><s n="nt"/><s n="sg"/></r></p></e>
+    <e><p><l>Tom<s n="np"/><s n="ant"/><s n="m"/></l><r>Tom<s n="np"/><s n="ant"/><s n="m"/></r></p></e>
+    <e><p><l>Mary<s n="np"/><s n="ant"/><s n="f"/></l><r>Mary<s n="np"/><s n="ant"/><s n="f"/></r></p></e>
+    <e><p><l>Sami<s n="np"/><s n="ant"/><s n="m"/></l><r>Sami<s n="np"/><s n="ant"/><s n="m"/></r></p></e>
+    <e><p><l>Marie<s n="np"/><s n="ant"/><s n="f"/></l><r>Marie<s n="np"/><s n="ant"/><s n="f"/></r></p></e>
+    <e><p><l>Boston<s n="np"/><s n="top"/></l><r>Boston<s n="np"/><s n="top"/></r></p></e>
+    <e r="LR"><p><l>ulac<s n="adv"/></l><r>no<s n="adv"/></r></p></e>
+    <e r="LR"><p><l>yiwen<s n="prn"/></l><r>one<s n="prn"/><s n="dem"/><s n="mf"/><s n="sg"/></r></p></e>
+    <e r="LR"><p><l>acimi<s n="adv"/><s n="itg"/></l><r>why<s n="adv"/><s n="itg"/></r></p></e>
+    <e r="LR"><p><l>iwacu<s n="adv"/><s n="itg"/></l><r>why<s n="adv"/><s n="itg"/></r></p></e>
 </section>
 </dictionary>
 
