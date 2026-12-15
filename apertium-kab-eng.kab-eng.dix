@@ -472,6 +472,23 @@
       <e r="RL"><p><l>snulfu<s n="vblex"/></l><r>create<s n="vblex"/></r></p></e>
       <e r="RL"><p><l>zdat<s n="adv"/></l><r>next<s n="adj"/></r></p></e>
       <e r="RL"><p><l>zdat<s n="adv"/></l><r>next<s n="adv"/></r></p></e>
+      <e><p><l>asaru<s n="n"/><s n="m"/></l><r>film<s n="n"/></r></p></e>
+      <e><p><l>tawacult<s n="n"/><s n="f"/></l><r>family<s n="n"/></r></p></e>
+      <e><p><l>aselmad<s n="n"/><s n="m"/></l><r>teacher<s n="n"/></r></p></e>
+      <e><p><l>imawlan<s n="n"/><s n="m"/><s n="pl"/></l><r>parent<s n="n"/><s n="pl"/></r></p></e>
+      <e><p><l>rwel<s n="vblex"/></l><r>escape<s n="vblex"/></r></p></e>
+      <e><p><l>aker<s n="vblex"/></l><r>steal<s n="vblex"/></r></p></e>
+      <e r="LR"><p><l>anef<s n="vblex"/></l><r>leave<s n="vblex"/></r></p></e>
+      <e><p><l>bedd<s n="vblex"/></l><r>stand<s n="vblex"/></r></p></e>
+      <e><p><l>kreh<s n="vblex"/></l><r>hate<s n="vblex"/></r></p></e>
+      <e r="LR"><p><l>steqsi<s n="vblex"/></l><r>ask<s n="vblex"/></r></p></e>
+      <e><p><l>gen<s n="vblex"/></l><r>sleep<s n="vblex"/></r></p></e>
+      <e><p><l>siwel<s n="vblex"/></l><r>call<s n="vblex"/></r></p></e>
+      <e><p><l>kfu<s n="vblex"/></l><r>finish<s n="vblex"/></r></p></e>
+      <e><p><l>ssired<s n="vblex"/></l><r>wash<s n="vblex"/></r></p></e>
+      <e r="LR"><p><l>imir<s n="adv"/></l><r>then<s n="adv"/></r></p></e>
+      <e r="LR"><p><l>tin<s n="prn"/><s n="dem"/><s n="f"/><s n="sg"/></l><r>that<s n="prn"/><s n="dem"/><s n="mf"/><s n="sg"/></r></p></e>
+      <e r="LR"><p><l>win<s n="prn"/><s n="dem"/><s n="m"/><s n="sg"/></l><r>that<s n="prn"/><s n="dem"/><s n="mf"/><s n="sg"/></r></p></e>
 </section>
 </dictionary>
 
