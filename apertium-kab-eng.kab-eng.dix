@@ -457,6 +457,20 @@
 
       <e r="RL"><p><l>kcem<s n="vblex"/></l><r>sign<s n="vblex"/></r></p></e>
       <e r="RL"><p><l>zzher<s n="n"/><s n="m"/></l><r>luck<s n="n"/></r></p></e>
+      <e r="RL"><p><l>seqdec<s n="vblex"/></l><r>use<s n="vblex"/></r></p></e>
+      <e r="RL"><p><l>inek<s n="det"/><s n="pos"/></l><r>your<s n="det"/><s n="pos"/></r></p></e>
+      <e r="RL"><p><l>inek<s n="det"/><s n="pos"/></l><r>prpers<s n="det"/><s n="pos"/><s n="p2"/><s n="mf"/></r></p></e>
+      <e r="RL"><p><l>amiḍan<s n="n"/><s n="m"/></l><r>account<s n="n"/></r></p></e>
+      <e r="RL"><p><l>imayl<s n="n"/><s n="m"/></l><r>email<s n="n"/></r></p></e>
+      <e r="RL"><p><l>tilifun<s n="n"/><s n="m"/></l><r>phone<s n="n"/></r></p></e>
+      <e r="RL"><p><l>uslig<s n="adj"/><s n="m"/></l><r>private<s n="adj"/></r></p></e>
+      <e r="RL"><p><l>inig<s n="vblex"/></l><r>browse<s n="vblex"/></r></p></e>
+      <e r="RL"><p><l>asfaylu<s n="n"/><s n="m"/></l><r>window<s n="n"/></r></p></e>
+      <e r="RL"><p><l>inebgi<s n="n"/><s n="m"/></l><r>guest<s n="n"/></r></p></e>
+      <e r="RL"><p><l>askar<s n="n"/><s n="m"/></l><r>mode<s n="n"/></r></p></e>
+      <e r="RL"><p><l>snulfu<s n="vblex"/></l><r>create<s n="vblex"/></r></p></e>
+      <e r="RL"><p><l>zdat<s n="adv"/></l><r>next<s n="adj"/></r></p></e>
+      <e r="RL"><p><l>zdat<s n="adv"/></l><r>next<s n="adv"/></r></p></e>
 </section>
 </dictionary>
 

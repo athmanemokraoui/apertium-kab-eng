@@ -59,6 +59,63 @@
       <cat-item lemma="solution" tags="n.*"/>
       <cat-item lemma="Solution" tags="n.*"/>
     </def-cat>
+
+    <def-cat n="v_use">
+      <cat-item lemma="use" tags="vblex.*"/>
+      <cat-item lemma="Use" tags="vblex.*"/>
+    </def-cat>
+    <def-cat n="det_pos2">
+      <cat-item lemma="your" tags="det.pos.*"/>
+      <cat-item lemma="Your" tags="det.pos.*"/>
+      <cat-item lemma="prpers" tags="det.pos.p2.*"/>
+    </def-cat>
+    <def-cat n="nom_account">
+      <cat-item lemma="account" tags="n.*"/>
+      <cat-item lemma="Account" tags="n.*"/>
+    </def-cat>
+    <def-cat n="v_forget">
+      <cat-item lemma="forget" tags="vblex.past"/>
+      <cat-item lemma="Forget" tags="vblex.past"/>
+    </def-cat>
+    <def-cat n="nom_email">
+      <cat-item lemma="email" tags="n.*"/>
+      <cat-item lemma="Email" tags="n.*"/>
+    </def-cat>
+    <def-cat n="adv_not">
+      <cat-item lemma="not" tags="adv"/>
+      <cat-item lemma="Not" tags="adv"/>
+    </def-cat>
+    <def-cat n="adj_private">
+      <cat-item lemma="private" tags="adj"/>
+      <cat-item lemma="private" tags="adj.*"/>
+    </def-cat>
+    <def-cat n="v_browse">
+      <cat-item lemma="browse" tags="vblex.*"/>
+    </def-cat>
+    <def-cat n="nom_window">
+      <cat-item lemma="window" tags="n.*"/>
+    </def-cat>
+    <def-cat n="pr_to">
+      <cat-item lemma="to" tags="pr"/>
+    </def-cat>
+    <def-cat n="nom_guest">
+      <cat-item lemma="guest" tags="n.*"/>
+      <cat-item lemma="Guest" tags="n.*"/>
+    </def-cat>
+    <def-cat n="nom_mode">
+      <cat-item lemma="mode" tags="n.*"/>
+      <cat-item lemma="Mode" tags="n.*"/>
+    </def-cat>
+    <def-cat n="v_create">
+      <cat-item lemma="create" tags="vblex.*"/>
+      <cat-item lemma="Create" tags="vblex.*"/>
+    </def-cat>
+    <def-cat n="x_next">
+      <cat-item lemma="next" tags="adj"/>
+      <cat-item lemma="Next" tags="adj"/>
+      <cat-item lemma="next" tags="adv"/>
+      <cat-item lemma="Next" tags="adv"/>
+    </def-cat>
   </section-def-cats>
 
   <section-def-attrs>
@@ -111,6 +168,164 @@
   </section-def-macros>
 
   <section-rules>
+
+    <rule comment="UI: Use private browsing window to sign in">
+      <pattern>
+        <pattern-item n="v_use"/>
+        <pattern-item n="adj_private"/>
+        <pattern-item n="v_browse"/>
+        <pattern-item n="nom_window"/>
+        <pattern-item n="pr_to"/>
+        <pattern-item n="v_sign"/>
+        <pattern-item n="pr_deg"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="default" case="caseFirstWord">
+            <tags><tag><lit-tag v="default"/></tag></tags>
+            <lu><lit v="Seqdec"/><lit-tag v="vblex.imp.p2.sg"/></lu>
+            <b pos="1"/>
+            <lu><lit v="asfaylu"/><lit-tag v="n.m.sg"/></lu>
+            <b pos="2"/>
+            <lu><lit v="n"/><lit-tag v="pr"/></lu>
+            <b/>
+            <lu><lit v="tunigin"/><lit-tag v="n.f.sg.ann"/></lu>
+            <b pos="3"/>
+            <lu><lit v="uslig"/><lit-tag v="adj.f.sg"/></lu>
+            <b pos="4"/>
+            <lu><lit v="akken"/><lit-tag v="cnjsub"/></lu>
+            <b pos="5"/>
+            <lu><lit v="ad"/><lit-tag v="adv"/></lu>
+            <b pos="6"/>
+            <lu><lit v="kcem"/><lit-tag v="vblex.prs.p2.sg"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+    <rule comment="UI: Use your NP Account -> Seqdec amiḍan-ik NP">
+      <pattern>
+        <pattern-item n="v_use"/>
+        <pattern-item n="det_pos2"/>
+        <pattern-item n="np"/>
+        <pattern-item n="nom_account"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="default" case="caseFirstWord">
+            <tags><tag><lit-tag v="default"/></tag></tags>
+            <lu><lit v="Seqdec"/><lit-tag v="vblex.imp.p2.sg"/></lu>
+            <b pos="1"/>
+            <lu><lit v="amiḍan"/><lit-tag v="n.m.sg.px.p2.sg.m"/></lu>
+            <b pos="2"/>
+            <lu><clip pos="3" side="tl" part="whole"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+    <rule comment="UI: using Guest mode -> useqdec n uskar n yinebgi">
+      <pattern>
+        <pattern-item n="v_use"/>
+        <pattern-item n="nom_guest"/>
+        <pattern-item n="nom_mode"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="default" case="caseFirstWord">
+            <tags><tag><lit-tag v="default"/></tag></tags>
+            <lu><lit v="aseqdec"/><lit-tag v="n.m.sg.ann"/></lu>
+            <b pos="1"/>
+            <lu><lit v="n"/><lit-tag v="pr"/></lu>
+            <b/>
+            <lu><lit v="askar"/><lit-tag v="n.m.sg.ann"/></lu>
+            <b pos="2"/>
+            <lu><lit v="n"/><lit-tag v="pr"/></lu>
+            <b/>
+            <lu><lit v="inebgi"/><lit-tag v="n.m.sg.ann"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+    <rule comment="UI: Not your NOM -> Mačči d NOM-ik">
+      <pattern>
+        <pattern-item n="adv_not"/>
+        <pattern-item n="det_pos2"/>
+        <pattern-item n="nom"/>
+      </pattern>
+      <action>
+        <let><var n="v_num"/><clip pos="3" side="tl" part="lem"/></let>
+        <modify-case><var n="v_num"/><lit v="aa"/></modify-case>
+        <out>
+          <chunk name="default" case="caseFirstWord">
+            <tags><tag><lit-tag v="default"/></tag></tags>
+            <lu><lit v="Mačči"/><lit-tag v="adv"/></lu>
+            <b pos="1"/>
+            <lu><lit v="d"/><lit-tag v="pr"/></lu>
+            <b pos="2"/>
+            <lu>
+              <var n="v_num"/>
+              <lit-tag v="n"/>
+              <clip pos="3" side="tl" part="a_gen"/>
+              <clip pos="3" side="tl" part="a_num"/>
+              <lit-tag v="px.p2.sg.m"/>
+            </lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+    <rule comment="UI: Forgot email -> Tettuḍ imayl">
+      <pattern>
+        <pattern-item n="v_forget"/>
+        <pattern-item n="nom_email"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="default" case="caseFirstWord">
+            <tags><tag><lit-tag v="default"/></tag></tags>
+            <lu><lit v="Ttu"/><lit-tag v="vblex.past.p2.sg"/></lu>
+            <b pos="1"/>
+            <lu><lit v="imayl"/><lit-tag v="n.m.sg"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+    <rule comment="UI: Create account -> Snulfu-d amiḍan">
+      <pattern>
+        <pattern-item n="v_create"/>
+        <pattern-item n="nom_account"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="default" case="caseFirstWord">
+            <tags><tag><lit-tag v="default"/></tag></tags>
+            <lu><lit v="Snulfu"/><lit-tag v="vblex.imp.p2.sg.dir.prox"/></lu>
+            <b pos="1"/>
+            <lu><lit v="amiḍan"/><lit-tag v="n.m.sg"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+    <rule comment="UI: Next -> Ɣer zdat">
+      <pattern>
+        <pattern-item n="x_next"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="default" case="caseFirstWord">
+            <tags><tag><lit-tag v="default"/></tag></tags>
+            <lu><lit v="Ɣer"/><lit-tag v="pr"/></lu>
+            <b/>
+            <lu><lit v="zdat"/><lit-tag v="adv"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
 
     <rule comment="UI: I'm Feeling Lucky -> Sɛiɣ zzher">
       <pattern>
