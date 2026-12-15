@@ -19,6 +19,8 @@
     <sdef n="adv"             c="Adverb"/>
     <sdef n="ij"              c="Interjection"/>
     <sdef n="adj"             c="Adjective"/>
+    <sdef n="rel"/>
+    <sdef n="tn"/>
     <sdef n="prn"             c="Pronoun"/>
 
     <sdef n="attr"            c="Attributive"/>
@@ -568,6 +570,16 @@
     <e r="LR"><p><l>la<s n="prt"/></l><r>la<s n="prt"/></r></p></e>
     <e r="LR"><p><l>La<s n="prt"/></l><r>La<s n="prt"/></r></p></e>
     <e r="LR"><p><l>ay<s n="prt"/></l><r>ay<s n="prt"/></r></p></e>
+    <e r="LR"><p><l>Ustṛalya<s n="np"/><s n="top"/></l><r>Australia<s n="np"/><s n="top"/></r></p></e>
+    <e r="LR"><p><l>Japun<s n="np"/><s n="top"/></l><r>Japan<s n="np"/><s n="top"/></r></p></e>
+    <e r="LR"><p><l>wissen<s n="adv"/></l><r>maybe<s n="adv"/></r></p></e>
+    <e r="LR"><p><l>waqil<s n="adv"/></l><r>maybe<s n="adv"/></r></p></e>
+    <e r="LR"><p><l>beṛṛa<s n="adv"/></l><r>outside<s n="adv"/></r></p></e>
+    <e r="LR"><p><l>wamek<s n="adv"/><s n="itg"/></l><r>how<s n="adv"/><s n="itg"/></r></p></e>
+    <e r="LR"><p><l>kraḍ<s n="num"/></l><r>three<s n="num"/><s n="sp"/></r></p></e>
+    <e r="LR"><p><l>ddaw<s n="pr"/></l><r>under<s n="pr"/></r></p></e>
+    <e r="LR"><p><l>tidett<s n="n"/><s n="f"/></l><r>truth<s n="n"/></r></p></e>
+    <e r="LR"><p><l>amaynut<s n="adj"/><s n="f"/><s n="sg"/></l><r>new<s n="adj"/><s n="sint"/></r></p></e>
 </section>
 </dictionary>
 
