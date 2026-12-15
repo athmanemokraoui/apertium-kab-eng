@@ -179,7 +179,7 @@
   </section-def-macros>
 
   <section-rules>
-    <rule comment="REGLA: PRN + BE + ADJ (<stat> -> Verbe d'état §10.3)">
+    <rule comment="REGLA: PRN + BE + ADJ (stat - Verbe d'état §10.3)">
       <pattern>
         <pattern-item n="prn"/>
         <pattern-item n="vb_ili"/>
@@ -254,7 +254,7 @@
 
 
 
-    <rule comment="REGLA: PRN + DO + NOT + VERB -> Ur V ara">
+    <rule comment="REGLA: PRN + DO + NOT + VERB - Ur V ara">
       <pattern>
         <pattern-item n="prn"/>
         <pattern-item n="v_do"/>
@@ -354,7 +354,7 @@
       </action>
     </rule>
 
-    <rule comment="UI: Use your NP Account -> Seqdec amiḍan-ik NP">
+    <rule comment="UI: Use your NP Account - Seqdec amiḍan-ik NP">
       <pattern>
         <pattern-item n="v_use"/>
         <pattern-item n="det_pos2"/>
@@ -375,7 +375,7 @@
       </action>
     </rule>
 
-    <rule comment="UI: using Guest mode -> useqdec n uskar n yinebgi">
+    <rule comment="UI: using Guest mode - useqdec n uskar n yinebgi">
       <pattern>
         <pattern-item n="v_use"/>
         <pattern-item n="nom_guest"/>
@@ -399,7 +399,7 @@
       </action>
     </rule>
 
-    <rule comment="UI: Not your NOM -> Mačči d NOM-ik">
+    <rule comment="UI: Not your NOM - Mačči d NOM-ik">
       <pattern>
         <pattern-item n="adv_not"/>
         <pattern-item n="det_pos2"/>
@@ -427,7 +427,7 @@
       </action>
     </rule>
 
-    <rule comment="UI: Forgot email -> Tettuḍ imayl">
+    <rule comment="UI: Forgot email - Tettuḍ imayl">
       <pattern>
         <pattern-item n="v_forget"/>
         <pattern-item n="nom_email"/>
@@ -444,7 +444,7 @@
       </action>
     </rule>
 
-    <rule comment="UI: Create account -> Snulfu-d amiḍan">
+    <rule comment="UI: Create account - Snulfu-d amiḍan">
       <pattern>
         <pattern-item n="v_create"/>
         <pattern-item n="nom_account"/>
@@ -461,7 +461,7 @@
       </action>
     </rule>
 
-    <rule comment="UI: Next -> Ɣer zdat">
+    <rule comment="UI: Next - Ɣer zdat">
       <pattern>
         <pattern-item n="x_next"/>
       </pattern>
@@ -478,7 +478,7 @@
     </rule>
 
 
-    <rule comment="UI: I'm Feeling Lucky -> Sɛiɣ zzher">
+    <rule comment="UI: I'm Feeling Lucky - Sɛiɣ zzher">
       <pattern>
         <pattern-item n="prn"/>
         <pattern-item n="vb_ili"/>
@@ -503,7 +503,7 @@
       </action>
     </rule>
 
-    <rule comment="UI: Sign in -> Kcem">
+    <rule comment="UI: Sign in - Kcem">
       <pattern>
         <pattern-item n="v_sign"/>
         <pattern-item n="pr_deg"/>
@@ -521,7 +521,7 @@
       </action>
     </rule>
 
-    <rule comment="UI: Business Solutions -> Tifratin i tkebbaniyin">
+    <rule comment="UI: Business Solutions - Tifratin i tkebbaniyin">
       <pattern>
         <pattern-item n="nom_takebbanit"/>
         <pattern-item n="nom_tifrat"/>
@@ -548,7 +548,7 @@
       </action>
     </rule>
 
-    <rule comment="UI: NP Search -> Anadi NP">
+    <rule comment="UI: NP Search - Anadi NP">
       <pattern>
         <pattern-item n="np"/>
         <pattern-item n="v_nadi"/>
@@ -570,7 +570,7 @@
       </action>
     </rule>
 
-    <rule comment="REGLA: ADJ NOM -> NOM ADJ">
+    <rule comment="REGLA: ADJ NOM - NOM ADJ">
       <pattern>
         <pattern-item n="adj"/>
         <pattern-item n="nom"/>
