@@ -43,6 +43,10 @@
       <cat-item lemma="la" tags="prt"/>
       <cat-item lemma="La" tags="prt"/>
     </def-cat>
+    <def-cat n="adj">
+      <cat-item tags="adj"/>
+      <cat-item tags="adj.*"/>
+    </def-cat>
   </section-def-cats>
 
   <section-def-attrs>
@@ -84,6 +88,11 @@
       <attr-item tags="nom"/>
     </def-attr>
     <def-attr n="a_num"><attr-item tags="sg"/><attr-item tags="pl"/></def-attr>
+    <def-attr n="a_sint">
+      <attr-item tags="sint"/>
+      <attr-item tags="comp"/>
+      <attr-item tags="sup"/>
+    </def-attr>
   </section-def-attrs>
 
   <section-def-vars>
@@ -496,6 +505,25 @@
               <clip pos="1" side="tl" part="lemh"/>
               <clip pos="1" side="tl" part="a_vtype"/>
               <clip pos="1" side="tl" part="a_tense"/>
+              <clip pos="1" side="tl" part="lemq"/>
+            </lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: ADJ (strip gender/number)">
+      <pattern>
+        <pattern-item n="adj"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="adj" case="caseFirstWord">
+            <tags><tag><lit-tag v="SA"/></tag></tags>
+            <lu>
+              <clip pos="1" side="tl" part="lemh"/>
+              <lit-tag v="adj"/>
+              <clip pos="1" side="tl" part="a_sint"/>
               <clip pos="1" side="tl" part="lemq"/>
             </lu>
           </chunk>
