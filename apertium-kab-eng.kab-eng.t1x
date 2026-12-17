@@ -51,6 +51,15 @@
       <cat-item tags="np.*"/>
       <cat-item tags="prn.pers.*"/>
     </def-cat>
+    <def-cat n="who_prn">
+      <cat-item lemma="wi" tags="prn.*"/>
+    </def-cat>
+    <def-cat n="ttxil_prt">
+      <cat-item lemma="ttxil" tags="prt.*"/>
+    </def-cat>
+    <def-cat n="other_prn">
+      <cat-item lemma="wiyaḍ" tags="prn.*"/>
+    </def-cat>
   </section-def-cats>
 
   <section-def-attrs>
@@ -904,6 +913,48 @@
               <clip pos="1" side="tl" part="a_sint"/>
               <clip pos="1" side="tl" part="lemq"/>
             </lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: WI (who, strip extra tags)">
+      <pattern>
+        <pattern-item n="who_prn"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="prn" case="caseFirstWord">
+            <tags><tag><lit-tag v="SN"/></tag></tags>
+            <lu><clip pos="1" side="tl" part="lemh"/><lit-tag v="prn.itg.mf.sp"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: TTXIL (please, strip px)">
+      <pattern>
+        <pattern-item n="ttxil_prt"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="ij" case="caseFirstWord">
+            <tags><tag><lit-tag v="IJ"/></tag></tags>
+            <lu><lit v="please"/><lit-tag v="ij"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: WIYAD (other, strip extra tags)">
+      <pattern>
+        <pattern-item n="other_prn"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="det" case="caseFirstWord">
+            <tags><tag><lit-tag v="DET"/></tag></tags>
+            <lu><lit v="other"/><lit-tag v="det.ind.sp"/></lu>
           </chunk>
         </out>
       </action>
