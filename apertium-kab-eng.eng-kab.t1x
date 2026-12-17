@@ -373,6 +373,8 @@
                 <equal caseless="yes"><clip pos="3" side="tl" part="lem"/><lit v="sɛu"/></equal>
                 <equal caseless="yes"><clip pos="3" side="tl" part="lem"/><lit v="bɣu"/></equal>
                 <equal caseless="yes"><clip pos="3" side="tl" part="lem"/><lit v="laq"/></equal>
+                <equal caseless="yes"><clip pos="3" side="tl" part="lem"/><lit v="fhem"/></equal>
+                <equal caseless="yes"><clip pos="3" side="tl" part="lem"/><lit v="sseqdec"/></equal>
               </or></test>
                 <let><var n="v_tense"/><lit-tag v="prs"/></let>
               </when>
@@ -440,6 +442,8 @@
               <equal caseless="yes"><clip pos="4" side="tl" part="lemh"/><lit v="sɛu"/></equal>
               <equal caseless="yes"><clip pos="4" side="tl" part="lemh"/><lit v="bɣu"/></equal>
               <equal caseless="yes"><clip pos="4" side="tl" part="lemh"/><lit v="laq"/></equal>
+                <equal caseless="yes"><clip pos="4" side="tl" part="lemh"/><lit v="fhem"/></equal>
+                <equal caseless="yes"><clip pos="4" side="tl" part="lemh"/><lit v="sseqdec"/></equal>
             </or></test>
             <let><var n="v_tense"/><lit-tag v="prs"/></let>
           </when>
@@ -857,6 +861,8 @@
               <equal caseless="yes"><clip pos="3" side="tl" part="lemh"/><lit v="sɛu"/></equal>
               <equal caseless="yes"><clip pos="3" side="tl" part="lemh"/><lit v="bɣu"/></equal>
               <equal caseless="yes"><clip pos="3" side="tl" part="lemh"/><lit v="laq"/></equal>
+                <equal caseless="yes"><clip pos="3" side="tl" part="lemh"/><lit v="fhem"/></equal>
+                <equal caseless="yes"><clip pos="3" side="tl" part="lemh"/><lit v="sseqdec"/></equal>
             </or></test>
             <let><var n="v_tense"/><lit-tag v="prs"/></let>
           </when>

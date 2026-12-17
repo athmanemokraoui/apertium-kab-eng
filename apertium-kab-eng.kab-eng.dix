@@ -465,7 +465,7 @@
 
       <e r="RL"><p><l>kcem<s n="vblex"/></l><r>sign<s n="vblex"/></r></p></e>
       <e r="RL"><p><l>zzher<s n="n"/><s n="m"/></l><r>luck<s n="n"/></r></p></e>
-      <e r="RL"><p><l>seqdec<s n="vblex"/></l><r>use<s n="vblex"/></r></p></e>
+      <e><p><l>sseqdec<s n="vblex"/></l><r>use<s n="vblex"/></r></p></e>
       <e r="RL"><p><l>inek<s n="det"/><s n="pos"/></l><r>your<s n="det"/><s n="pos"/></r></p></e>
       <e r="RL"><p><l>inek<s n="det"/><s n="pos"/></l><r>prpers<s n="det"/><s n="pos"/><s n="p2"/><s n="mf"/></r></p></e>
       <e r="RL"><p><l>inu<s n="det"/><s n="pos"/></l><r>my<s n="det"/><s n="pos"/></r></p></e>
@@ -516,7 +516,6 @@
       <e><p><l>azzel<s n="vblex"/></l><r>run<s n="vblex"/></r></p></e>
       <e><p><l>ččar<s n="vblex"/></l><r>fill<s n="vblex"/></r></p></e>
       <e><p><l>xelleṣ<s n="vblex"/></l><r>pay<s n="vblex"/></r></p></e>
-      <e r="LR"><p><l>sseqdec<s n="vblex"/></l><r>use<s n="vblex"/></r></p></e>
       <e r="LR"><p><l>ɣill<s n="vblex"/></l><r>think<s n="vblex"/></r></p></e>
       <e><p><l>ali<s n="vblex"/></l><r>rise<s n="vblex"/></r></p></e>
       <e><p><l>nnaɣ<s n="vblex"/></l><r>fight<s n="vblex"/></r></p></e>
