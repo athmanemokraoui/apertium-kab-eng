@@ -764,6 +764,57 @@
       </action>
     </rule>
 
+    <rule comment="REGLA: DO + NOT + VERB (sans PRN)">
+      <pattern>
+        <pattern-item n="v_do"/>
+        <pattern-item n="adv_not"/>
+        <pattern-item n="verb"/>
+      </pattern>
+      <action>
+        <choose>
+          <when>
+            <test><or>
+              <equal><clip pos="1" side="sl" part="a_tense"/><lit-tag v="past"/></equal>
+              <equal><clip pos="3" side="tl" part="lemh"/><lit v="issin"/></equal>
+            </or></test>
+            <let><var n="v_tense"/><lit-tag v="neg"/></let>
+          </when>
+          <when>
+            <test><equal caseless="yes"><clip pos="3" side="tl" part="lemh"/><lit v="sɛu"/></equal></test>
+            <let><var n="v_tense"/><lit-tag v="prs"/></let>
+          </when>
+          <otherwise>
+            <let><var n="v_tense"/><lit-tag v="impf"/></let>
+          </otherwise>
+        </choose>
+        <out>
+          <chunk name="verb" case="caseFirstWord">
+            <tags><tag><lit-tag v="SV"/></tag></tags>
+            <lu><lit v="ur"/><lit-tag v="prt"/></lu>
+            <b/>
+            <lu>
+              <clip pos="3" side="tl" part="lemh"/>
+              <lit-tag v="vblex"/>
+              <var n="v_tense"/>
+              <lit-tag v="p3"/>
+              <lit-tag v="sg"/>
+              <lit-tag v="m"/>
+              <clip pos="3" side="tl" part="lemq"/>
+            </lu>
+            <b/>
+            <lu><lit v="ara"/><lit-tag v="prt"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: DROP VBDO">
+      <pattern>
+        <pattern-item n="v_do"/>
+      </pattern>
+      <action/>
+    </rule>
+
     <rule comment="REGLA: DET.pos NOM - NOM-possessif">
       <pattern>
         <pattern-item n="det_pos"/>
