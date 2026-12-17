@@ -102,6 +102,7 @@
     <sdef n="subj"/>
     <sdef n="stat" c="State verb"/>
     <sdef n="vbdo"/>
+    <sdef n="iobj"/>
   </sdefs>
 
    <section id="main" type="standard">
@@ -729,6 +730,27 @@
     <e><p><l>5<s n="num"/></l><r>5<s n="num"/></r></p></e>
     <e><p><l>20<s n="num"/></l><r>20<s n="num"/></r></p></e>
     <e><p><l>100<s n="num"/></l><r>100<s n="num"/></r></p></e>
+    <e r="LR"><p><l>yi<s n="prn"/><s n="obj"/><s n="p1"/><s n="sg"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p1"/><s n="mf"/><s n="sg"/></r></p></e>
+    <e r="LR"><p><l>yi<s n="prn"/><s n="iobj"/><s n="p1"/><s n="sg"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p1"/><s n="mf"/><s n="sg"/></r></p></e>
+    <e r="LR"><p><l>aɣ<s n="prn"/><s n="obj"/><s n="p1"/><s n="pl"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p1"/><s n="mf"/><s n="pl"/></r></p></e>
+    <e r="LR"><p><l>yaɣ<s n="prn"/><s n="obj"/><s n="p1"/><s n="pl"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p1"/><s n="mf"/><s n="pl"/></r></p></e>
+    <e r="LR"><p><l>aɣ<s n="prn"/><s n="iobj"/><s n="p1"/><s n="pl"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p1"/><s n="mf"/><s n="pl"/></r></p></e>
+    <e r="LR"><p><l>k<s n="prn"/><s n="obj"/><s n="p2"/><s n="sg"/><s n="m"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p2"/><s n="mf"/><s n="sp"/></r></p></e>
+    <e r="LR"><p><l>kem<s n="prn"/><s n="obj"/><s n="p2"/><s n="sg"/><s n="f"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p2"/><s n="mf"/><s n="sp"/></r></p></e>
+    <e r="LR"><p><l>ak<s n="prn"/><s n="iobj"/><s n="p2"/><s n="sg"/><s n="m"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p2"/><s n="mf"/><s n="sp"/></r></p></e>
+    <e r="LR"><p><l>am<s n="prn"/><s n="iobj"/><s n="p2"/><s n="sg"/><s n="f"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p2"/><s n="mf"/><s n="sp"/></r></p></e>
+    <e r="LR"><p><l>ken<s n="prn"/><s n="obj"/><s n="p2"/><s n="pl"/><s n="m"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p2"/><s n="mf"/><s n="pl"/></r></p></e>
+    <e r="LR"><p><l>kent<s n="prn"/><s n="obj"/><s n="p2"/><s n="pl"/><s n="f"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p2"/><s n="mf"/><s n="pl"/></r></p></e>
+    <e r="LR"><p><l>awen<s n="prn"/><s n="iobj"/><s n="p2"/><s n="pl"/><s n="m"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p2"/><s n="mf"/><s n="pl"/></r></p></e>
+    <e r="LR"><p><l>awent<s n="prn"/><s n="iobj"/><s n="p2"/><s n="pl"/><s n="f"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p2"/><s n="mf"/><s n="pl"/></r></p></e>
+    <e r="LR"><p><l>t<s n="prn"/><s n="obj"/><s n="p3"/><s n="sg"/><s n="m"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p3"/><s n="m"/><s n="sg"/></r></p></e>
+    <e r="LR"><p><l>tt<s n="prn"/><s n="obj"/><s n="p3"/><s n="sg"/><s n="f"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p3"/><s n="f"/><s n="sg"/></r></p></e>
+    <e r="LR"><p><l>as<s n="prn"/><s n="iobj"/><s n="p3"/><s n="sg"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p3"/><s n="m"/><s n="sg"/></r></p></e>
+    <e r="LR"><p><l>s<s n="prn"/><s n="iobj"/><s n="p3"/><s n="sg"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p3"/><s n="m"/><s n="sg"/></r></p></e>
+    <e r="LR"><p><l>ten<s n="prn"/><s n="obj"/><s n="p3"/><s n="pl"/><s n="m"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p3"/><s n="mf"/><s n="pl"/></r></p></e>
+    <e r="LR"><p><l>tent<s n="prn"/><s n="obj"/><s n="p3"/><s n="pl"/><s n="f"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p3"/><s n="mf"/><s n="pl"/></r></p></e>
+    <e r="LR"><p><l>asen<s n="prn"/><s n="iobj"/><s n="p3"/><s n="pl"/><s n="m"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p3"/><s n="mf"/><s n="pl"/></r></p></e>
+    <e r="LR"><p><l>asent<s n="prn"/><s n="iobj"/><s n="p3"/><s n="pl"/><s n="f"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p3"/><s n="mf"/><s n="pl"/></r></p></e>
 </section>
 </dictionary>
 
