@@ -313,7 +313,21 @@
             <let><var n="v_tense"/><lit-tag v="past"/></let>
           </when>
           <otherwise>
-            <let><var n="v_tense"/><lit-tag v="impf"/></let>
+            <choose>
+              <when><test><equal caseless="yes"><clip pos="3" side="tl" part="lem"/><lit v="sɛu"/></equal></test>
+                <let><var n="v_tense"/><lit-tag v="prs"/></let>
+              </when>
+              <otherwise>
+                <choose>
+              <when><test><equal caseless="yes"><clip pos="4" side="tl" part="lem"/><lit v="sɛu"/></equal></test>
+                <let><var n="v_tense"/><lit-tag v="prs"/></let>
+              </when>
+              <otherwise>
+                <let><var n="v_tense"/><lit-tag v="impf"/></let>
+              </otherwise>
+            </choose>
+              </otherwise>
+            </choose>
           </otherwise>
         </choose>
         <choose>
@@ -368,6 +382,10 @@
               <equal><clip pos="4" side="tl" part="lemh"/><lit v="issin"/></equal>
             </or></test>
             <let><var n="v_tense"/><lit-tag v="neg"/></let>
+          </when>
+          <when>
+            <test><equal caseless="yes"><clip pos="4" side="tl" part="lemh"/><lit v="sɛu"/></equal></test>
+            <let><var n="v_tense"/><lit-tag v="prs"/></let>
           </when>
           <otherwise>
             <let><var n="v_tense"/><lit-tag v="impf"/></let>
@@ -912,6 +930,28 @@
               </chunk>
             </out>
           </when>
+          <when>
+            <test><equal><clip pos="1" side="tl" part="a_pers"/><lit v=""/></equal></test>
+            <out>
+              <chunk name="prn" case="caseFirstWord">
+                <tags><tag><lit-tag v="SN"/></tag></tags>
+                <lu><clip pos="1" side="tl" part="whole"/></lu>
+              </chunk>
+              <b pos="1"/>
+              <chunk name="verb" case="caseFirstWord">
+                <tags><tag><lit-tag v="SV"/></tag></tags>
+                <lu>
+                  <clip pos="2" side="tl" part="lemh"/>
+                  <lit-tag v="vblex"/>
+                  <var n="v_tense"/>
+                  <lit-tag v="p3"/>
+                  <lit-tag v="sg"/>
+                  <lit-tag v="m"/>
+                  <clip pos="2" side="tl" part="lemq"/>
+                </lu>
+              </chunk>
+            </out>
+          </when>
           <otherwise>
             <out>
               <chunk name="prn" case="caseFirstWord">
@@ -959,6 +999,28 @@
               </chunk>
             </out>
           </when>
+          <when>
+            <test>
+              <or>
+                <equal><clip pos="1" side="tl" part="a_tense"/><lit-tag v="pres"/></equal>
+                <equal><clip pos="1" side="tl" part="a_tense"/><lit-tag v="prs"/></equal>
+              </or>
+            </test>
+            <out>
+              <chunk name="verb" case="caseFirstWord">
+                <tags><tag><lit-tag v="SV"/></tag></tags>
+                <lu>
+                  <clip pos="1" side="tl" part="lemh"/>
+                  <lit-tag v="vblex"/>
+                  <lit-tag v="prs"/>
+                  <lit-tag v="p3"/>
+                  <lit-tag v="sg"/>
+                  <lit-tag v="m"/>
+                  <clip pos="1" side="tl" part="lemq"/>
+                </lu>
+              </chunk>
+            </out>
+          </when>
           <otherwise>
             <out>
               <chunk name="verb" case="caseFirstWord">
@@ -978,22 +1040,44 @@
       </action>
     </rule>
 
-    <rule comment="REGLA: NUM (force sp)">
+    <rule comment="REGLA: NUM (force sp sauf yiwen/yiwet)">
       <pattern>
         <pattern-item n="num"/>
       </pattern>
       <action>
-        <out>
-          <chunk name="num" case="caseFirstWord">
-            <tags><tag><lit-tag v="SN"/></tag></tags>
-            <lu>
-              <clip pos="1" side="tl" part="lemh"/>
-              <lit-tag v="num"/>
-              <lit-tag v="sp"/>
-              <clip pos="1" side="tl" part="lemq"/>
-            </lu>
-          </chunk>
-        </out>
+        <choose>
+          <when>
+            <test>
+              <or>
+                <equal caseless="yes"><clip pos="1" side="tl" part="lem"/><lit v="yiwen"/></equal>
+                <equal caseless="yes"><clip pos="1" side="tl" part="lem"/><lit v="yiwet"/></equal>
+              </or>
+            </test>
+            <out>
+              <chunk name="num" case="caseFirstWord">
+                <tags><tag><lit-tag v="SN"/></tag></tags>
+                <lu>
+                  <clip pos="1" side="tl" part="lemh"/>
+                  <lit-tag v="num"/>
+                  <clip pos="1" side="tl" part="lemq"/>
+                </lu>
+              </chunk>
+            </out>
+          </when>
+          <otherwise>
+            <out>
+              <chunk name="num" case="caseFirstWord">
+                <tags><tag><lit-tag v="SN"/></tag></tags>
+                <lu>
+                  <clip pos="1" side="tl" part="lemh"/>
+                  <lit-tag v="num"/>
+                  <lit-tag v="sp"/>
+                  <clip pos="1" side="tl" part="lemq"/>
+                </lu>
+              </chunk>
+            </out>
+          </otherwise>
+        </choose>
       </action>
     </rule>
 
