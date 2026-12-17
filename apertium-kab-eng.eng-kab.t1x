@@ -81,6 +81,10 @@
       <cat-item lemma="use" tags="vblex.*"/>
       <cat-item lemma="Use" tags="vblex.*"/>
     </def-cat>
+    <def-cat n="det_pos">
+      <cat-item tags="det.pos.*"/>
+      <cat-item tags="det.pos"/>
+    </def-cat>
     <def-cat n="det_pos2">
       <cat-item lemma="your" tags="det.pos.*"/>
       <cat-item lemma="Your" tags="det.pos.*"/>
@@ -181,6 +185,7 @@
     <def-var n="v_num"/>
     <def-var n="v_gen"/>
       <def-var n="v_achal"/>
+    <def-var n="v_px"/>
   </section-def-vars>
 
   <section-def-macros>
@@ -738,6 +743,86 @@
             </out>
           </otherwise>
         </choose>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: DET.pos NOM - NOM-possessif">
+      <pattern>
+        <pattern-item n="det_pos"/>
+        <pattern-item n="nom"/>
+      </pattern>
+      <action>
+        <let><var n="v_px"/><lit v=""/></let>
+        <choose>
+          <when>
+            <test>
+              <or>
+                <equal caseless="yes"><clip pos="1" side="sl" part="lem"/><lit v="my"/></equal>
+                <and>
+                  <equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p1"/></equal>
+                  <equal><clip pos="1" side="sl" part="a_num"/><lit-tag v="sg"/></equal>
+                </and>
+              </or>
+            </test>
+            <let><var n="v_px"/><lit-tag v="px.p1.sg"/></let>
+          </when>
+          <when>
+            <test>
+              <or>
+                <equal caseless="yes"><clip pos="1" side="sl" part="lem"/><lit v="our"/></equal>
+                <and>
+                  <equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p1"/></equal>
+                  <equal><clip pos="1" side="sl" part="a_num"/><lit-tag v="pl"/></equal>
+                </and>
+              </or>
+            </test>
+            <let><var n="v_px"/><lit-tag v="px.p1.pl"/></let>
+          </when>
+          <when>
+            <test>
+              <or>
+                <equal caseless="yes"><clip pos="1" side="sl" part="lem"/><lit v="your"/></equal>
+                <equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p2"/></equal>
+              </or>
+            </test>
+            <let><var n="v_px"/><lit-tag v="px.p2.sg.m"/></let>
+          </when>
+          <when>
+            <test>
+              <or>
+                <equal caseless="yes"><clip pos="1" side="sl" part="lem"/><lit v="his"/></equal>
+                <equal caseless="yes"><clip pos="1" side="sl" part="lem"/><lit v="her"/></equal>
+                <equal caseless="yes"><clip pos="1" side="sl" part="lem"/><lit v="its"/></equal>
+                <and>
+                  <equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p3"/></equal>
+                  <equal><clip pos="1" side="sl" part="a_num"/><lit-tag v="sg"/></equal>
+                </and>
+              </or>
+            </test>
+            <let><var n="v_px"/><lit-tag v="px.p3.sg"/></let>
+          </when>
+          <when>
+            <test>
+              <or>
+                <equal caseless="yes"><clip pos="1" side="sl" part="lem"/><lit v="their"/></equal>
+                <and>
+                  <equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p3"/></equal>
+                  <equal><clip pos="1" side="sl" part="a_num"/><lit-tag v="pl"/></equal>
+                </and>
+              </or>
+            </test>
+            <let><var n="v_px"/><lit-tag v="px.p3.pl"/></let>
+          </when>
+        </choose>
+        <out>
+          <chunk name="nom" case="caseFirstWord">
+            <tags><tag><lit-tag v="SN"/></tag></tags>
+            <lu>
+              <clip pos="2" side="tl" part="whole"/>
+              <var n="v_px"/>
+            </lu>
+          </chunk>
+        </out>
       </action>
     </rule>
 
