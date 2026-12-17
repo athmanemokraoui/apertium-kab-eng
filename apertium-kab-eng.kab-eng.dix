@@ -698,6 +698,37 @@
     <e r="RL"><p><l>i<s n="pr"/></l><r>for<s n="pr"/></r></p></e>
     <e r="RL"><p><l>d<s n="pr"/></l><r>and<s n="cnjcoo"/></r></p></e>
     <e r="RL"><p><l>eg<s n="vblex"/></l><r>do<s n="vbdo"/></r></p></e>
+    <e r="LR"><p><l>a<s n="prt"/></l><r><b/></r></p></e>
+    <e r="LR"><p><l>A<s n="prt"/></l><r><b/></r></p></e>
+    <e><p><l>ih<s n="ij"/></l><r>yes<s n="adv"/></r></p></e>
+    <e r="LR"><p><l>ttxil<s n="prt"/></l><r>please<s n="ij"/></r></p></e>
+    <e><p><l>qrib<s n="adv"/></l><r>almost<s n="adv"/></r></p></e>
+    <e><p><l>acuɣer<s n="adv"/><s n="itg"/></l><r>why<s n="adv"/><s n="itg"/></r></p></e>
+    <e><p><l>tikwal<s n="adv"/></l><r>sometimes<s n="adv"/></r></p></e>
+    <e><p><l>wakka<s n="adv"/></l><r>so<s n="adv"/></r></p></e>
+    <e><p><l>bezzaf<s n="adv"/></l><r>much<s n="adv"/></r></p></e>
+    <e><p><l>ass-a<s n="adv"/></l><r>today<s n="adv"/></r></p></e>
+    <e><p><l>imir-a<s n="adv"/></l><r>now<s n="adv"/></r></p></e>
+    <e><p><l>imir-n<s n="adv"/></l><r>then<s n="adv"/></r></p></e>
+    <e><p><l>war<s n="pr"/></l><r>without<s n="pr"/></r></p></e>
+    <e><p><l>ssqef<s n="n"/><s n="m"/></l><r>roof<s n="n"/></r></p></e>
+    <e><p><l>laẓ<s n="n"/><s n="m"/></l><r>hunger<s n="n"/></r></p></e>
+    <e><p><l>lehna<s n="n"/><s n="f"/></l><r>peace<s n="n"/></r></p></e>
+    <e><p><l>tikli<s n="n"/><s n="f"/></l><r>walk<s n="n"/></r></p></e>
+    <e><p><l>berra<s n="n"/><s n="m"/></l><r>outside<s n="n"/></r></p></e>
+    <e r="LR"><p><l>wi<s n="prn"/></l><r>who<s n="prn"/><s n="itg"/><s n="mf"/><s n="sp"/></r></p></e>
+    <e r="LR"><p><l>walebɛaḍ<s n="prn"/></l><r>somebody<s n="prn"/><s n="ind"/><s n="mf"/><s n="sg"/></r></p></e>
+    <e r="LR"><p><l>wiyaḍ<s n="prn"/></l><r>other<s n="det"/><s n="ind"/><s n="sp"/></r></p></e>
+    <e r="LR"><p><l>annect-a<s n="prn"/><s n="dem"/></l><r>this<s n="prn"/><s n="dem"/><s n="mf"/><s n="sg"/></r></p></e>
+    <e r="LR"><p><l>annect-nni<s n="prn"/><s n="dem"/></l><r>that<s n="prn"/><s n="dem"/><s n="mf"/><s n="sg"/></r></p></e>
+    <e><p><l>0<s n="num"/></l><r>0<s n="num"/></r></p></e>
+    <e><p><l>1<s n="num"/></l><r>1<s n="num"/></r></p></e>
+    <e><p><l>2<s n="num"/></l><r>2<s n="num"/></r></p></e>
+    <e><p><l>3<s n="num"/></l><r>3<s n="num"/></r></p></e>
+    <e><p><l>4<s n="num"/></l><r>4<s n="num"/></r></p></e>
+    <e><p><l>5<s n="num"/></l><r>5<s n="num"/></r></p></e>
+    <e><p><l>20<s n="num"/></l><r>20<s n="num"/></r></p></e>
+    <e><p><l>100<s n="num"/></l><r>100<s n="num"/></r></p></e>
 </section>
 </dictionary>
 
