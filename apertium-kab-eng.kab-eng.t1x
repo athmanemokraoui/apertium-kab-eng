@@ -106,6 +106,20 @@
       <attr-item tags="comp"/>
       <attr-item tags="sup"/>
     </def-attr>
+    <def-attr n="a_px">
+      <attr-item tags="px.p1.sg"/>
+      <attr-item tags="px.p1.pl"/>
+      <attr-item tags="px.p2.sg.m"/>
+      <attr-item tags="px.p2.sg.f"/>
+      <attr-item tags="px.p2.pl.m"/>
+      <attr-item tags="px.p2.pl.f"/>
+      <attr-item tags="px.p3.sg"/>
+      <attr-item tags="px.p3.pl"/>
+      <attr-item tags="px.p3.pl.m"/>
+      <attr-item tags="px.p3.pl.f"/>
+      <attr-item tags="dem.prox"/>
+      <attr-item tags="dem.dist"/>
+    </def-attr>
   </section-def-attrs>
 
   <section-def-vars>
@@ -736,11 +750,73 @@
       </action>
     </rule>
 
-    <rule comment="REGLA: NOM (strip ann)">
+    <rule comment="REGLA: NOM (px/dem + strip ann)">
       <pattern>
         <pattern-item n="nom"/>
       </pattern>
       <action>
+        <choose>
+          <when>
+            <test><equal><clip pos="1" side="sl" part="a_px"/><lit-tag v="px.p1.sg"/></equal></test>
+            <modify-case><clip pos="1" side="tl" part="lemh"/><lit v="aa"/></modify-case>
+            <out><chunk name="det" case="caseFirstWord"><tags><tag><lit-tag v="DET"/></tag></tags><lu><lit v="my"/><lit-tag v="det.pos.sp"/></lu></chunk><b/></out>
+          </when>
+          <when>
+            <test><equal><clip pos="1" side="sl" part="a_px"/><lit-tag v="px.p1.pl"/></equal></test>
+            <modify-case><clip pos="1" side="tl" part="lemh"/><lit v="aa"/></modify-case>
+            <out><chunk name="det" case="caseFirstWord"><tags><tag><lit-tag v="DET"/></tag></tags><lu><lit v="our"/><lit-tag v="det.pos.sp"/></lu></chunk><b/></out>
+          </when>
+          <when>
+            <test><or>
+              <equal><clip pos="1" side="sl" part="a_px"/><lit-tag v="px.p2.sg.m"/></equal>
+              <equal><clip pos="1" side="sl" part="a_px"/><lit-tag v="px.p2.sg.f"/></equal>
+              <equal><clip pos="1" side="sl" part="a_px"/><lit-tag v="px.p2.pl.m"/></equal>
+              <equal><clip pos="1" side="sl" part="a_px"/><lit-tag v="px.p2.pl.f"/></equal>
+            </or></test>
+            <modify-case><clip pos="1" side="tl" part="lemh"/><lit v="aa"/></modify-case>
+            <out><chunk name="det" case="caseFirstWord"><tags><tag><lit-tag v="DET"/></tag></tags><lu><lit v="your"/><lit-tag v="det.pos.sp"/></lu></chunk><b/></out>
+          </when>
+          <when>
+            <test><equal><clip pos="1" side="sl" part="a_px"/><lit-tag v="px.p3.sg"/></equal></test>
+            <modify-case><clip pos="1" side="tl" part="lemh"/><lit v="aa"/></modify-case>
+            <out><chunk name="det" case="caseFirstWord"><tags><tag><lit-tag v="DET"/></tag></tags><lu><lit v="his"/><lit-tag v="det.pos.sp"/></lu></chunk><b/></out>
+          </when>
+          <when>
+            <test><or>
+              <equal><clip pos="1" side="sl" part="a_px"/><lit-tag v="px.p3.pl"/></equal>
+              <equal><clip pos="1" side="sl" part="a_px"/><lit-tag v="px.p3.pl.m"/></equal>
+              <equal><clip pos="1" side="sl" part="a_px"/><lit-tag v="px.p3.pl.f"/></equal>
+            </or></test>
+            <modify-case><clip pos="1" side="tl" part="lemh"/><lit v="aa"/></modify-case>
+            <out><chunk name="det" case="caseFirstWord"><tags><tag><lit-tag v="DET"/></tag></tags><lu><lit v="their"/><lit-tag v="det.pos.sp"/></lu></chunk><b/></out>
+          </when>
+          <when>
+            <test><equal><clip pos="1" side="sl" part="a_px"/><lit-tag v="dem.prox"/></equal></test>
+            <modify-case><clip pos="1" side="tl" part="lemh"/><lit v="aa"/></modify-case>
+            <choose>
+              <when>
+                <test><equal><clip pos="1" side="tl" part="a_sp_nbr"/><lit-tag v="pl"/></equal></test>
+                <out><chunk name="det" case="caseFirstWord"><tags><tag><lit-tag v="DET"/></tag></tags><lu><lit v="this"/><lit-tag v="det.dem.pl"/></lu></chunk><b/></out>
+              </when>
+              <otherwise>
+                <out><chunk name="det" case="caseFirstWord"><tags><tag><lit-tag v="DET"/></tag></tags><lu><lit v="this"/><lit-tag v="det.dem.sg"/></lu></chunk><b/></out>
+              </otherwise>
+            </choose>
+          </when>
+          <when>
+            <test><equal><clip pos="1" side="sl" part="a_px"/><lit-tag v="dem.dist"/></equal></test>
+            <modify-case><clip pos="1" side="tl" part="lemh"/><lit v="aa"/></modify-case>
+            <choose>
+              <when>
+                <test><equal><clip pos="1" side="tl" part="a_sp_nbr"/><lit-tag v="pl"/></equal></test>
+                <out><chunk name="det" case="caseFirstWord"><tags><tag><lit-tag v="DET"/></tag></tags><lu><lit v="that"/><lit-tag v="det.dem.pl"/></lu></chunk><b/></out>
+              </when>
+              <otherwise>
+                <out><chunk name="det" case="caseFirstWord"><tags><tag><lit-tag v="DET"/></tag></tags><lu><lit v="that"/><lit-tag v="det.dem.sg"/></lu></chunk><b/></out>
+              </otherwise>
+            </choose>
+          </when>
+        </choose>
         <out>
           <chunk name="nom" case="caseFirstWord">
             <tags><tag><lit-tag v="SN"/></tag></tags>
