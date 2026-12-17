@@ -74,6 +74,7 @@
       <attr-item tags="vblex"/>
       <attr-item tags="vbmod"/>
       <attr-item tags="vbser"/>
+      <attr-item tags="adj"/>
     </def-attr>
     <def-attr n="a_tense">
       <attr-item tags="past"/>
@@ -1193,17 +1194,118 @@
             <modify-case><clip pos="1" side="tl" part="lemh"/><lit v="aa"/></modify-case>
           </when>
         </choose>
-        <out>
-          <chunk name="verb">
-            <tags><tag><lit-tag v="SV"/></tag></tags>
-            <lu>
-              <clip pos="1" side="tl" part="lemh"/>
-              <clip pos="1" side="tl" part="a_vtype"/>
-              <clip pos="1" side="tl" part="a_tense"/>
-              <clip pos="1" side="tl" part="lemq"/>
-            </lu>
-          </chunk>
-        </out>
+        <choose>
+          <when>
+            <test><equal><clip pos="1" side="tl" part="a_vtype"/><lit-tag v="adj"/></equal></test>
+            <choose>
+              <when>
+                <test><and>
+                  <equal><clip pos="1" side="tl" part="a_tense"/><lit-tag v="past"/></equal>
+                  <equal><clip pos="1" side="sl" part="a_nbr"/><lit-tag v="sg"/></equal>
+                  <or>
+                    <equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p1"/></equal>
+                    <equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p3"/></equal>
+                  </or>
+                </and></test>
+                <out>
+                  <chunk name="verb_adj">
+                    <tags><tag><lit-tag v="SVA"/></tag></tags>
+                    <lu><lit v="be"/><lit-tag v="vbser.past.p3.sg"/></lu>
+                    <b/>
+                    <lu>
+                      <clip pos="1" side="tl" part="lemh"/>
+                      <lit-tag v="adj"/>
+                      <clip pos="1" side="tl" part="a_sint"/>
+                      <clip pos="1" side="tl" part="lemq"/>
+                    </lu>
+                  </chunk>
+                </out>
+              </when>
+              <when>
+                <test><equal><clip pos="1" side="tl" part="a_tense"/><lit-tag v="past"/></equal></test>
+                <out>
+                  <chunk name="verb_adj">
+                    <tags><tag><lit-tag v="SVA"/></tag></tags>
+                    <lu><lit v="be"/><lit-tag v="vbser.past"/></lu>
+                    <b/>
+                    <lu>
+                      <clip pos="1" side="tl" part="lemh"/>
+                      <lit-tag v="adj"/>
+                      <clip pos="1" side="tl" part="a_sint"/>
+                      <clip pos="1" side="tl" part="lemq"/>
+                    </lu>
+                  </chunk>
+                </out>
+              </when>
+              <when>
+                <test><and>
+                  <equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p1"/></equal>
+                  <equal><clip pos="1" side="sl" part="a_nbr"/><lit-tag v="sg"/></equal>
+                </and></test>
+                <out>
+                  <chunk name="verb_adj">
+                    <tags><tag><lit-tag v="SVA"/></tag></tags>
+                    <lu><lit v="be"/><lit-tag v="vbser.pres.p1.sg"/></lu>
+                    <b/>
+                    <lu>
+                      <clip pos="1" side="tl" part="lemh"/>
+                      <lit-tag v="adj"/>
+                      <clip pos="1" side="tl" part="a_sint"/>
+                      <clip pos="1" side="tl" part="lemq"/>
+                    </lu>
+                  </chunk>
+                </out>
+              </when>
+              <when>
+                <test><and>
+                  <equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p3"/></equal>
+                  <equal><clip pos="1" side="sl" part="a_nbr"/><lit-tag v="sg"/></equal>
+                </and></test>
+                <out>
+                  <chunk name="verb_adj">
+                    <tags><tag><lit-tag v="SVA"/></tag></tags>
+                    <lu><lit v="be"/><lit-tag v="vbser.pres.p3.sg"/></lu>
+                    <b/>
+                    <lu>
+                      <clip pos="1" side="tl" part="lemh"/>
+                      <lit-tag v="adj"/>
+                      <clip pos="1" side="tl" part="a_sint"/>
+                      <clip pos="1" side="tl" part="lemq"/>
+                    </lu>
+                  </chunk>
+                </out>
+              </when>
+              <otherwise>
+                <out>
+                  <chunk name="verb_adj">
+                    <tags><tag><lit-tag v="SVA"/></tag></tags>
+                    <lu><lit v="be"/><lit-tag v="vbser.pres"/></lu>
+                    <b/>
+                    <lu>
+                      <clip pos="1" side="tl" part="lemh"/>
+                      <lit-tag v="adj"/>
+                      <clip pos="1" side="tl" part="a_sint"/>
+                      <clip pos="1" side="tl" part="lemq"/>
+                    </lu>
+                  </chunk>
+                </out>
+              </otherwise>
+            </choose>
+          </when>
+          <otherwise>
+            <out>
+              <chunk name="verb">
+                <tags><tag><lit-tag v="SV"/></tag></tags>
+                <lu>
+                  <clip pos="1" side="tl" part="lemh"/>
+                  <clip pos="1" side="tl" part="a_vtype"/>
+                  <clip pos="1" side="tl" part="a_tense"/>
+                  <clip pos="1" side="tl" part="lemq"/>
+                </lu>
+              </chunk>
+            </out>
+          </otherwise>
+        </choose>
         <call-macro n="emit_obj_prn">
           <with-param pos="1"/>
         </call-macro>
