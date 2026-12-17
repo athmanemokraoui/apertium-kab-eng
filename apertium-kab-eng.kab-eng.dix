@@ -211,6 +211,7 @@
     <!-- 50 frequent Kabyle verbs -->
     <e><p><l>ɣer<s n="vblex"/></l><r>read<s n="vblex"/></r></p></e>
     <e><p><l>ẓer<s n="vblex"/></l><r>see<s n="vblex"/></r></p></e>
+    <e r="LR"><p><l>ẓer<s n="vblex"/></l><r>know<s n="vblex"/></r></p></e>
     <e><p><l>sɛu<s n="vblex"/></l><r>have<s n="vblex"/></r></p></e>
     <e><p><l>ddu<s n="vblex"/></l><r>walk<s n="vblex"/></r></p></e>
     <e><p><l>awi<s n="vblex"/></l><r>take<s n="vblex"/></r></p></e>
@@ -423,6 +424,7 @@
       <e><p><l>ḥmel<s n="vblex"/></l><r>love<s n="vblex"/></r></p></e>
       <e><p><l>nadi<s n="vblex"/></l><r>search<s n="vblex"/></r></p></e>
       <e><p><l>ɛlem<s n="vblex"/></l><r>learn<s n="vblex"/></r></p></e>
+    <e r="LR"><p><l>ɛlem<s n="vblex"/></l><r>know<s n="vblex"/></r></p></e>
       <e><p><l>dder<s n="vblex"/></l><r>live<s n="vblex"/></r></p></e>
       <e><p><l>ḥulfu<s n="vblex"/></l><r>feel<s n="vblex"/></r></p></e>
       <e><p><l>rǧu<s n="vblex"/></l><r>wait<s n="vblex"/></r></p></e>
