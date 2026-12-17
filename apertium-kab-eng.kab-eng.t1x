@@ -60,6 +60,13 @@
     <def-cat n="other_prn">
       <cat-item lemma="wiyaḍ" tags="prn.*"/>
     </def-cat>
+    <def-cat n="prn_cl">
+      <cat-item tags="prn.obj.*"/>
+      <cat-item tags="prn.iobj.*"/>
+    </def-cat>
+    <def-cat n="guio">
+      <cat-item tags="guio"/>
+    </def-cat>
   </section-def-cats>
 
   <section-def-attrs>
@@ -302,6 +309,131 @@
   </section-def-macros>
 
   <section-rules>
+
+    <rule comment="REGLA: UR + CL + VERB (proclitic negation)">
+      <pattern>
+        <pattern-item n="prt_ur"/>
+        <pattern-item n="prn_cl"/>
+        <pattern-item n="verb"/>
+      </pattern>
+      <action>
+        <choose>
+          <when>
+            <test><not><or>
+              <equal><clip pos="3" side="sl" part="a_tense"/><lit-tag v="imp"/></equal>
+              <equal><clip pos="3" side="sl" part="a_tense"/><lit-tag v="pprs"/></equal>
+            </or></not></test>
+            <call-macro n="emit_subj_prn"><with-param pos="3"/></call-macro>
+          </when>
+        </choose>
+        <choose>
+          <when>
+            <test><equal><clip pos="3" side="tl" part="a_vtype"/><lit-tag v="vbmod"/></equal></test>
+            <out><chunk name="verb"><tags><tag><lit-tag v="SV"/></tag></tags><lu><clip pos="3" side="tl" part="lemh"/><lit-tag v="vbmod.pres"/></lu><b pos="1"/><lu><lit v="not"/><lit-tag v="adv"/></lu></chunk></out>
+          </when>
+          <when>
+            <test><and>
+              <or>
+                <in caseless="yes"><clip pos="3" side="sl" part="lemh"/><list n="state_verbs"/></in>
+                <equal caseless="yes"><clip pos="3" side="tl" part="lemh"/><lit v="know"/></equal>
+              </or>
+              <or>
+                <equal><clip pos="3" side="sl" part="a_tense"/><lit-tag v="neg"/></equal>
+                <equal><clip pos="3" side="sl" part="a_tense"/><lit-tag v="past"/></equal>
+                <equal><clip pos="3" side="sl" part="a_tense"/><lit-tag v="prs"/></equal>
+              </or>
+            </and></test>
+            <choose>
+              <when>
+                <test><and>
+                  <equal><clip pos="3" side="sl" part="a_pers"/><lit-tag v="p3"/></equal>
+                  <equal><clip pos="3" side="sl" part="a_nbr"/><lit-tag v="sg"/></equal>
+                </and></test>
+                <out><chunk name="verb"><tags><tag><lit-tag v="SV"/></tag></tags><lu><lit v="do"/><lit-tag v="vbdo.pres.p3.sg"/></lu><b pos="1"/><lu><lit v="not"/><lit-tag v="adv"/></lu><b pos="1"/><lu><clip pos="3" side="tl" part="lemh"/><clip pos="3" side="tl" part="a_vtype"/><lit-tag v="inf"/><clip pos="3" side="tl" part="lemq"/></lu></chunk></out>
+              </when>
+              <otherwise>
+                <out><chunk name="verb"><tags><tag><lit-tag v="SV"/></tag></tags><lu><lit v="do"/><lit-tag v="vbdo.pres"/></lu><b pos="1"/><lu><lit v="not"/><lit-tag v="adv"/></lu><b pos="1"/><lu><clip pos="3" side="tl" part="lemh"/><clip pos="3" side="tl" part="a_vtype"/><lit-tag v="inf"/><clip pos="3" side="tl" part="lemq"/></lu></chunk></out>
+              </otherwise>
+            </choose>
+          </when>
+          <when>
+            <test><or>
+              <equal><clip pos="3" side="sl" part="a_tense"/><lit-tag v="neg"/></equal>
+              <equal><clip pos="3" side="sl" part="a_tense"/><lit-tag v="past"/></equal>
+            </or></test>
+            <out><chunk name="verb"><tags><tag><lit-tag v="SV"/></tag></tags><lu><lit v="do"/><lit-tag v="vbdo.past"/></lu><b pos="1"/><lu><lit v="not"/><lit-tag v="adv"/></lu><b pos="1"/><lu><clip pos="3" side="tl" part="lemh"/><clip pos="3" side="tl" part="a_vtype"/><lit-tag v="inf"/><clip pos="3" side="tl" part="lemq"/></lu></chunk></out>
+          </when>
+          <otherwise>
+            <out><chunk name="verb"><tags><tag><lit-tag v="SV"/></tag></tags><lu><lit v="do"/><lit-tag v="vbdo.pres"/></lu><b pos="1"/><lu><lit v="not"/><lit-tag v="adv"/></lu><b pos="1"/><lu><clip pos="3" side="tl" part="lemh"/><clip pos="3" side="tl" part="a_vtype"/><lit-tag v="inf"/><clip pos="3" side="tl" part="lemq"/></lu></chunk></out>
+          </otherwise>
+        </choose>
+        <out><b pos="1"/><chunk name="obj"><tags><tag><lit-tag v="SN"/></tag></tags><lu><clip pos="2" side="tl" part="whole"/></lu></chunk></out>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: AD + CL + VERB (proclitic future)">
+      <pattern>
+        <pattern-item n="prt_ad"/>
+        <pattern-item n="prn_cl"/>
+        <pattern-item n="verb"/>
+      </pattern>
+      <action>
+        <call-macro n="emit_subj_prn"><with-param pos="3"/></call-macro>
+        <out>
+          <chunk name="fut_verb">
+            <tags><tag><lit-tag v="SV"/></tag></tags>
+            <lu><lit v="will"/><lit-tag v="vaux.inf"/></lu>
+            <b pos="1"/>
+            <lu><clip pos="3" side="tl" part="lemh"/><clip pos="3" side="tl" part="a_vtype"/><lit-tag v="inf"/><clip pos="3" side="tl" part="lemq"/></lu>
+          </chunk>
+          <b pos="1"/>
+          <chunk name="obj">
+            <tags><tag><lit-tag v="SN"/></tag></tags>
+            <lu><clip pos="2" side="tl" part="whole"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: UR + D + VERB (directional negation)">
+      <pattern>
+        <pattern-item n="prt_ur"/>
+        <pattern-item n="prt_d"/>
+        <pattern-item n="verb"/>
+      </pattern>
+      <action>
+        <call-macro n="emit_subj_prn"><with-param pos="3"/></call-macro>
+        <out>
+          <chunk name="verb">
+            <tags><tag><lit-tag v="SV"/></tag></tags>
+            <lu><lit v="do"/><lit-tag v="vbdo.past"/></lu>
+            <b pos="1"/>
+            <lu><lit v="not"/><lit-tag v="adv"/></lu>
+            <b pos="1"/>
+            <lu><clip pos="3" side="tl" part="lemh"/><clip pos="3" side="tl" part="a_vtype"/><lit-tag v="inf"/><clip pos="3" side="tl" part="lemq"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: AD + D + VERB (directional future)">
+      <pattern>
+        <pattern-item n="prt_ad"/>
+        <pattern-item n="prt_d"/>
+        <pattern-item n="verb"/>
+      </pattern>
+      <action>
+        <call-macro n="emit_subj_prn"><with-param pos="3"/></call-macro>
+        <out>
+          <chunk name="fut_verb">
+            <tags><tag><lit-tag v="SV"/></tag></tags>
+            <lu><lit v="will"/><lit-tag v="vaux.inf"/></lu>
+            <b pos="1"/>
+            <lu><clip pos="3" side="tl" part="lemh"/><clip pos="3" side="tl" part="a_vtype"/><lit-tag v="inf"/><clip pos="3" side="tl" part="lemq"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
 
     <rule comment="REGLA: UR + AD + VERB (future negative)">
       <pattern>
