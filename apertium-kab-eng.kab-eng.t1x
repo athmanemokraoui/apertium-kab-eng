@@ -120,6 +120,33 @@
       <attr-item tags="dem.prox"/>
       <attr-item tags="dem.dist"/>
     </def-attr>
+    <def-attr n="a_obj_cl">
+      <attr-item tags="prn.obj.p1.sg"/>
+      <attr-item tags="prn.obj.p1.pl"/>
+      <attr-item tags="prn.obj.p2.sg.m"/>
+      <attr-item tags="prn.obj.p2.sg.f"/>
+      <attr-item tags="prn.obj.p2.pl"/>
+      <attr-item tags="prn.obj.p2.pl.m"/>
+      <attr-item tags="prn.obj.p2.pl.f"/>
+      <attr-item tags="prn.obj.p3.sg.m"/>
+      <attr-item tags="prn.obj.p3.sg.f"/>
+      <attr-item tags="prn.obj.p3.pl"/>
+      <attr-item tags="prn.obj.p3.pl.m"/>
+      <attr-item tags="prn.obj.p3.pl.f"/>
+      <attr-item tags="prn.iobj.p1.sg"/>
+      <attr-item tags="prn.iobj.p1.pl"/>
+      <attr-item tags="prn.iobj.p2.sg.m"/>
+      <attr-item tags="prn.iobj.p2.sg.f"/>
+      <attr-item tags="prn.iobj.p2.pl"/>
+      <attr-item tags="prn.iobj.p2.pl.m"/>
+      <attr-item tags="prn.iobj.p2.pl.f"/>
+      <attr-item tags="prn.iobj.p3.sg"/>
+      <attr-item tags="prn.iobj.p3.sg.m"/>
+      <attr-item tags="prn.iobj.p3.sg.f"/>
+      <attr-item tags="prn.iobj.p3.pl"/>
+      <attr-item tags="prn.iobj.p3.pl.m"/>
+      <attr-item tags="prn.iobj.p3.pl.f"/>
+    </def-attr>
   </section-def-attrs>
 
   <section-def-vars>
@@ -205,6 +232,70 @@
             <equal><clip pos="1" side="sl" part="a_nbr"/><lit-tag v="pl"/></equal>
           </and></test>
           <out><chunk name="subj" case="caseFirstWord"><tags><tag><lit-tag v="SN"/></tag></tags><lu><lit v="prpers"/><lit-tag v="prn.subj.p3.mf.pl"/></lu></chunk><b/></out>
+        </when>
+      </choose>
+    </def-macro>
+    <def-macro n="emit_obj_prn" npar="1">
+      <choose>
+        <when>
+          <test><or>
+            <equal><clip pos="1" side="sl" part="a_obj_cl"/><lit-tag v="prn.obj.p1.sg"/></equal>
+            <equal><clip pos="1" side="sl" part="a_obj_cl"/><lit-tag v="prn.iobj.p1.sg"/></equal>
+          </or></test>
+          <out><b/><chunk name="obj"><tags><tag><lit-tag v="SN"/></tag></tags><lu><lit v="prpers"/><lit-tag v="prn.obj.p1.mf.sg"/></lu></chunk></out>
+        </when>
+        <when>
+          <test><or>
+            <equal><clip pos="1" side="sl" part="a_obj_cl"/><lit-tag v="prn.obj.p1.pl"/></equal>
+            <equal><clip pos="1" side="sl" part="a_obj_cl"/><lit-tag v="prn.iobj.p1.pl"/></equal>
+          </or></test>
+          <out><b/><chunk name="obj"><tags><tag><lit-tag v="SN"/></tag></tags><lu><lit v="prpers"/><lit-tag v="prn.obj.p1.mf.pl"/></lu></chunk></out>
+        </when>
+        <when>
+          <test><or>
+            <equal><clip pos="1" side="sl" part="a_obj_cl"/><lit-tag v="prn.obj.p2.sg.m"/></equal>
+            <equal><clip pos="1" side="sl" part="a_obj_cl"/><lit-tag v="prn.obj.p2.sg.f"/></equal>
+            <equal><clip pos="1" side="sl" part="a_obj_cl"/><lit-tag v="prn.iobj.p2.sg.m"/></equal>
+            <equal><clip pos="1" side="sl" part="a_obj_cl"/><lit-tag v="prn.iobj.p2.sg.f"/></equal>
+          </or></test>
+          <out><b/><chunk name="obj"><tags><tag><lit-tag v="SN"/></tag></tags><lu><lit v="prpers"/><lit-tag v="prn.obj.p2.mf.sp"/></lu></chunk></out>
+        </when>
+        <when>
+          <test><or>
+            <equal><clip pos="1" side="sl" part="a_obj_cl"/><lit-tag v="prn.obj.p2.pl"/></equal>
+            <equal><clip pos="1" side="sl" part="a_obj_cl"/><lit-tag v="prn.obj.p2.pl.m"/></equal>
+            <equal><clip pos="1" side="sl" part="a_obj_cl"/><lit-tag v="prn.obj.p2.pl.f"/></equal>
+            <equal><clip pos="1" side="sl" part="a_obj_cl"/><lit-tag v="prn.iobj.p2.pl"/></equal>
+            <equal><clip pos="1" side="sl" part="a_obj_cl"/><lit-tag v="prn.iobj.p2.pl.m"/></equal>
+            <equal><clip pos="1" side="sl" part="a_obj_cl"/><lit-tag v="prn.iobj.p2.pl.f"/></equal>
+          </or></test>
+          <out><b/><chunk name="obj"><tags><tag><lit-tag v="SN"/></tag></tags><lu><lit v="prpers"/><lit-tag v="prn.obj.p2.mf.pl"/></lu></chunk></out>
+        </when>
+        <when>
+          <test><or>
+            <equal><clip pos="1" side="sl" part="a_obj_cl"/><lit-tag v="prn.obj.p3.sg.m"/></equal>
+            <equal><clip pos="1" side="sl" part="a_obj_cl"/><lit-tag v="prn.iobj.p3.sg"/></equal>
+            <equal><clip pos="1" side="sl" part="a_obj_cl"/><lit-tag v="prn.iobj.p3.sg.m"/></equal>
+          </or></test>
+          <out><b/><chunk name="obj"><tags><tag><lit-tag v="SN"/></tag></tags><lu><lit v="prpers"/><lit-tag v="prn.obj.p3.m.sg"/></lu></chunk></out>
+        </when>
+        <when>
+          <test><or>
+            <equal><clip pos="1" side="sl" part="a_obj_cl"/><lit-tag v="prn.obj.p3.sg.f"/></equal>
+            <equal><clip pos="1" side="sl" part="a_obj_cl"/><lit-tag v="prn.iobj.p3.sg.f"/></equal>
+          </or></test>
+          <out><b/><chunk name="obj"><tags><tag><lit-tag v="SN"/></tag></tags><lu><lit v="prpers"/><lit-tag v="prn.obj.p3.f.sg"/></lu></chunk></out>
+        </when>
+        <when>
+          <test><or>
+            <equal><clip pos="1" side="sl" part="a_obj_cl"/><lit-tag v="prn.obj.p3.pl"/></equal>
+            <equal><clip pos="1" side="sl" part="a_obj_cl"/><lit-tag v="prn.obj.p3.pl.m"/></equal>
+            <equal><clip pos="1" side="sl" part="a_obj_cl"/><lit-tag v="prn.obj.p3.pl.f"/></equal>
+            <equal><clip pos="1" side="sl" part="a_obj_cl"/><lit-tag v="prn.iobj.p3.pl"/></equal>
+            <equal><clip pos="1" side="sl" part="a_obj_cl"/><lit-tag v="prn.iobj.p3.pl.m"/></equal>
+            <equal><clip pos="1" side="sl" part="a_obj_cl"/><lit-tag v="prn.iobj.p3.pl.f"/></equal>
+          </or></test>
+          <out><b/><chunk name="obj"><tags><tag><lit-tag v="SN"/></tag></tags><lu><lit v="prpers"/><lit-tag v="prn.obj.p3.mf.pl"/></lu></chunk></out>
         </when>
       </choose>
     </def-macro>
@@ -383,6 +474,9 @@
             </choose>
           </otherwise>
         </choose>
+        <call-macro n="emit_obj_prn">
+          <with-param pos="3"/>
+        </call-macro>
       </action>
     </rule>
 
@@ -421,6 +515,9 @@
             </lu>
           </chunk>
         </out>
+        <call-macro n="emit_obj_prn">
+          <with-param pos="2"/>
+        </call-macro>
       </action>
     </rule>
 
@@ -573,6 +670,9 @@
             </choose>
           </otherwise>
         </choose>
+        <call-macro n="emit_obj_prn">
+          <with-param pos="2"/>
+        </call-macro>
       </action>
     </rule>
 
@@ -972,6 +1072,9 @@
             </lu>
           </chunk>
         </out>
+        <call-macro n="emit_obj_prn">
+          <with-param pos="1"/>
+        </call-macro>
       </action>
     </rule>
 
