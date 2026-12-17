@@ -99,9 +99,87 @@
     <def-var n="number"/>
   </section-def-vars>
 
+  <section-def-lists>
+    <def-list n="state_verbs">
+      <list-item v="issin"/>
+      <list-item v="ḥṣu"/>
+      <list-item v="bɣu"/>
+      <list-item v="sɛu"/>
+      <list-item v="ḥemmel"/>
+      <list-item v="ḥmel"/>
+      <list-item v="bɣeḍ"/>
+      <list-item v="kreh"/>
+      <list-item v="laq"/>
+      <list-item v="ḥwiǧ"/>
+      <list-item v="fhem"/>
+      <list-item v="amen"/>
+      <list-item v="agad"/>
+      <list-item v="ɣil"/>
+      <list-item v="ɣill"/>
+      <list-item v="cfu"/>
+      <list-item v="mmekti"/>
+    </def-list>
+  </section-def-lists>
+
+
   <section-def-macros>
     <def-macro n="test" npar="1">
       <let><var n="number"/><lit v=""/></let>
+    </def-macro>
+  
+    <def-macro n="emit_subj_prn" npar="1">
+      <choose>
+        <when>
+          <test><and>
+            <equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p1"/></equal>
+            <equal><clip pos="1" side="sl" part="a_nbr"/><lit-tag v="sg"/></equal>
+          </and></test>
+          <out><chunk name="subj" case="caseFirstWord"><tags><tag><lit-tag v="SN"/></tag></tags><lu><lit v="prpers"/><lit-tag v="prn.subj.p1.mf.sg"/></lu></chunk><b/></out>
+        </when>
+        <when>
+          <test><and>
+            <equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p1"/></equal>
+            <equal><clip pos="1" side="sl" part="a_nbr"/><lit-tag v="pl"/></equal>
+          </and></test>
+          <out><chunk name="subj" case="caseFirstWord"><tags><tag><lit-tag v="SN"/></tag></tags><lu><lit v="prpers"/><lit-tag v="prn.subj.p1.mf.pl"/></lu></chunk><b/></out>
+        </when>
+        <when>
+          <test><and>
+            <equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p2"/></equal>
+            <equal><clip pos="1" side="sl" part="a_nbr"/><lit-tag v="sg"/></equal>
+          </and></test>
+          <out><chunk name="subj" case="caseFirstWord"><tags><tag><lit-tag v="SN"/></tag></tags><lu><lit v="prpers"/><lit-tag v="prn.subj.p2.mf.sp"/></lu></chunk><b/></out>
+        </when>
+        <when>
+          <test><and>
+            <equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p2"/></equal>
+            <equal><clip pos="1" side="sl" part="a_nbr"/><lit-tag v="pl"/></equal>
+          </and></test>
+          <out><chunk name="subj" case="caseFirstWord"><tags><tag><lit-tag v="SN"/></tag></tags><lu><lit v="prpers"/><lit-tag v="prn.subj.p2.mf.pl"/></lu></chunk><b/></out>
+        </when>
+        <when>
+          <test><and>
+            <equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p3"/></equal>
+            <equal><clip pos="1" side="sl" part="a_nbr"/><lit-tag v="sg"/></equal>
+            <equal><clip pos="1" side="sl" part="a_gen"/><lit-tag v="f"/></equal>
+          </and></test>
+          <out><chunk name="subj" case="caseFirstWord"><tags><tag><lit-tag v="SN"/></tag></tags><lu><lit v="prpers"/><lit-tag v="prn.subj.p3.f.sg"/></lu></chunk><b/></out>
+        </when>
+        <when>
+          <test><and>
+            <equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p3"/></equal>
+            <equal><clip pos="1" side="sl" part="a_nbr"/><lit-tag v="sg"/></equal>
+          </and></test>
+          <out><chunk name="subj" case="caseFirstWord"><tags><tag><lit-tag v="SN"/></tag></tags><lu><lit v="prpers"/><lit-tag v="prn.subj.p3.m.sg"/></lu></chunk><b/></out>
+        </when>
+        <when>
+          <test><and>
+            <equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p3"/></equal>
+            <equal><clip pos="1" side="sl" part="a_nbr"/><lit-tag v="pl"/></equal>
+          </and></test>
+          <out><chunk name="subj" case="caseFirstWord"><tags><tag><lit-tag v="SN"/></tag></tags><lu><lit v="prpers"/><lit-tag v="prn.subj.p3.mf.pl"/></lu></chunk><b/></out>
+        </when>
+      </choose>
     </def-macro>
   </section-def-macros>
 
@@ -132,7 +210,7 @@
       </action>
     </rule>
 
-    <rule comment="REGLA: UR + VERB (negation)">
+    <rule comment="REGLA: UR + VERB (negation + pro-drop + state verbs)">
       <pattern>
         <pattern-item n="prt_ur"/>
         <pattern-item n="verb"/>
@@ -140,9 +218,20 @@
       <action>
         <choose>
           <when>
+            <test><not><or>
+              <equal><clip pos="2" side="sl" part="a_tense"/><lit-tag v="imp"/></equal>
+              <equal><clip pos="2" side="sl" part="a_tense"/><lit-tag v="pprs"/></equal>
+            </or></not></test>
+            <call-macro n="emit_subj_prn">
+              <with-param pos="2"/>
+            </call-macro>
+          </when>
+        </choose>
+        <choose>
+          <when>
             <test><equal><clip pos="2" side="tl" part="a_vtype"/><lit-tag v="vbmod"/></equal></test>
             <out>
-              <chunk name="verb" case="caseFirstWord">
+              <chunk name="verb">
                 <tags><tag><lit-tag v="SV"/></tag></tags>
                 <lu>
                   <clip pos="2" side="tl" part="lemh"/>
@@ -154,12 +243,62 @@
             </out>
           </when>
           <when>
+            <test><and>
+              <in caseless="yes"><clip pos="2" side="sl" part="lemh"/><list n="state_verbs"/></in>
+              <or>
+                <equal><clip pos="2" side="sl" part="a_tense"/><lit-tag v="neg"/></equal>
+                <equal><clip pos="2" side="sl" part="a_tense"/><lit-tag v="past"/></equal>
+                <equal><clip pos="2" side="sl" part="a_tense"/><lit-tag v="prs"/></equal>
+              </or>
+            </and></test>
+            <choose>
+              <when>
+                <test><and>
+                  <equal><clip pos="2" side="sl" part="a_pers"/><lit-tag v="p3"/></equal>
+                  <equal><clip pos="2" side="sl" part="a_nbr"/><lit-tag v="sg"/></equal>
+                </and></test>
+                <out>
+                  <chunk name="verb">
+                    <tags><tag><lit-tag v="SV"/></tag></tags>
+                    <lu><lit v="do"/><lit-tag v="vbdo.pres.p3.sg"/></lu>
+                    <b pos="1"/>
+                    <lu><lit v="not"/><lit-tag v="adv"/></lu>
+                    <b/>
+                    <lu>
+                      <clip pos="2" side="tl" part="lemh"/>
+                      <clip pos="2" side="tl" part="a_vtype"/>
+                      <lit-tag v="inf"/>
+                      <clip pos="2" side="tl" part="lemq"/>
+                    </lu>
+                  </chunk>
+                </out>
+              </when>
+              <otherwise>
+                <out>
+                  <chunk name="verb">
+                    <tags><tag><lit-tag v="SV"/></tag></tags>
+                    <lu><lit v="do"/><lit-tag v="vbdo.pres"/></lu>
+                    <b pos="1"/>
+                    <lu><lit v="not"/><lit-tag v="adv"/></lu>
+                    <b/>
+                    <lu>
+                      <clip pos="2" side="tl" part="lemh"/>
+                      <clip pos="2" side="tl" part="a_vtype"/>
+                      <lit-tag v="inf"/>
+                      <clip pos="2" side="tl" part="lemq"/>
+                    </lu>
+                  </chunk>
+                </out>
+              </otherwise>
+            </choose>
+          </when>
+          <when>
             <test><or>
               <equal><clip pos="2" side="sl" part="a_tense"/><lit-tag v="neg"/></equal>
               <equal><clip pos="2" side="sl" part="a_tense"/><lit-tag v="past"/></equal>
             </or></test>
             <out>
-              <chunk name="verb" case="caseFirstWord">
+              <chunk name="verb">
                 <tags><tag><lit-tag v="SV"/></tag></tags>
                 <lu><lit v="do"/><lit-tag v="vbdo.past"/></lu>
                 <b pos="1"/>
@@ -175,21 +314,46 @@
             </out>
           </when>
           <otherwise>
-            <out>
-              <chunk name="verb" case="caseFirstWord">
-                <tags><tag><lit-tag v="SV"/></tag></tags>
-                <lu><lit v="do"/><lit-tag v="vbdo.pres"/></lu>
-                <b pos="1"/>
-                <lu><lit v="not"/><lit-tag v="adv"/></lu>
-                <b/>
-                <lu>
-                  <clip pos="2" side="tl" part="lemh"/>
-                  <clip pos="2" side="tl" part="a_vtype"/>
-                  <lit-tag v="inf"/>
-                  <clip pos="2" side="tl" part="lemq"/>
-                </lu>
-              </chunk>
-            </out>
+            <choose>
+              <when>
+                <test><and>
+                  <equal><clip pos="2" side="sl" part="a_pers"/><lit-tag v="p3"/></equal>
+                  <equal><clip pos="2" side="sl" part="a_nbr"/><lit-tag v="sg"/></equal>
+                </and></test>
+                <out>
+                  <chunk name="verb">
+                    <tags><tag><lit-tag v="SV"/></tag></tags>
+                    <lu><lit v="do"/><lit-tag v="vbdo.pres.p3.sg"/></lu>
+                    <b pos="1"/>
+                    <lu><lit v="not"/><lit-tag v="adv"/></lu>
+                    <b/>
+                    <lu>
+                      <clip pos="2" side="tl" part="lemh"/>
+                      <clip pos="2" side="tl" part="a_vtype"/>
+                      <lit-tag v="inf"/>
+                      <clip pos="2" side="tl" part="lemq"/>
+                    </lu>
+                  </chunk>
+                </out>
+              </when>
+              <otherwise>
+                <out>
+                  <chunk name="verb">
+                    <tags><tag><lit-tag v="SV"/></tag></tags>
+                    <lu><lit v="do"/><lit-tag v="vbdo.pres"/></lu>
+                    <b pos="1"/>
+                    <lu><lit v="not"/><lit-tag v="adv"/></lu>
+                    <b/>
+                    <lu>
+                      <clip pos="2" side="tl" part="lemh"/>
+                      <clip pos="2" side="tl" part="a_vtype"/>
+                      <lit-tag v="inf"/>
+                      <clip pos="2" side="tl" part="lemq"/>
+                    </lu>
+                  </chunk>
+                </out>
+              </otherwise>
+            </choose>
           </otherwise>
         </choose>
       </action>
@@ -480,11 +644,22 @@
       </action>
     </rule>
 
-    <rule comment="REGLA: VERB">
+    <rule comment="REGLA: VERB (pro-drop)">
       <pattern>
         <pattern-item n="verb"/>
       </pattern>
       <action>
+        <choose>
+          <when>
+            <test><not><or>
+              <equal><clip pos="1" side="sl" part="a_tense"/><lit-tag v="imp"/></equal>
+              <equal><clip pos="1" side="sl" part="a_tense"/><lit-tag v="pprs"/></equal>
+            </or></not></test>
+            <call-macro n="emit_subj_prn">
+              <with-param pos="1"/>
+            </call-macro>
+          </when>
+        </choose>
         <choose>
           <when>
             <test><equal><clip pos="1" side="tl" part="a_tense"/><lit-tag v="past"/></equal></test>
@@ -498,8 +673,17 @@
             <let><clip pos="1" side="tl" part="a_tense"/><lit-tag v="pres"/></let>
           </otherwise>
         </choose>
+        <choose>
+          <when>
+            <test><not><or>
+              <equal><clip pos="1" side="sl" part="a_tense"/><lit-tag v="imp"/></equal>
+              <equal><clip pos="1" side="sl" part="a_tense"/><lit-tag v="pprs"/></equal>
+            </or></not></test>
+            <modify-case><clip pos="1" side="tl" part="lemh"/><lit v="aa"/></modify-case>
+          </when>
+        </choose>
         <out>
-          <chunk name="verb" case="caseFirstWord">
+          <chunk name="verb">
             <tags><tag><lit-tag v="SV"/></tag></tags>
             <lu>
               <clip pos="1" side="tl" part="lemh"/>
