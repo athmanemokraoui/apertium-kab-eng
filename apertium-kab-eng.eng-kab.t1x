@@ -176,6 +176,24 @@
       <cat-item lemma="Last" tags="adj"/>
       <cat-item lemma="Last" tags="adj.*"/>
     </def-cat>
+    <def-cat n="v_have">
+      <cat-item lemma="have" tags="vbhaver.*"/>
+      <cat-item lemma="Have" tags="vbhaver.*"/>
+      <cat-item lemma="have" tags="vblex.pres"/>
+      <cat-item lemma="have" tags="vblex.pres.*"/>
+      <cat-item lemma="Have" tags="vblex.pres"/>
+      <cat-item lemma="Have" tags="vblex.pres.*"/>
+    </def-cat>
+    <def-cat n="preadv_atas">
+      <cat-item lemma="very" tags="preadv"/>
+      <cat-item lemma="very" tags="adv"/>
+      <cat-item lemma="too" tags="preadv"/>
+      <cat-item lemma="too" tags="adv"/>
+    </def-cat>
+    <def-cat n="v_pp_any">
+      <cat-item tags="vblex.pp"/>
+      <cat-item tags="vblex.past"/>
+    </def-cat>
   </section-def-cats>
 
   <section-def-attrs>
@@ -312,6 +330,151 @@
             </out>
           </otherwise>
         </choose>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: DO + PRN + VERB + TO + VERB -> V1 ad V2 prs">
+      <pattern>
+        <pattern-item n="v_do"/>
+        <pattern-item n="prn"/>
+        <pattern-item n="verb"/>
+        <pattern-item n="pr_to"/>
+        <pattern-item n="verb"/>
+      </pattern>
+      <action>
+        <choose>
+          <when><test><equal><clip pos="2" side="tl" part="a_num"/><lit-tag v="pl"/></equal></test><let><var n="v_num"/><lit-tag v="pl"/></let></when>
+          <otherwise><let><var n="v_num"/><lit-tag v="sg"/></let></otherwise>
+        </choose>
+        <choose>
+          <when><test><equal><clip pos="2" side="tl" part="a_gen"/><lit-tag v="f"/></equal></test><let><var n="v_gen"/><lit-tag v="f"/></let></when>
+          <otherwise><let><var n="v_gen"/><lit-tag v="m"/></let></otherwise>
+        </choose>
+        <choose>
+          <when>
+            <test><and><or><equal><clip pos="3" side="tl" part="lemh"/><lit v="bɣu"/></equal><equal><clip pos="3" side="tl" part="a_tense"/><lit-tag v="past"/></equal></or><or>
+            <equal><clip pos="2" side="tl" part="a_pers"/><lit-tag v="p3"/></equal>
+            <and><equal><clip pos="2" side="tl" part="a_pers"/><lit-tag v="p2"/></equal><equal><var n="v_num"/><lit-tag v="pl"/></equal></and>
+          </or></and></test>
+            <out><chunk name="verb1" case="caseFirstWord"><tags><tag><lit-tag v="SV"/></tag></tags><lu><clip pos="3" side="tl" part="lemh"/><lit-tag v="vblex"/><lit-tag v="past"/><clip pos="2" side="tl" part="a_pers"/><var n="v_num"/><var n="v_gen"/><clip pos="3" side="tl" part="lemq"/></lu></chunk><b pos="2"/><chunk name="prt_ad"><tags><tag><lit-tag v="PRT"/></tag></tags><lu><lit v="ad"/><lit-tag v="prt"/></lu></chunk><b pos="3"/><chunk name="verb2"><tags><tag><lit-tag v="SV"/></tag></tags><lu><clip pos="5" side="tl" part="lemh"/><lit-tag v="vblex"/><lit-tag v="prs"/><clip pos="2" side="tl" part="a_pers"/><var n="v_num"/><var n="v_gen"/><clip pos="5" side="tl" part="lemq"/></lu></chunk></out>
+          </when>
+          <when>
+            <test><or><equal><clip pos="3" side="tl" part="lemh"/><lit v="bɣu"/></equal><equal><clip pos="3" side="tl" part="a_tense"/><lit-tag v="past"/></equal></or></test>
+            <out><chunk name="verb1" case="caseFirstWord"><tags><tag><lit-tag v="SV"/></tag></tags><lu><clip pos="3" side="tl" part="lemh"/><lit-tag v="vblex"/><lit-tag v="past"/><clip pos="2" side="tl" part="a_pers"/><var n="v_num"/><clip pos="3" side="tl" part="lemq"/></lu></chunk><b pos="2"/><chunk name="prt_ad"><tags><tag><lit-tag v="PRT"/></tag></tags><lu><lit v="ad"/><lit-tag v="prt"/></lu></chunk><b pos="3"/><chunk name="verb2"><tags><tag><lit-tag v="SV"/></tag></tags><lu><clip pos="5" side="tl" part="lemh"/><lit-tag v="vblex"/><lit-tag v="prs"/><clip pos="2" side="tl" part="a_pers"/><var n="v_num"/><clip pos="5" side="tl" part="lemq"/></lu></chunk></out>
+          </when>
+          <when><test><or>
+            <equal><clip pos="2" side="tl" part="a_pers"/><lit-tag v="p3"/></equal>
+            <and><equal><clip pos="2" side="tl" part="a_pers"/><lit-tag v="p2"/></equal><equal><var n="v_num"/><lit-tag v="pl"/></equal></and>
+          </or></test><out><chunk name="verb1" case="caseFirstWord"><tags><tag><lit-tag v="SV"/></tag></tags><lu><clip pos="3" side="tl" part="lemh"/><lit-tag v="vblex"/><lit-tag v="prs"/><clip pos="2" side="tl" part="a_pers"/><var n="v_num"/><var n="v_gen"/><clip pos="3" side="tl" part="lemq"/></lu></chunk><b pos="2"/><chunk name="prt_ad"><tags><tag><lit-tag v="PRT"/></tag></tags><lu><lit v="ad"/><lit-tag v="prt"/></lu></chunk><b pos="3"/><chunk name="verb2"><tags><tag><lit-tag v="SV"/></tag></tags><lu><clip pos="5" side="tl" part="lemh"/><lit-tag v="vblex"/><lit-tag v="prs"/><clip pos="2" side="tl" part="a_pers"/><var n="v_num"/><var n="v_gen"/><clip pos="5" side="tl" part="lemq"/></lu></chunk></out></when>
+          <otherwise><out><chunk name="verb1" case="caseFirstWord"><tags><tag><lit-tag v="SV"/></tag></tags><lu><clip pos="3" side="tl" part="lemh"/><lit-tag v="vblex"/><lit-tag v="prs"/><clip pos="2" side="tl" part="a_pers"/><var n="v_num"/><clip pos="3" side="tl" part="lemq"/></lu></chunk><b pos="2"/><chunk name="prt_ad"><tags><tag><lit-tag v="PRT"/></tag></tags><lu><lit v="ad"/><lit-tag v="prt"/></lu></chunk><b pos="3"/><chunk name="verb2"><tags><tag><lit-tag v="SV"/></tag></tags><lu><clip pos="5" side="tl" part="lemh"/><lit-tag v="vblex"/><lit-tag v="prs"/><clip pos="2" side="tl" part="a_pers"/><var n="v_num"/><clip pos="5" side="tl" part="lemq"/></lu></chunk></out></otherwise>
+        </choose>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: PRN + VERB + TO + VERB -> V1 ad V2 prs">
+      <pattern>
+        <pattern-item n="prn"/>
+        <pattern-item n="verb"/>
+        <pattern-item n="pr_to"/>
+        <pattern-item n="verb"/>
+      </pattern>
+      <action>
+        <choose>
+          <when><test><equal><clip pos="1" side="tl" part="a_num"/><lit-tag v="pl"/></equal></test><let><var n="v_num"/><lit-tag v="pl"/></let></when>
+          <otherwise><let><var n="v_num"/><lit-tag v="sg"/></let></otherwise>
+        </choose>
+        <choose>
+          <when><test><equal><clip pos="1" side="tl" part="a_gen"/><lit-tag v="f"/></equal></test><let><var n="v_gen"/><lit-tag v="f"/></let></when>
+          <otherwise><let><var n="v_gen"/><lit-tag v="m"/></let></otherwise>
+        </choose>
+        <choose>
+          <when>
+            <test><and><or><equal><clip pos="2" side="tl" part="lemh"/><lit v="bɣu"/></equal><equal><clip pos="2" side="tl" part="a_tense"/><lit-tag v="past"/></equal></or><or>
+            <equal><clip pos="1" side="tl" part="a_pers"/><lit-tag v="p3"/></equal>
+            <and><equal><clip pos="1" side="tl" part="a_pers"/><lit-tag v="p2"/></equal><equal><var n="v_num"/><lit-tag v="pl"/></equal></and>
+          </or></and></test>
+            <out><chunk name="verb1" case="caseFirstWord"><tags><tag><lit-tag v="SV"/></tag></tags><lu><clip pos="2" side="tl" part="lemh"/><lit-tag v="vblex"/><lit-tag v="past"/><clip pos="1" side="tl" part="a_pers"/><var n="v_num"/><var n="v_gen"/><clip pos="2" side="tl" part="lemq"/></lu></chunk><b pos="2"/><chunk name="prt_ad"><tags><tag><lit-tag v="PRT"/></tag></tags><lu><lit v="ad"/><lit-tag v="prt"/></lu></chunk><b pos="3"/><chunk name="verb2"><tags><tag><lit-tag v="SV"/></tag></tags><lu><clip pos="4" side="tl" part="lemh"/><lit-tag v="vblex"/><lit-tag v="prs"/><clip pos="1" side="tl" part="a_pers"/><var n="v_num"/><var n="v_gen"/><clip pos="4" side="tl" part="lemq"/></lu></chunk></out>
+          </when>
+          <when>
+            <test><or><equal><clip pos="2" side="tl" part="lemh"/><lit v="bɣu"/></equal><equal><clip pos="2" side="tl" part="a_tense"/><lit-tag v="past"/></equal></or></test>
+            <out><chunk name="verb1" case="caseFirstWord"><tags><tag><lit-tag v="SV"/></tag></tags><lu><clip pos="2" side="tl" part="lemh"/><lit-tag v="vblex"/><lit-tag v="past"/><clip pos="1" side="tl" part="a_pers"/><var n="v_num"/><clip pos="2" side="tl" part="lemq"/></lu></chunk><b pos="2"/><chunk name="prt_ad"><tags><tag><lit-tag v="PRT"/></tag></tags><lu><lit v="ad"/><lit-tag v="prt"/></lu></chunk><b pos="3"/><chunk name="verb2"><tags><tag><lit-tag v="SV"/></tag></tags><lu><clip pos="4" side="tl" part="lemh"/><lit-tag v="vblex"/><lit-tag v="prs"/><clip pos="1" side="tl" part="a_pers"/><var n="v_num"/><clip pos="4" side="tl" part="lemq"/></lu></chunk></out>
+          </when>
+          <when><test><or>
+            <equal><clip pos="1" side="tl" part="a_pers"/><lit-tag v="p3"/></equal>
+            <and><equal><clip pos="1" side="tl" part="a_pers"/><lit-tag v="p2"/></equal><equal><var n="v_num"/><lit-tag v="pl"/></equal></and>
+          </or></test><out><chunk name="verb1" case="caseFirstWord"><tags><tag><lit-tag v="SV"/></tag></tags><lu><clip pos="2" side="tl" part="lemh"/><lit-tag v="vblex"/><lit-tag v="prs"/><clip pos="1" side="tl" part="a_pers"/><var n="v_num"/><var n="v_gen"/><clip pos="2" side="tl" part="lemq"/></lu></chunk><b pos="2"/><chunk name="prt_ad"><tags><tag><lit-tag v="PRT"/></tag></tags><lu><lit v="ad"/><lit-tag v="prt"/></lu></chunk><b pos="3"/><chunk name="verb2"><tags><tag><lit-tag v="SV"/></tag></tags><lu><clip pos="4" side="tl" part="lemh"/><lit-tag v="vblex"/><lit-tag v="prs"/><clip pos="1" side="tl" part="a_pers"/><var n="v_num"/><var n="v_gen"/><clip pos="4" side="tl" part="lemq"/></lu></chunk></out></when>
+          <otherwise><out><chunk name="verb1" case="caseFirstWord"><tags><tag><lit-tag v="SV"/></tag></tags><lu><clip pos="2" side="tl" part="lemh"/><lit-tag v="vblex"/><lit-tag v="prs"/><clip pos="1" side="tl" part="a_pers"/><var n="v_num"/><clip pos="2" side="tl" part="lemq"/></lu></chunk><b pos="2"/><chunk name="prt_ad"><tags><tag><lit-tag v="PRT"/></tag></tags><lu><lit v="ad"/><lit-tag v="prt"/></lu></chunk><b pos="3"/><chunk name="verb2"><tags><tag><lit-tag v="SV"/></tag></tags><lu><clip pos="4" side="tl" part="lemh"/><lit-tag v="vblex"/><lit-tag v="prs"/><clip pos="1" side="tl" part="a_pers"/><var n="v_num"/><clip pos="4" side="tl" part="lemq"/></lu></chunk></out></otherwise>
+        </choose>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: HAVE + PRN + V_PP -> V past">
+      <pattern>
+        <pattern-item n="v_have"/>
+        <pattern-item n="prn"/>
+        <pattern-item n="v_pp_any"/>
+      </pattern>
+      <action>
+        <choose>
+          <when><test><equal><clip pos="2" side="tl" part="a_num"/><lit-tag v="pl"/></equal></test><let><var n="v_num"/><lit-tag v="pl"/></let></when>
+          <otherwise><let><var n="v_num"/><lit-tag v="sg"/></let></otherwise>
+        </choose>
+        <choose>
+          <when><test><equal><clip pos="2" side="tl" part="a_gen"/><lit-tag v="f"/></equal></test><let><var n="v_gen"/><lit-tag v="f"/></let></when>
+          <otherwise><let><var n="v_gen"/><lit-tag v="m"/></let></otherwise>
+        </choose>
+        <choose>
+          <when><test><or>
+            <equal><clip pos="2" side="tl" part="a_pers"/><lit-tag v="p3"/></equal>
+            <and><equal><clip pos="2" side="tl" part="a_pers"/><lit-tag v="p2"/></equal><equal><var n="v_num"/><lit-tag v="pl"/></equal></and>
+          </or></test><out><chunk name="verb" case="caseFirstWord"><tags><tag><lit-tag v="SV"/></tag></tags><lu><clip pos="3" side="tl" part="lemh"/><lit-tag v="vblex"/><lit-tag v="past"/><clip pos="2" side="tl" part="a_pers"/><var n="v_num"/><var n="v_gen"/><clip pos="3" side="tl" part="lemq"/></lu></chunk></out></when>
+          <otherwise><out><chunk name="verb" case="caseFirstWord"><tags><tag><lit-tag v="SV"/></tag></tags><lu><clip pos="3" side="tl" part="lemh"/><lit-tag v="vblex"/><lit-tag v="past"/><clip pos="2" side="tl" part="a_pers"/><var n="v_num"/><clip pos="3" side="tl" part="lemq"/></lu></chunk></out></otherwise>
+        </choose>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: PRN + HAVE + V_PP -> V past">
+      <pattern>
+        <pattern-item n="prn"/>
+        <pattern-item n="v_have"/>
+        <pattern-item n="v_pp_any"/>
+      </pattern>
+      <action>
+        <choose>
+          <when><test><equal><clip pos="1" side="tl" part="a_num"/><lit-tag v="pl"/></equal></test><let><var n="v_num"/><lit-tag v="pl"/></let></when>
+          <otherwise><let><var n="v_num"/><lit-tag v="sg"/></let></otherwise>
+        </choose>
+        <choose>
+          <when><test><equal><clip pos="1" side="tl" part="a_gen"/><lit-tag v="f"/></equal></test><let><var n="v_gen"/><lit-tag v="f"/></let></when>
+          <otherwise><let><var n="v_gen"/><lit-tag v="m"/></let></otherwise>
+        </choose>
+        <choose>
+          <when><test><or>
+            <equal><clip pos="1" side="tl" part="a_pers"/><lit-tag v="p3"/></equal>
+            <and><equal><clip pos="1" side="tl" part="a_pers"/><lit-tag v="p2"/></equal><equal><var n="v_num"/><lit-tag v="pl"/></equal></and>
+          </or></test><out><chunk name="verb" case="caseFirstWord"><tags><tag><lit-tag v="SV"/></tag></tags><lu><clip pos="3" side="tl" part="lemh"/><lit-tag v="vblex"/><lit-tag v="past"/><clip pos="1" side="tl" part="a_pers"/><var n="v_num"/><var n="v_gen"/><clip pos="3" side="tl" part="lemq"/></lu></chunk></out></when>
+          <otherwise><out><chunk name="verb" case="caseFirstWord"><tags><tag><lit-tag v="SV"/></tag></tags><lu><clip pos="3" side="tl" part="lemh"/><lit-tag v="vblex"/><lit-tag v="past"/><clip pos="1" side="tl" part="a_pers"/><var n="v_num"/><clip pos="3" side="tl" part="lemq"/></lu></chunk></out></otherwise>
+        </choose>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: PREADV_ATAS + GOOD -> yelha atas">
+      <pattern>
+        <pattern-item n="preadv_atas"/>
+        <pattern-item n="adj_good_any"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="vb_lhu" case="caseFirstWord">
+            <tags><tag><lit-tag v="SV"/></tag></tags>
+            <lu><lit v="lhu"/><lit-tag v="vblex"/><lit-tag v="past"/><lit-tag v="p3"/><lit-tag v="sg"/><lit-tag v="m"/></lu>
+          </chunk>
+          <b pos="1"/>
+          <chunk name="adv_atas">
+            <tags><tag><lit-tag v="ADV"/></tag></tags>
+            <lu><lit v="aṭas"/><lit-tag v="adv"/></lu>
+          </chunk>
+        </out>
       </action>
     </rule>
 
