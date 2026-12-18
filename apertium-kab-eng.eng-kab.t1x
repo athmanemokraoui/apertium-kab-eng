@@ -216,6 +216,166 @@
   </section-def-macros>
 
   <section-rules>
+    <rule comment="REGLA: PRN + WILL + VERB -> ad + prs">
+      <pattern>
+        <pattern-item n="prn"/>
+        <pattern-item n="prt_ad_any"/>
+        <pattern-item n="verb"/>
+      </pattern>
+      <action>
+        <choose>
+          <when>
+            <test><equal><clip pos="1" side="tl" part="a_num"/><lit-tag v="pl"/></equal></test>
+            <let><var n="v_num"/><lit-tag v="pl"/></let>
+          </when>
+          <otherwise>
+            <let><var n="v_num"/><lit-tag v="sg"/></let>
+          </otherwise>
+        </choose>
+        <choose>
+          <when>
+            <test><equal><clip pos="1" side="tl" part="a_gen"/><lit-tag v="f"/></equal></test>
+            <let><var n="v_gen"/><lit-tag v="f"/></let>
+          </when>
+          <otherwise>
+            <let><var n="v_gen"/><lit-tag v="m"/></let>
+          </otherwise>
+        </choose>
+        <choose>
+          <when>
+            <test>
+              <or>
+                <equal><clip pos="1" side="tl" part="a_pers"/><lit-tag v="p3"/></equal>
+                <and>
+                  <equal><clip pos="1" side="tl" part="a_pers"/><lit-tag v="p2"/></equal>
+                  <equal><var n="v_num"/><lit-tag v="pl"/></equal>
+                </and>
+              </or>
+            </test>
+            <out>
+              <chunk name="prt_ad" case="caseFirstWord">
+                <tags><tag><lit-tag v="PRT"/></tag></tags>
+                <lu><lit v="ad"/><lit-tag v="prt"/></lu>
+              </chunk>
+              <b pos="2"/>
+              <chunk name="verb" case="caseFirstWord">
+                <tags><tag><lit-tag v="SV"/></tag></tags>
+                <lu>
+                  <clip pos="3" side="tl" part="lemh"/>
+                  <lit-tag v="vblex"/>
+                  <lit-tag v="prs"/>
+                  <clip pos="1" side="tl" part="a_pers"/>
+                  <var n="v_num"/>
+                  <var n="v_gen"/>
+                  <clip pos="3" side="tl" part="lemq"/>
+                </lu>
+              </chunk>
+            </out>
+          </when>
+          <otherwise>
+            <out>
+              <chunk name="prt_ad" case="caseFirstWord">
+                <tags><tag><lit-tag v="PRT"/></tag></tags>
+                <lu><lit v="ad"/><lit-tag v="prt"/></lu>
+              </chunk>
+              <b pos="2"/>
+              <chunk name="verb" case="caseFirstWord">
+                <tags><tag><lit-tag v="SV"/></tag></tags>
+                <lu>
+                  <clip pos="3" side="tl" part="lemh"/>
+                  <lit-tag v="vblex"/>
+                  <lit-tag v="prs"/>
+                  <clip pos="1" side="tl" part="a_pers"/>
+                  <var n="v_num"/>
+                  <clip pos="3" side="tl" part="lemq"/>
+                </lu>
+              </chunk>
+            </out>
+          </otherwise>
+        </choose>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: WILL + PRN + VERB -> ad + prs">
+      <pattern>
+        <pattern-item n="prt_ad_any"/>
+        <pattern-item n="prn"/>
+        <pattern-item n="verb"/>
+      </pattern>
+      <action>
+        <choose>
+          <when>
+            <test><equal><clip pos="2" side="tl" part="a_num"/><lit-tag v="pl"/></equal></test>
+            <let><var n="v_num"/><lit-tag v="pl"/></let>
+          </when>
+          <otherwise>
+            <let><var n="v_num"/><lit-tag v="sg"/></let>
+          </otherwise>
+        </choose>
+        <choose>
+          <when>
+            <test><equal><clip pos="2" side="tl" part="a_gen"/><lit-tag v="f"/></equal></test>
+            <let><var n="v_gen"/><lit-tag v="f"/></let>
+          </when>
+          <otherwise>
+            <let><var n="v_gen"/><lit-tag v="m"/></let>
+          </otherwise>
+        </choose>
+        <choose>
+          <when>
+            <test>
+              <or>
+                <equal><clip pos="2" side="tl" part="a_pers"/><lit-tag v="p3"/></equal>
+                <and>
+                  <equal><clip pos="2" side="tl" part="a_pers"/><lit-tag v="p2"/></equal>
+                  <equal><var n="v_num"/><lit-tag v="pl"/></equal>
+                </and>
+              </or>
+            </test>
+            <out>
+              <chunk name="prt_ad" case="caseFirstWord">
+                <tags><tag><lit-tag v="PRT"/></tag></tags>
+                <lu><lit v="ad"/><lit-tag v="prt"/></lu>
+              </chunk>
+              <b pos="2"/>
+              <chunk name="verb" case="caseFirstWord">
+                <tags><tag><lit-tag v="SV"/></tag></tags>
+                <lu>
+                  <clip pos="3" side="tl" part="lemh"/>
+                  <lit-tag v="vblex"/>
+                  <lit-tag v="prs"/>
+                  <clip pos="2" side="tl" part="a_pers"/>
+                  <var n="v_num"/>
+                  <var n="v_gen"/>
+                  <clip pos="3" side="tl" part="lemq"/>
+                </lu>
+              </chunk>
+            </out>
+          </when>
+          <otherwise>
+            <out>
+              <chunk name="prt_ad" case="caseFirstWord">
+                <tags><tag><lit-tag v="PRT"/></tag></tags>
+                <lu><lit v="ad"/><lit-tag v="prt"/></lu>
+              </chunk>
+              <b pos="2"/>
+              <chunk name="verb" case="caseFirstWord">
+                <tags><tag><lit-tag v="SV"/></tag></tags>
+                <lu>
+                  <clip pos="3" side="tl" part="lemh"/>
+                  <lit-tag v="vblex"/>
+                  <lit-tag v="prs"/>
+                  <clip pos="2" side="tl" part="a_pers"/>
+                  <var n="v_num"/>
+                  <clip pos="3" side="tl" part="lemq"/>
+                </lu>
+              </chunk>
+            </out>
+          </otherwise>
+        </choose>
+      </action>
+    </rule>
+
     <rule comment="REGLA: WILL -> ad (strip tense/inf)">
       <pattern>
         <pattern-item n="prt_ad_any"/>
