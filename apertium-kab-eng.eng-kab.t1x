@@ -224,6 +224,12 @@
       <cat-item lemma="glad" tags="adj"/>
       <cat-item lemma="glad" tags="adj.*"/>
     </def-cat>
+    <def-cat n="that_cnjsub">
+      <cat-item lemma="that" tags="cnjsub"/>
+    </def-cat>
+    <def-cat n="be_pres_p3_sg">
+      <cat-item lemma="be" tags="vbser.pres.p3.sg"/>
+    </def-cat>
   </section-def-cats>
 
   <section-def-attrs>
@@ -283,6 +289,30 @@
   </section-def-macros>
 
   <section-rules>
+    <rule comment="REGLA: THAT_IS_NOT -> Mačči d">
+      <pattern>
+        <pattern-item n="that_cnjsub"/>
+        <pattern-item n="be_pres_p3_sg"/>
+        <pattern-item n="adv_not"/>
+      </pattern>
+      <action>
+        <out><chunk name="macci_d" case="caseFirstWord"><tags><tag><lit-tag v="ADV"/></tag></tags><lu><lit v="mačči"/><lit-tag v="adv"/></lu></chunk></out>
+      </action>
+    </rule>
+    <rule comment="REGLA: THAT_IS -> D">
+      <pattern>
+        <pattern-item n="that_cnjsub"/>
+        <pattern-item n="be_pres_p3_sg"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="cop_d" case="caseFirstWord">
+            <tags><tag><lit-tag v="PRT"/></tag></tags>
+            <lu><lit v="d"/><lit-tag v="prt"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
     <rule comment="REGLA: PRN + WILL + VERB -> ad + prs">
       <pattern>
         <pattern-item n="prn"/>
