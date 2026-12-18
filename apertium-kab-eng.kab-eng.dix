@@ -105,6 +105,7 @@
     <sdef n="stat" c="State verb"/>
     <sdef n="vbdo"/>
     <sdef n="iobj"/>
+      <sdef n="past"/>
   </sdefs>
 
    <section id="main" type="standard">
@@ -863,6 +864,12 @@
     <e r="RL"><p><l>ḥmu<s n="vblex"/></l><r>hot<s n="adj"/></r></p></e>
     <e r="RL"><p><l>ḥmu<s n="vblex"/></l><r>hot<s n="adj"/><s n="sint"/></r></p></e>
     <e r="RL"><p><l>cbeḥ<s n="vblex"/></l><r>beautiful<s n="adj"/></r></p></e>
+  <e r="RL"><p><l>kan<s n="adv"/></l><r>just<s n="adv"/></r></p></e>
+  <e r="RL"><p><l>aṭas<s n="adv"/></l><r>really<s n="adv"/></r></p></e>
+  <e r="RL"><p><l>aṭas<s n="adv"/></l><r>really<s n="preadv"/></r></p></e>
+  <e r="RL"><p><l>am<s n="pr"/></l><r>as<s n="pr"/></r></p></e>
+  <e r="RL"><p><l>akken<s n="cnjsub"/></l><r>as<s n="cnjsub"/></r></p></e>
+  <e r="RL"><p><l>laq<s n="vblex"/></l><r>shall<s n="vbmod"/><s n="past"/></r></p></e>
 </section>
 </dictionary>
 
