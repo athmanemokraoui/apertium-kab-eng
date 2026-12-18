@@ -1163,8 +1163,6 @@
                 <equal caseless="yes"><clip pos="3" side="tl" part="lem"/><lit v="laq"/></equal>
                 <equal caseless="yes"><clip pos="3" side="tl" part="lem"/><lit v="fhem"/></equal>
                 <equal caseless="yes"><clip pos="3" side="tl" part="lem"/><lit v="sseqdec"/></equal>
-                <equal caseless="yes"><clip pos="3" side="tl" part="lem"/><lit v="eg"/></equal>
-                <equal caseless="yes"><clip pos="3" side="tl" part="lem"/><lit v="awi"/></equal>
               </or></test>
                 <let><var n="v_tense"/><lit-tag v="prs"/></let>
               </when>
@@ -1236,8 +1234,6 @@
               <equal caseless="yes"><clip pos="4" side="tl" part="lemh"/><lit v="laq"/></equal>
                 <equal caseless="yes"><clip pos="4" side="tl" part="lemh"/><lit v="fhem"/></equal>
                 <equal caseless="yes"><clip pos="4" side="tl" part="lemh"/><lit v="sseqdec"/></equal>
-                <equal caseless="yes"><clip pos="4" side="tl" part="lemh"/><lit v="eg"/></equal>
-                <equal caseless="yes"><clip pos="4" side="tl" part="lemh"/><lit v="awi"/></equal>
             </or></test>
             <let><var n="v_tense"/><lit-tag v="prs"/></let>
           </when>
@@ -1736,8 +1732,6 @@
               <equal caseless="yes"><clip pos="3" side="tl" part="lemh"/><lit v="laq"/></equal>
                 <equal caseless="yes"><clip pos="3" side="tl" part="lemh"/><lit v="fhem"/></equal>
                 <equal caseless="yes"><clip pos="3" side="tl" part="lemh"/><lit v="sseqdec"/></equal>
-                <equal caseless="yes"><clip pos="3" side="tl" part="lemh"/><lit v="eg"/></equal>
-                <equal caseless="yes"><clip pos="3" side="tl" part="lemh"/><lit v="awi"/></equal>
             </or></test>
             <let><var n="v_tense"/><lit-tag v="prs"/></let>
           </when>
