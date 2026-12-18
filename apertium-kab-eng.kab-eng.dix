@@ -4,6 +4,8 @@
   <alphabet>aAbBcCčČdDḍḌeEɛƐfFgGǧǦɣƔhHḥḤiIjJkKlLmMnNoOoPpQqRrṛṚsSṣṢtTṭṬuUvVwWxXyYzZẓẒ</alphabet>
 
   <sdefs>
+    <sdef n="an"/>
+    <sdef n="preadv"/>
     <!-- Define symbol definitions within <sdef> here. -->
     <sdef n="n"               c="Noun"/>
     <sdef n="np"              c="Proper noun"/>
@@ -356,7 +358,7 @@
     <e><p><l>sin<s n="num"/></l><r>two<s n="num"/></r></p></e>
     <e r="LR"><p><l>snat<s n="num"/></l><r>two<s n="num"/></r></p></e>
     <e><p><l>tlata<s n="num"/></l><r>three<s n="num"/></r></p></e>
-    <e r="LR"><p><l>anwa<s n="prn"/></l><r>who<s n="prn"/><s n="itg"/><s n="mf"/><s n="sp"/></r></p></e>
+    <e><p><l>anwa<s n="prn"/></l><r>who<s n="prn"/><s n="itg"/><s n="mf"/><s n="sp"/></r></p></e>
     <e r="LR"><p><l>wid<s n="prn"/></l><r>who<s n="prn"/><s n="itg"/><s n="mf"/><s n="sp"/></r></p></e>
     <e><p><l>lḥal<s n="n"/><s n="m"/></l><r>weather<s n="n"/></r></p></e>
     <e><p><l>idrimen<s n="n"/><s n="m"/><s n="pl"/></l><r>money<s n="n"/><s n="sg"/></r></p></e>
@@ -816,6 +818,16 @@
     <e r="LR"><p><l>hbel<s n="vblex"/></l><r>crazy<s n="adj"/><s n="sint"/></r></p></e>
     <!-- Greetings / good -->
     <e r="RL"><p><l>lhu<s n="vblex"/></l><r>good<s n="adj"/><s n="sint"/></r></p></e>
+    <!-- High-frequency English function words (r=RL) -->
+    <e r="RL"><p><l>ad<s n="prt"/></l><r>will<s n="vbmod"/><s n="pres"/></r></p></e>
+    <e r="RL"><p><l>ad<s n="prt"/></l><r>will<s n="vbmod"/><s n="inf"/></r></p></e>
+    <e r="RL"><p><l>netta<s n="prn"/><s n="pers"/><s n="p3"/><s n="m"/><s n="sg"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p3"/><s n="m"/><s n="sg"/></r></p></e>
+    <e r="RL"><p><l>nutni<s n="prn"/><s n="pers"/><s n="p3"/><s n="m"/><s n="pl"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p3"/><s n="mf"/><s n="pl"/></r></p></e>
+    <e r="RL"><p><l>nekni<s n="prn"/><s n="pers"/><s n="p1"/><s n="mf"/><s n="pl"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p1"/><s n="mf"/><s n="pl"/></r></p></e>
+    <e r="RL"><p><l>anwa<s n="prn"/></l><r>who<s n="prn"/><s n="rel"/><s n="an"/><s n="mf"/><s n="sp"/></r></p></e>
+    <e r="RL"><p><l>aṭas<s n="adv"/></l><r>very<s n="preadv"/></r></p></e>
+    <e r="RL"><p><l>aṭas<s n="adv"/></l><r>very<s n="adv"/></r></p></e>
+    <e r="RL"><p><l>sɣur<s n="pr"/></l><r>by<s n="pr"/></r></p></e>
 </section>
 </dictionary>
 
