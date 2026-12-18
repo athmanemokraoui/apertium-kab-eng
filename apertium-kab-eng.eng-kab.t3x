@@ -4,6 +4,9 @@
     <def-cat n="sent">
       <cat-item name="punt"/>
     </def-cat>
+    <def-cat n="macci_d">
+      <cat-item name="macci_d"/>
+    </def-cat>
   </section-def-cats>
 
   <section-def-attrs>
@@ -26,6 +29,18 @@
           <lu>
             <clip pos="1" part="whole"/>
           </lu>
+        </out>
+      </action>
+    </rule>
+    <rule comment="CHUNK: macci_d -> mačči d">
+      <pattern>
+        <pattern-item n="macci_d"/>
+      </pattern>
+      <action>
+        <out>
+          <lu><clip pos="1" part="whole"/></lu>
+          <b/>
+          <lu><lit v="d"/><lit-tag v="prt"/></lu>
         </out>
       </action>
     </rule>
