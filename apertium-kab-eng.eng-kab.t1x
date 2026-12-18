@@ -141,6 +141,13 @@
       <cat-item tags="num"/>
       <cat-item tags="num.*"/>
     </def-cat>
+    <def-cat n="adj_good">
+      <cat-item lemma="good" tags="adj.*"/>
+      <cat-item lemma="Good" tags="adj.*"/>
+    </def-cat>
+    <def-cat n="n_morning">
+      <cat-item lemma="morning" tags="n.*"/>
+    </def-cat>
   </section-def-cats>
 
   <section-def-attrs>
@@ -198,6 +205,20 @@
   </section-def-macros>
 
   <section-rules>
+    <rule comment="REGLA: GOOD MORNING -> Ṣṣbaḥ lxiṛ">
+      <pattern>
+        <pattern-item n="adj_good"/>
+        <pattern-item n="n_morning"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="greeting" case="caseFirstWord">
+            <tags><tag><lit-tag v="IJ"/></tag></tags>
+            <lu><lit v="ṣṣbaḥ lxiṛ"/><lit-tag v="ij"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
     <rule comment="REGLA: PRN + BE + ADJ (stat - Verbe d'état §10.3)">
       <pattern>
         <pattern-item n="prn"/>

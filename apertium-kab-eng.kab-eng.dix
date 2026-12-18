@@ -761,7 +761,7 @@
     <e><p><l>tusnakt<s n="n"/><s n="f"/></l><r>mathematics<s n="n"/></r></p></e>
     <e><p><l>tumert<s n="n"/><s n="f"/></l><r>happiness<s n="n"/></r></p></e>
     <e><p><l>letnayen<s n="n"/><s n="m"/></l><r>Monday<s n="n"/></r></p></e>
-    <e r="LR"><p><l>azul<s n="n"/><s n="m"/></l><r>hello<s n="ij"/></r></p></e>
+    <e><p><l>azul<s n="ij"/></l><r>hello<s n="ij"/></r></p></e>
     <e r="LR"><p><l>rebɛa<s n="n"/><s n="m"/></l><r>four<s n="num"/></r></p></e>
     <e r="LR"><p><l>xemsa<s n="n"/><s n="m"/></l><r>five<s n="num"/></r></p></e>
     <e r="LR"><p><l>setta<s n="n"/><s n="m"/></l><r>six<s n="num"/></r></p></e>
@@ -814,6 +814,8 @@
     <e r="LR"><p><l>ayes<s n="vblex"/></l><r>desperate<s n="adj"/></r></p></e>
     <e r="LR"><p><l>nfeɛ<s n="vblex"/></l><r>useful<s n="adj"/></r></p></e>
     <e r="LR"><p><l>hbel<s n="vblex"/></l><r>crazy<s n="adj"/><s n="sint"/></r></p></e>
+    <!-- Greetings / good -->
+    <e r="RL"><p><l>lhu<s n="vblex"/></l><r>good<s n="adj"/><s n="sint"/></r></p></e>
 </section>
 </dictionary>
 
