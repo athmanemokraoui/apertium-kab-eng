@@ -29,7 +29,8 @@
     <def-cat n="verb">
       <cat-item tags="vblex.*"/>
       <cat-item tags="vbser.*"/>
-      <cat-item tags="vbmod.*"/>
+      <cat-item lemma="can" tags="vbmod.*"/>
+      <cat-item lemma="Can" tags="vbmod.*"/>
     </def-cat>
     <def-cat n="sent">
       <cat-item tags="sent"/>
@@ -154,6 +155,10 @@
       <cat-item lemma="Good" tags="adj"/>
       <cat-item lemma="Good" tags="adj.*"/>
     </def-cat>
+    <def-cat n="prt_ad_any">
+      <cat-item lemma="will" tags="vbmod.*"/>
+      <cat-item lemma="Will" tags="vbmod.*"/>
+    </def-cat>
   </section-def-cats>
 
   <section-def-attrs>
@@ -211,6 +216,19 @@
   </section-def-macros>
 
   <section-rules>
+    <rule comment="REGLA: WILL -> ad (strip tense/inf)">
+      <pattern>
+        <pattern-item n="prt_ad_any"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="prt_ad" case="caseFirstWord">
+            <tags><tag><lit-tag v="PRT"/></tag></tags>
+            <lu><lit v="ad"/><lit-tag v="prt"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
     <rule comment="REGLA: GOOD MORNING -> Ṣṣbaḥ lxiṛ">
       <pattern>
         <pattern-item n="adj_good"/>
