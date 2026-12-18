@@ -166,6 +166,16 @@
     <def-cat n="prn_obj">
       <cat-item tags="prn.obj.*"/>
     </def-cat>
+    <def-cat n="adj_nm_new_last">
+      <cat-item lemma="new" tags="adj"/>
+      <cat-item lemma="new" tags="adj.*"/>
+      <cat-item lemma="New" tags="adj"/>
+      <cat-item lemma="New" tags="adj.*"/>
+      <cat-item lemma="last" tags="adj"/>
+      <cat-item lemma="last" tags="adj.*"/>
+      <cat-item lemma="Last" tags="adj"/>
+      <cat-item lemma="Last" tags="adj.*"/>
+    </def-cat>
   </section-def-cats>
 
   <section-def-attrs>
@@ -1157,6 +1167,26 @@
             <b pos="1"/>
             <lu>
               <clip pos="1" side="tl" part="whole"/>
+            </lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: ADJ new/last -> n.m.sg">
+      <pattern>
+        <pattern-item n="adj_nm_new_last"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="adj_nm" case="caseFirstWord">
+            <tags><tag><lit-tag v="SA"/></tag></tags>
+            <lu>
+              <clip pos="1" side="tl" part="lemh"/>
+              <lit-tag v="n"/>
+              <lit-tag v="m"/>
+              <lit-tag v="sg"/>
+              <clip pos="1" side="tl" part="lemq"/>
             </lu>
           </chunk>
         </out>

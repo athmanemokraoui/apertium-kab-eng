@@ -829,6 +829,27 @@
     <e r="RL"><p><l>aṭas<s n="adv"/></l><r>very<s n="adv"/></r></p></e>
     <e r="RL"><p><l>sɣur<s n="pr"/></l><r>by<s n="pr"/></r></p></e>
     <e r="RL"><p><l>nettat<s n="prn"/><s n="pers"/><s n="p3"/><s n="f"/><s n="sg"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p3"/><s n="f"/><s n="sg"/></r></p></e>
+    <e r="RL"><p><l>ini<s n="vblex"/></l><r>tell<s n="vblex"/></r></p></e>
+    <e r="RL"><p><l>eg<s n="vblex"/></l><r>make<s n="vblex"/></r></p></e>
+    <e r="RL"><p><l>axxam<s n="n"/><s n="m"/></l><r>home<s n="n"/></r></p></e>
+    <e r="RL"><p><l>abrid<s n="n"/><s n="m"/></l><r>way<s n="n"/></r></p></e>
+    <e r="RL"><p><l>amaynut<s n="n"/><s n="m"/></l><r>new<s n="adj"/><s n="sint"/></r></p></e>
+    <e r="RL"><p><l>aɣezzfan<s n="adj"/></l><r>long<s n="adj"/><s n="sint"/></r></p></e>
+    <e r="RL"><p><l>aneggaru<s n="n"/><s n="m"/></l><r>last<s n="adj"/></r></p></e>
+    <e r="RL"><p><l>aneggaru<s n="n"/><s n="m"/></l><r>last<s n="adj"/><s n="ord"/></r></p></e>
+    <e r="RL"><p><l>acemma<s n="prn"/></l><r>nothing<s n="prn"/><s n="ind"/><s n="mf"/><s n="sg"/></r></p></e>
+    <e r="RL"><p><l>daɣen<s n="adv"/></l><r>again<s n="adv"/></r></p></e>
+    <e r="RL"><p><l>beṛṛa<s n="adv"/></l><r>out<s n="adv"/></r></p></e>
+    <e r="RL"><p><l>kra<s n="prn"/></l><r>some<s n="det"/><s n="qnt"/><s n="sp"/></r></p></e>
+    <e r="RL"><p><l>kra<s n="prn"/></l><r>some<s n="prn"/><s n="ind"/><s n="mf"/><s n="pl"/></r></p></e>
+    <e r="RL"><p><l>kra<s n="prn"/></l><r>any<s n="det"/><s n="ind"/><s n="sp"/></r></p></e>
+    <e r="RL"><p><l>kra<s n="prn"/></l><r>any<s n="prn"/><s n="qnt"/><s n="mf"/><s n="sp"/></r></p></e>
+    <e r="RL"><p><l>aṭas<s n="adv"/></l><r>many<s n="det"/><s n="qnt"/><s n="pl"/></r></p></e>
+    <e r="RL"><p><l>aṭas<s n="adv"/></l><r>many<s n="prn"/><s n="ind"/><s n="mf"/><s n="pl"/></r></p></e>
+    <e r="RL"><p><l>aṭas<s n="adv"/></l><r>too<s n="preadv"/></r></p></e>
+    <e r="RL"><p><l>aṭas<s n="adv"/></l><r>too<s n="adv"/></r></p></e>
+    <e r="LR"><p><l>lemmer<s n="cnjadv"/></l><r>if<s n="cnjsub"/></r></p></e>
+    <e r="LR"><p><l>lukan<s n="cnjadv"/></l><r>if<s n="cnjsub"/></r></p></e>
 </section>
 </dictionary>
 
