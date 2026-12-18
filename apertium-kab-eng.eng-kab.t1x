@@ -183,6 +183,10 @@
       <cat-item lemma="have" tags="vblex.pres.*"/>
       <cat-item lemma="Have" tags="vblex.pres"/>
       <cat-item lemma="Have" tags="vblex.pres.*"/>
+      <cat-item lemma="have" tags="vblex.imp"/>
+      <cat-item lemma="Have" tags="vblex.imp"/>
+      <cat-item lemma="have" tags="vblex.inf"/>
+      <cat-item lemma="Have" tags="vblex.inf"/>
     </def-cat>
     <def-cat n="preadv_atas">
       <cat-item lemma="very" tags="preadv"/>
@@ -193,6 +197,12 @@
     <def-cat n="v_pp_any">
       <cat-item tags="vblex.pp"/>
       <cat-item tags="vblex.past"/>
+    </def-cat>
+    <def-cat n="adv_where">
+      <cat-item lemma="where" tags="adv"/>
+      <cat-item lemma="where" tags="adv.*"/>
+      <cat-item lemma="Where" tags="adv"/>
+      <cat-item lemma="Where" tags="adv.*"/>
     </def-cat>
   </section-def-cats>
 
@@ -327,6 +337,71 @@
                   <clip pos="3" side="tl" part="lemq"/>
                 </lu>
               </chunk>
+            </out>
+          </otherwise>
+        </choose>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: PRN + BE + PREADV_ATAS + GOOD -> yelha atas">
+      <pattern>
+        <pattern-item n="prn"/>
+        <pattern-item n="vb_ili"/>
+        <pattern-item n="preadv_atas"/>
+        <pattern-item n="adj_good_any"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="vb_lhu" case="caseFirstWord">
+            <tags><tag><lit-tag v="SV"/></tag></tags>
+            <lu><lit v="lhu"/><lit-tag v="vblex"/><lit-tag v="past"/><lit-tag v="p3"/><lit-tag v="sg"/><lit-tag v="m"/></lu>
+          </chunk>
+          <b pos="3"/>
+          <chunk name="adv_atas">
+            <tags><tag><lit-tag v="ADV"/></tag></tags>
+            <lu><lit v="aṭas"/><lit-tag v="adv"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: WHERE + BE + PRN + VERB -> Anda ara verb prs">
+      <pattern>
+        <pattern-item n="adv_where"/>
+        <pattern-item n="vb_ili"/>
+        <pattern-item n="prn"/>
+        <pattern-item n="verb"/>
+      </pattern>
+      <action>
+        <choose>
+          <when><test><equal><clip pos="3" side="tl" part="a_num"/><lit-tag v="pl"/></equal></test><let><var n="v_num"/><lit-tag v="pl"/></let></when>
+          <otherwise><let><var n="v_num"/><lit-tag v="sg"/></let></otherwise>
+        </choose>
+        <choose>
+          <when><test><equal><clip pos="3" side="tl" part="a_gen"/><lit-tag v="f"/></equal></test><let><var n="v_gen"/><lit-tag v="f"/></let></when>
+          <otherwise><let><var n="v_gen"/><lit-tag v="m"/></let></otherwise>
+        </choose>
+        <choose>
+          <when>
+            <test><or>
+              <equal><clip pos="3" side="tl" part="a_pers"/><lit-tag v="p3"/></equal>
+              <and><equal><clip pos="3" side="tl" part="a_pers"/><lit-tag v="p2"/></equal><equal><var n="v_num"/><lit-tag v="pl"/></equal></and>
+            </or></test>
+            <out>
+              <chunk name="adv_where" case="caseFirstWord"><tags><tag><lit-tag v="ADV"/></tag></tags><lu><lit v="Anda"/><lit-tag v="prn"/></lu></chunk>
+              <b pos="1"/>
+              <chunk name="prt_ara"><tags><tag><lit-tag v="PRT"/></tag></tags><lu><lit v="ara"/><lit-tag v="prt"/></lu></chunk>
+              <b pos="3"/>
+              <chunk name="verb"><tags><tag><lit-tag v="SV"/></tag></tags><lu><clip pos="4" side="tl" part="lemh"/><lit-tag v="vblex"/><lit-tag v="prs"/><clip pos="3" side="tl" part="a_pers"/><var n="v_num"/><var n="v_gen"/><clip pos="4" side="tl" part="lemq"/></lu></chunk>
+            </out>
+          </when>
+          <otherwise>
+            <out>
+              <chunk name="adv_where" case="caseFirstWord"><tags><tag><lit-tag v="ADV"/></tag></tags><lu><lit v="Anda"/><lit-tag v="prn"/></lu></chunk>
+              <b pos="1"/>
+              <chunk name="prt_ara"><tags><tag><lit-tag v="PRT"/></tag></tags><lu><lit v="ara"/><lit-tag v="prt"/></lu></chunk>
+              <b pos="3"/>
+              <chunk name="verb"><tags><tag><lit-tag v="SV"/></tag></tags><lu><clip pos="4" side="tl" part="lemh"/><lit-tag v="vblex"/><lit-tag v="prs"/><clip pos="3" side="tl" part="a_pers"/><var n="v_num"/><clip pos="4" side="tl" part="lemq"/></lu></chunk>
             </out>
           </otherwise>
         </choose>
