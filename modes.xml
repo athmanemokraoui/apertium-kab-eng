@@ -91,6 +91,10 @@
         <file name="eng-kab.t3x.bin"/>
       </program>
 
+      <program name="sed -u -E 's/\^([^$\/]+)\$/^\1\/\1$/g'"/>
+      <program name="cg-proc -n">
+        <file name="eng-kab.pregen.rlx.bin"/>
+      </program>
       <program name="lt-proc $1">
         <file name="eng-kab.autogen.bin"/>
       </program>
