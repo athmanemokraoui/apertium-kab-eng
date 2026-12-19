@@ -1,0 +1,10 @@
+DELIMITERS = "<.>" "<!>" "<?>" ;
+
+LIST ANN_PREPS = "deg" "n" "ɣer" "s" "ef" "fell" "gar" "ar" "seg" "si" "di" ;
+LIST N_INV = "tafat" "baba" "Rebbi" "rebbi" "ssmana" "tilifun" "taddart" "taggara" "ṣṣbeḥ" "lḥebs" "ssqef" "latay" "ccetwa" "tidi" "tumert" "lexla" "ddabex" "tiṭ" ;
+
+SECTION
+
+# Ajouter <ann> apres une preposition regissant l'etat d'annexion
+# (hors noms invariables, deja <ann>, <px> ou <dem>)
+ADD (ann) TARGET (n) IF (-1 ANN_PREPS + (pr)) (NOT 0 N_INV) (NOT 0 (ann)) (NOT 0 (px)) (NOT 0 (dem)) ;

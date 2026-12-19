@@ -720,7 +720,7 @@
     <e><p><l>tikli<s n="n"/><s n="f"/></l><r>walk<s n="n"/></r></p></e>
     <e><p><l>berra<s n="n"/><s n="m"/></l><r>outside<s n="n"/></r></p></e>
     <e r="LR"><p><l>wi<s n="prn"/></l><r>who<s n="prn"/><s n="itg"/><s n="mf"/><s n="sp"/></r></p></e>
-    <e r="LR"><p><l>walebɛaḍ<s n="prn"/></l><r>somebody<s n="prn"/><s n="ind"/><s n="mf"/><s n="sg"/></r></p></e>
+    <e><p><l>walebɛaḍ<s n="prn"/></l><r>somebody<s n="prn"/><s n="ind"/><s n="mf"/><s n="sg"/></r></p></e>
     <e r="LR"><p><l>wiyaḍ<s n="prn"/></l><r>other<s n="det"/><s n="ind"/><s n="sp"/></r></p></e>
     <e r="LR"><p><l>annect-a<s n="prn"/><s n="dem"/></l><r>this<s n="prn"/><s n="dem"/><s n="mf"/><s n="sg"/></r></p></e>
     <e r="LR"><p><l>annect-nni<s n="prn"/><s n="dem"/></l><r>that<s n="prn"/><s n="dem"/><s n="mf"/><s n="sg"/></r></p></e>
@@ -822,6 +822,8 @@
     <!-- High-frequency English function words (r=RL) -->
     <e r="RL"><p><l>ad<s n="prt"/></l><r>will<s n="vbmod"/><s n="pres"/></r></p></e>
     <e r="RL"><p><l>ad<s n="prt"/></l><r>will<s n="vbmod"/><s n="inf"/></r></p></e>
+    <e r="RL"><p><l>ad<s n="prt"/></l><r>will<s n="vbmod"/><s n="past"/></r></p></e>
+    <e r="RL"><p><l>have<s n="vbhaver"/></l><r>have<s n="vbhaver"/></r></p></e>
     <e r="RL"><p><l>netta<s n="prn"/><s n="pers"/><s n="p3"/><s n="m"/><s n="sg"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p3"/><s n="m"/><s n="sg"/></r></p></e>
     <e r="RL"><p><l>nutni<s n="prn"/><s n="pers"/><s n="p3"/><s n="m"/><s n="pl"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p3"/><s n="mf"/><s n="pl"/></r></p></e>
     <e r="RL"><p><l>nekni<s n="prn"/><s n="pers"/><s n="p1"/><s n="mf"/><s n="pl"/></l><r>prpers<s n="prn"/><s n="obj"/><s n="p1"/><s n="mf"/><s n="pl"/></r></p></e>
@@ -870,6 +872,9 @@
   <e r="RL"><p><l>am<s n="pr"/></l><r>as<s n="pr"/></r></p></e>
   <e r="RL"><p><l>akken<s n="cnjsub"/></l><r>as<s n="cnjsub"/></r></p></e>
   <e r="RL"><p><l>laq<s n="vblex"/></l><r>shall<s n="vbmod"/><s n="past"/></r></p></e>
+  <e r="RL"><p><l>ɣer<s n="pr"/></l><r>into<s n="pr"/></r></p></e>
+  <e r="RL"><p><l>laq<s n="vblex"/></l><r>must<s n="vbmod"/><s n="pres"/></r></p></e>
+  <e r="RL"><p><l>laq<s n="vblex"/></l><r>must<s n="vbmod"/><s n="inf"/></r></p></e>
 </section>
 </dictionary>
 

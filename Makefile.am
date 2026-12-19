@@ -31,6 +31,7 @@ TARGETS_COMMON =		\
 	$(PREFIX2).automorf.bin	\
 	$(PREFIX2).prob		\
 	$(PREFIX2).rlx.bin	\
+	$(PREFIX2).pregen.rlx.bin	\
 	$(PREFIX2).autobil.bin	\
 	$(PREFIX2).autolex.bin	\
 	$(PREFIX2).autoseq.bin	\
@@ -121,6 +122,10 @@ $(PREFIX2).prob: $(AP_SRC2)/$(LANG2).prob
 $(PREFIX1).rlx.bin: $(AP_SRC1)/apertium-$(LANG1).$(LANG1).rlx
 	cg-comp $< $@
 
+
+
+$(PREFIX2).pregen.rlx.bin: $(BASENAME).$(PREFIX2).pregen.rlx
+	cg-comp $< $@
 
 $(PREFIX2).rlx.bin: $(AP_SRC2)/apertium-$(LANG2).$(LANG2).rlx
 	cg-comp $< $@
