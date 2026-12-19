@@ -2100,11 +2100,6 @@
               </or>
             </test>
             <out>
-              <chunk name="prn" case="caseFirstWord">
-                <tags><tag><lit-tag v="SN"/></tag></tags>
-                <lu><clip pos="1" side="tl" part="whole"/></lu>
-              </chunk>
-              <b pos="1"/>
               <chunk name="verb" case="caseFirstWord">
                 <tags><tag><lit-tag v="SV"/></tag></tags>
                 <lu>
@@ -2143,11 +2138,6 @@
           </when>
           <otherwise>
             <out>
-              <chunk name="prn" case="caseFirstWord">
-                <tags><tag><lit-tag v="SN"/></tag></tags>
-                <lu><clip pos="1" side="tl" part="whole"/></lu>
-              </chunk>
-              <b pos="1"/>
               <chunk name="verb" case="caseFirstWord">
                 <tags><tag><lit-tag v="SV"/></tag></tags>
                 <lu>
