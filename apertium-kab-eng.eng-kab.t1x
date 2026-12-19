@@ -1951,24 +1951,62 @@
             <let><var n="v_tense"/><lit-tag v="impf"/></let>
           </otherwise>
         </choose>
-        <out>
-          <chunk name="verb" case="caseFirstWord">
-            <tags><tag><lit-tag v="SV"/></tag></tags>
-            <lu><lit v="ur"/><lit-tag v="prt"/></lu>
-            <b/>
-            <lu>
-              <clip pos="3" side="tl" part="lemh"/>
-              <lit-tag v="vblex"/>
-              <var n="v_tense"/>
-              <lit-tag v="p3"/>
-              <lit-tag v="sg"/>
-              <lit-tag v="m"/>
-              <clip pos="3" side="tl" part="lemq"/>
-            </lu>
-            <b/>
-            <lu><lit v="ara"/><lit-tag v="prt"/></lu>
-          </chunk>
-        </out>
+        <choose>
+          <when>
+            <test><and>
+              <equal><clip pos="1" side="sl" part="a_tense"/><lit-tag v="imp"/></equal>
+              <or>
+                <equal caseless="yes"><clip pos="3" side="tl" part="lemh"/><lit v="ttu"/></equal>
+                <equal caseless="yes"><clip pos="3" side="tl" part="lemh"/><lit v="eǧǧ"/></equal>
+                <equal caseless="yes"><clip pos="3" side="tl" part="lemh"/><lit v="err"/></equal>
+                <equal caseless="yes"><clip pos="3" side="tl" part="lemh"/><lit v="ini"/></equal>
+                <equal caseless="yes"><clip pos="3" side="tl" part="lemh"/><lit v="ili"/></equal>
+                <equal caseless="yes"><clip pos="3" side="tl" part="lemh"/><lit v="aru"/></equal>
+                <equal caseless="yes"><clip pos="3" side="tl" part="lemh"/><lit v="qqim"/></equal>
+                <equal caseless="yes"><clip pos="3" side="tl" part="lemh"/><lit v="nnal"/></equal>
+                <equal caseless="yes"><clip pos="3" side="tl" part="lemh"/><lit v="ruḥ"/></equal>
+              </or>
+            </and></test>
+            <out>
+              <chunk name="verb" case="caseFirstWord">
+                <tags><tag><lit-tag v="SV"/></tag></tags>
+                <lu><lit v="ur"/><lit-tag v="prt"/></lu>
+                <b/>
+                <lu>
+                  <clip pos="3" side="tl" part="lemh"/>
+                  <lit-tag v="vblex"/>
+                  <lit-tag v="impf"/>
+                  <lit-tag v="imp"/>
+                  <lit-tag v="p2"/>
+                  <lit-tag v="sg"/>
+                  <clip pos="3" side="tl" part="lemq"/>
+                </lu>
+                <b/>
+                <lu><lit v="ara"/><lit-tag v="prt"/></lu>
+              </chunk>
+            </out>
+          </when>
+          <otherwise>
+            <out>
+              <chunk name="verb" case="caseFirstWord">
+                <tags><tag><lit-tag v="SV"/></tag></tags>
+                <lu><lit v="ur"/><lit-tag v="prt"/></lu>
+                <b/>
+                <lu>
+                  <clip pos="3" side="tl" part="lemh"/>
+                  <lit-tag v="vblex"/>
+                  <var n="v_tense"/>
+                  <lit-tag v="p3"/>
+                  <lit-tag v="sg"/>
+                  <lit-tag v="m"/>
+                  <clip pos="3" side="tl" part="lemq"/>
+                </lu>
+                <b/>
+                <lu><lit v="ara"/><lit-tag v="prt"/></lu>
+              </chunk>
+            </out>
+          </otherwise>
+        </choose>
       </action>
     </rule>
 
