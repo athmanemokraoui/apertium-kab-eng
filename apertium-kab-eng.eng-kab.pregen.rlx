@@ -1,7 +1,7 @@
 DELIMITERS = "<.>" "<!>" "<?>" ;
 
 LIST ANN_PREPS = "deg" "n" "ɣer" "s" "ef" "fell" "gar" "ar" "seg" "si" "di" ;
-LIST N_INV = "tafat" "baba" "Rebbi" "rebbi" "ssmana" "tilifun" "taddart" "taggara" "ṣṣbeḥ" "lḥebs" "ssqef" "latay" "ccetwa" "tidi" "tumert" "lexla" "ddabex" "tiṭ" ;
+LIST N_INV = "tafat" "baba" "Rebbi" "rebbi" "ssmana" "tilifun" "taddart" "taggara" "ṣṣbeḥ" "lḥebs" "ssqef" "latay" "ccetwa" "tidi" "tumert" "lexla" "ddabex" "tiṭ" "lehna" ;
 
 SECTION
 

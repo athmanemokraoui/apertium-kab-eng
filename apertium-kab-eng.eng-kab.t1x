@@ -8,7 +8,7 @@
       <cat-item tags="det.*"/>
     </def-cat>
     <def-cat n="prn">
-      <cat-item tags="prn.*"/>
+      <cat-item tags="prn.subj.*"/>
     </def-cat>
     <def-cat n="adv_how">
       <cat-item lemma="how" tags="adv.itg"/>
