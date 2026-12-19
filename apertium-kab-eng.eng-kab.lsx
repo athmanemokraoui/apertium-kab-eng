@@ -15,19 +15,94 @@
   <section id="main" type="standard">
     <!-- Verbes à particule anglais fréquents -->
     <e lm="look for">
-      <p><l>look</l><r>look# for</r></p>
+      <p><l>look</l><r>look</r></p>
       <par n="v_tags"/>
-      <p><l><t/>for<s n="pr"/></l><r></r></p>
+      <p><l><t/>for<s n="pr"/></l><r># for</r></p>
     </e>
     <e lm="wake up">
-      <p><l>wake</l><r>wake# up</r></p>
+      <p><l>wake</l><r>wake</r></p>
       <par n="v_tags"/>
-      <p><l><t/>up<s n="adv"/></l><r></r></p>
+      <p><l><t/>up<s n="adv"/></l><r># up</r></p>
     </e>
     <e lm="come back">
-      <p><l>come</l><r>come# back</r></p>
+      <p><l>come</l><r>come</r></p>
       <par n="v_tags"/>
-      <p><l><t/>back<s n="adv"/></l><r></r></p>
+      <p><l><t/>back<s n="adv"/></l><r># back</r></p>
+    </e>
+    <e lm="go out">
+      <p><l>go</l><r>go</r></p>
+      <par n="v_tags"/>
+      <p><l><t/>out<s n="adv"/></l><r># out</r></p>
+    </e>
+    <e lm="go out">
+      <p><l>go</l><r>go</r></p>
+      <par n="v_tags"/>
+      <p><l><t/>out<s n="pr"/></l><r># out</r></p>
+    </e>
+    <e lm="get out">
+      <p><l>get</l><r>get</r></p>
+      <par n="v_tags"/>
+      <p><l><t/>out<s n="adv"/></l><r># out</r></p>
+    </e>
+    <e lm="get out">
+      <p><l>get</l><r>get</r></p>
+      <par n="v_tags"/>
+      <p><l><t/>out<s n="pr"/></l><r># out</r></p>
+    </e>
+    <e lm="get up">
+      <p><l>get</l><r>get</r></p>
+      <par n="v_tags"/>
+      <p><l><t/>up<s n="adv"/></l><r># up</r></p>
+    </e>
+    <e lm="get up">
+      <p><l>get</l><r>get</r></p>
+      <par n="v_tags"/>
+      <p><l><t/>up<s n="pr"/></l><r># up</r></p>
+    </e>
+    <e lm="come in">
+      <p><l>come</l><r>come</r></p>
+      <par n="v_tags"/>
+      <p><l><t/>in<s n="adv"/></l><r># in</r></p>
+    </e>
+    <e lm="come in">
+      <p><l>come</l><r>come</r></p>
+      <par n="v_tags"/>
+      <p><l><t/>in<s n="pr"/></l><r># in</r></p>
+    </e>
+    <e lm="go back">
+      <p><l>go</l><r>go</r></p>
+      <par n="v_tags"/>
+      <p><l><t/>back<s n="adv"/></l><r># back</r></p>
+    </e>
+    <e lm="get back">
+      <p><l>get</l><r>get</r></p>
+      <par n="v_tags"/>
+      <p><l><t/>back<s n="adv"/></l><r># back</r></p>
+    </e>
+    <e lm="sit down">
+      <p><l>sit</l><r>sit</r></p>
+      <par n="v_tags"/>
+      <p><l><t/>down<s n="adv"/></l><r># down</r></p>
+    </e>
+    <e lm="stand up">
+      <p><l>stand</l><r>stand</r></p>
+      <par n="v_tags"/>
+      <p><l><t/>up<s n="adv"/></l><r># up</r></p>
+    </e>
+    <e lm="stand up">
+      <p><l>stand</l><r>stand</r></p>
+      <par n="v_tags"/>
+      <p><l><t/>up<s n="pr"/></l><r># up</r></p>
+    </e>
+    <e lm="hurry up">
+      <p><l>hurry</l><r>hurry</r></p>
+      <par n="v_tags"/>
+      <p><l><t/>up<s n="adv"/></l><r># up</r></p>
+    </e>
+    <e lm="hurry up">
+      <p><l>hurry</l><r>hurry</r></p>
+      <par n="v_tags"/>
+      <p><l><t/>up<s n="pr"/></l><r># up</r></p>
     </e>
   </section>
 </dictionary>
