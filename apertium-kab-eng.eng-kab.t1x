@@ -235,6 +235,7 @@
     </def-cat>
     <def-cat n="vb_should">
       <cat-item lemma="shall" tags="vbmod.past"/>
+      <cat-item lemma="must" tags="vbmod.*"/>
     </def-cat>
   </section-def-cats>
 
