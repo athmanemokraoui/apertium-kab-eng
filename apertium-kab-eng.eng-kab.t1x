@@ -282,6 +282,13 @@
     <def-attr n="a_stat">
       <attr-item tags="stat"/>
     </def-attr>
+    <def-attr n="a_pos">
+      <attr-item tags="adj"/>
+      <attr-item tags="adv"/>
+      <attr-item tags="n"/>
+      <attr-item tags="vblex"/>
+      <attr-item tags="pr"/>
+    </def-attr>
   </section-def-attrs>
 
   <section-def-vars>
@@ -1783,6 +1790,25 @@
                   <lit-tag v="p3"/>
                   <clip pos="2" side="tl" part="a_num"/>
                   <clip pos="2" side="tl" part="a_gen"/>
+                </lu>
+              </chunk>
+            </out>
+          </when>
+          <when>
+            <test><equal><clip pos="1" side="tl" part="a_pos"/><lit-tag v="adv"/></equal></test>
+            <out>
+              <chunk name="nom" case="caseFirstWord">
+                <tags><tag><lit-tag v="SN"/></tag></tags>
+                <lu>
+                  <var n="v_num"/>
+                  <lit-tag v="n"/>
+                  <clip pos="2" side="tl" part="a_gen"/>
+                  <clip pos="2" side="tl" part="a_num"/>
+                </lu>
+                <b pos="1"/>
+                <lu>
+                  <var n="v_gen"/>
+                  <lit-tag v="adv"/>
                 </lu>
               </chunk>
             </out>
