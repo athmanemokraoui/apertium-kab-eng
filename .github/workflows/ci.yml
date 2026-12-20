@@ -61,7 +61,27 @@ jobs:
                   print(f"  FAIL: {s!r} | exp={e!r} | got={o!r}")
               assert ok == total, f"{len(fails)} échec(s) sur {path}"
           check_tsv("tests/eng-kab-morphosyntax.tsv", "eng-kab")
-          check_tsv("tests/eng-kab-pregen.tsv", "eng-kab")
+          def check_pregen(path):
+              cmd = "sed -u -E 's/\\^([^$\\/]+)\\$/^\\1\\/\\1$/g' | cg-proc -n eng-kab.pregen.rlx.bin | lt-proc -g eng-kab.autogen.bin | lt-proc -p eng-kab.autopgen.bin"
+              total = ok = 0
+              fails = []
+              with open(path, encoding="utf-8") as f:
+                  for line in f:
+                      line = line.rstrip("\n")
+                      if not line or line.startswith("#"):
+                          continue
+                      src, exp = line.split("\t", 1)
+                      total += 1
+                      out = subprocess.run(["bash", "-lc", cmd], input=src + "\n", text=True, capture_output=True, check=True).stdout.strip()
+                      if out == exp:
+                          ok += 1
+                      else:
+                          fails.append((src, exp, out))
+              print(f"{path}: {ok}/{total} PASS")
+              for s, e, o in fails:
+                  print(f"  FAIL: {s!r} | exp={e!r} | got={o!r}")
+              assert ok == total, f"{len(fails)} échec(s) sur {path}"
+          check_pregen("tests/eng-kab-pregen.tsv")
           EOF
 
       - name: Run frozen 5k benchmark
