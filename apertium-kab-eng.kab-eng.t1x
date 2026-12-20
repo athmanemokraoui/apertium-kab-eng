@@ -1158,6 +1158,24 @@
       <action/>
     </rule>
 
+    <rule comment="REGLA: D + VERB (ventive proclitic d- before verb)">
+      <pattern>
+        <pattern-item n="cop_d"/>
+        <pattern-item n="verb"/>
+      </pattern>
+      <action>
+        <choose>
+          <when>
+            <test><equal><clip pos="2" side="sl" part="a_tense"/><lit-tag v="past"/></equal></test>
+            <out><chunk name="vent_verb" case="caseFirstWord"><tags><tag><lit-tag v="SV"/></tag></tags><lu><clip pos="2" side="tl" part="lem"/><lit-tag v="vblex.past"/></lu></chunk></out>
+          </when>
+          <otherwise>
+            <out><chunk name="vent_verb" case="caseFirstWord"><tags><tag><lit-tag v="SV"/></tag></tags><lu><clip pos="2" side="tl" part="lem"/><lit-tag v="vblex.pres"/></lu></chunk></out>
+          </otherwise>
+        </choose>
+      </action>
+    </rule>
+
     <rule comment="REGLA: D (predicative is)">
       <pattern>
         <pattern-item n="prt_d"/>
