@@ -5,7 +5,7 @@ import sacrebleu
 
 RE_STAR = re.compile(r"\*[\w\u00c0-\u024f\u1e00-\u1eff\-]+")
 RE_AT = re.compile(r"@[\w\u00c0-\u024f\u1e00-\u1eff\-]+")
-RE_HASH = re.compile(r"#[\w\u00c0-\u024f\u1e00-\u1eff\-]+")
+RE_HASH = re.compile(r"#[A-Za-z\u00c0-\u024f\u1e00-\u1eff][\w\u00c0-\u024f\u1e00-\u1eff\-]*")
 
 def load_pairs(path="tests/frozen_test.tsv"):
     en, kab = [], []
