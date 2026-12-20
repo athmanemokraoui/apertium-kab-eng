@@ -106,6 +106,7 @@
     <sdef n="vbdo"/>
     <sdef n="iobj"/>
       <sdef n="past"/>
+    <sdef n="px" c="Possessive"/>
   </sdefs>
 
    <section id="main" type="standard">
@@ -896,6 +897,12 @@
     <e r="RL"><p><l>nniḍen<s n="adv"/></l><r>else<s n="adv"/></r></p></e>
     <e r="RL"><p><l>aṭas<s n="adv"/></l><r>a<b/>lot<s n="adv"/></r></p></e>
     <e r="RL"><p><l>eǧǧ<s n="vblex"/></l><r>let<s n="vblex"/></r></p></e>
+    <e r="RL"><p><l>iman<s n="prn"/><s n="px"/><s n="p1"/><s n="sg"/></l><r>myself<s n="prn"/><s n="ref"/><s n="p1"/><s n="mf"/><s n="sg"/></r></p></e>
+    <e r="RL"><p><l>iman<s n="prn"/><s n="px"/><s n="p2"/><s n="sg"/><s n="m"/></l><r>yourself<s n="prn"/><s n="ref"/><s n="p2"/><s n="mf"/><s n="sg"/></r></p></e>
+    <e r="RL"><p><l>iman<s n="prn"/><s n="px"/><s n="p3"/><s n="sg"/></l><r>himself<s n="prn"/><s n="ref"/><s n="p3"/><s n="m"/><s n="sg"/></r></p></e>
+    <e r="RL"><p><l>iman<s n="prn"/><s n="px"/><s n="p3"/><s n="sg"/></l><r>herself<s n="prn"/><s n="ref"/><s n="p3"/><s n="f"/><s n="sg"/></r></p></e>
+    <e r="RL"><p><l>iman<s n="prn"/><s n="px"/><s n="p1"/><s n="pl"/></l><r>ourselves<s n="prn"/><s n="ref"/><s n="p1"/><s n="mf"/><s n="pl"/></r></p></e>
+    <e r="RL"><p><l>iman<s n="prn"/><s n="px"/><s n="p3"/><s n="pl"/><s n="m"/></l><r>themselves<s n="prn"/><s n="ref"/><s n="p3"/><s n="mf"/><s n="pl"/></r></p></e>
 </section>
 </dictionary>
 
