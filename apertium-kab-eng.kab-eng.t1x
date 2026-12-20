@@ -33,6 +33,17 @@
       <cat-item lemma="yessefk" tags="vblex.*"/>
       <cat-item lemma="laq" tags="vblex.*"/>
     </def-cat>
+    <def-cat n="itg_who">
+      <cat-item lemma="anwa" tags="prn"/>
+      <cat-item lemma="anta" tags="prn"/>
+    </def-cat>
+    <def-cat n="pr_i">
+      <cat-item lemma="i" tags="pr"/>
+    </def-cat>
+    <def-cat n="cop_d">
+      <cat-item lemma="d" tags="pr"/>
+      <cat-item lemma="d" tags="prt"/>
+    </def-cat>
     <def-cat n="sent">
       <cat-item tags="sent"/>
     </def-cat>
@@ -435,6 +446,39 @@
             <lu><lit v="will"/><lit-tag v="vaux.inf"/></lu>
             <b pos="1"/>
             <lu><clip pos="3" side="tl" part="lemh"/><clip pos="3" side="tl" part="a_vtype"/><lit-tag v="inf"/><clip pos="3" side="tl" part="lemq"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: ANWA/ANTA + I + D (Who is ...)">
+      <pattern>
+        <pattern-item n="itg_who"/>
+        <pattern-item n="pr_i"/>
+        <pattern-item n="cop_d"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="who_is" case="caseFirstWord">
+            <tags><tag><lit-tag v="SV"/></tag></tags>
+            <lu><clip pos="1" side="tl" part="whole"/></lu>
+            <b/>
+            <lu><lit v="be"/><lit-tag v="vbser.pres.p3.sg"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: ANWA/ANTA + I (drop relative i before verb)">
+      <pattern>
+        <pattern-item n="itg_who"/>
+        <pattern-item n="pr_i"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="who_rel" case="caseFirstWord">
+            <tags><tag><lit-tag v="SN"/></tag></tags>
+            <lu><clip pos="1" side="tl" part="whole"/></lu>
           </chunk>
         </out>
       </action>
