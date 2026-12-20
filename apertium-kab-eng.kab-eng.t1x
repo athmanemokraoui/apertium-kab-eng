@@ -36,6 +36,10 @@
     <def-cat n="itg_who">
       <cat-item lemma="anwa" tags="prn"/>
       <cat-item lemma="anta" tags="prn"/>
+      <cat-item lemma="acu" tags="prn"/>
+      <cat-item lemma="anda" tags="prn"/>
+      <cat-item lemma="ayen" tags="prn"/>
+      <cat-item lemma="melmi" tags="adv"/>
     </def-cat>
     <def-cat n="pr_i">
       <cat-item lemma="i" tags="pr"/>
