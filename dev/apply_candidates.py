@@ -82,40 +82,51 @@ def main():
                 continue
             if (kl, pos) in kab_seen or (el, epos) in eng_seen:
                 continue
-            if pos != "n":
-                # Première passe sûre : noms vérifiés uniquement (<n><m|f> <-> <n>)
+            if pos == "n":
+                if kg not in ("m", "f"):
+                    rejected.append((kl, el, "no-gender"))
+                    continue
+                if not gen_ok(args.kab_gen, f"^{kl}<n><{kg}><sg>$"):
+                    rejected.append((kl, el, "kab-gen-fail"))
+                    continue
+                if not gen_ok(args.eng_gen, f"^{el}<n><sg>$"):
+                    rejected.append((kl, el, "eng-gen-fail"))
+                    continue
+                accepted.append(("n", kl, kg, el, dice, cnt))
+            elif pos == "vblex":
+                if (kl, el) in {("rḍel", "borrow"), ("dɛu", "pray")}:
+                    rejected.append((kl, el, "dedup-lower-dice"))
+                    continue
+                if not gen_ok(args.kab_gen, f"^{kl}<vblex><past><p3><sg><m>$"):
+                    rejected.append((kl, el, "kab-gen-fail"))
+                    continue
+                if not gen_ok(args.eng_gen, f"^{el}<vblex><inf>$"):
+                    rejected.append((kl, el, "eng-gen-fail"))
+                    continue
+                accepted.append(("vblex", kl, "", el, dice, cnt))
+            else:
                 continue
-            if kg not in ("m", "f"):
-                rejected.append((kl, el, "no-gender"))
-                continue
-
-            # Round-trip génération kabyle & anglaise
-            if not gen_ok(args.kab_gen, f"^{kl}<n><{kg}><sg>$"):
-                rejected.append((kl, el, "kab-gen-fail"))
-                continue
-            if not gen_ok(args.eng_gen, f"^{el}<n><sg>$"):
-                rejected.append((kl, el, "eng-gen-fail"))
-                continue
-
-            accepted.append((kl, kg, el, dice, cnt))
             kab_seen.add((kl, pos))
             eng_seen.add((el, epos))
             if len(accepted) >= args.max_add:
                 break
 
     print(f"Candidats acceptés (round-trip OK) : {len(accepted)} | rejetés : {len(rejected)}")
-    for kl, kg, el, dice, cnt in accepted[:20]:
-        print(f"  + [{dice:.2f}|n={cnt:2d}] {kl}<n><{kg}> <-> {el}<n>")
-    if len(accepted) > 20:
-        print(f"  ... (+{len(accepted) - 20})")
+    for pos, kl, kg, el, dice, cnt in accepted[:35]:
+        g = f"<{kg}>" if kg else ""
+        print(f"  + [{dice:.2f}|n={cnt:2d}] {kl}<{pos}>{g} <-> {el}<{pos}>")
+    if len(accepted) > 35:
+        print(f"  ... (+{len(accepted) - 35})")
 
     if not accepted:
         print("Rien à insérer.")
         return
 
     xml_entries = [
-        f'    <e><p><l>{kl}<s n="n"/><s n="{kg}"/></l><r>{el}<s n="n"/></r></p></e>'
-        for kl, kg, el, _, _ in accepted
+        (f'    <e><p><l>{kl}<s n="n"/><s n="{kg}"/></l><r>{el}<s n="n"/></r></p></e>'
+         if pos == "n" else
+         f'    <e><p><l>{kl}<s n="vblex"/></l><r>{el}<s n="vblex"/></r></p></e>')
+        for pos, kl, kg, el, _, _ in accepted
     ]
     text = dix_path.read_text(encoding="utf-8")
     marker = "</section>"

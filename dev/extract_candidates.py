@@ -82,8 +82,9 @@ def analyze_lines(cmd: list[str], lines: list[str]) -> list[list[tuple[str, str]
                     elif "f" in tags[1:3]:
                         gen = "f"
                 parsed.append((lem.lower(), tags[0], gen))
-            if len(parsed) == 1:
-                feats.add(parsed[0])
+            uniq = set(parsed)
+            if len(uniq) == 1:
+                feats.add(next(iter(uniq)))
         out.append(list(feats))
     return out
 
