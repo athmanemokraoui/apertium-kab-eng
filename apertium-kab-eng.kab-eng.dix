@@ -976,6 +976,47 @@
     <e><p><l>lkuca<s n="n"/><s n="m"/></l><r>oven<s n="n"/></r></p></e>
     <e><p><l>tussna<s n="n"/><s n="m"/></l><r>science<s n="n"/></r></p></e>
     <e><p><l>aḥbib<s n="n"/><s n="m"/></l><r>boyfriend<s n="n"/></r></p></e>
+
+    <!-- Batch auto-extrait (train[:25000], round-trip OK) -->
+    <e><p><l>smekti<s n="vblex"/></l><r>remind<s n="vblex"/></r></p></e>
+    <e><p><l>ɛeggen<s n="vblex"/></l><r>warn<s n="vblex"/></r></p></e>
+    <e><p><l>ɣmez<s n="vblex"/></l><r>wink<s n="vblex"/></r></p></e>
+    <e><p><l>ssefhem<s n="vblex"/></l><r>explain<s n="vblex"/></r></p></e>
+    <e><p><l>cmumeḥ<s n="vblex"/></l><r>smile<s n="vblex"/></r></p></e>
+    <e><p><l>qqes<s n="vblex"/></l><r>sting<s n="vblex"/></r></p></e>
+    <e><p><l>rḍel<s n="vblex"/></l><r>lend<s n="vblex"/></r></p></e>
+    <e><p><l>isalli<s n="n"/><s n="m"/></l><r>news<s n="n"/></r></p></e>
+    <e><p><l>smir<s n="vblex"/></l><r>pour<s n="vblex"/></r></p></e>
+    <e><p><l>jmeɛ<s n="vblex"/></l><r>collect<s n="vblex"/></r></p></e>
+    <e><p><l>qejjem<s n="vblex"/></l><r>tease<s n="vblex"/></r></p></e>
+    <e><p><l>tabɣest<s n="n"/><s n="f"/></l><r>courage<s n="n"/></r></p></e>
+    <e><p><l>taɣdemt<s n="n"/><s n="f"/></l><r>justice<s n="n"/></r></p></e>
+    <e><p><l>bder<s n="vblex"/></l><r>mention<s n="vblex"/></r></p></e>
+    <e><p><l>sfeḍ<s n="vblex"/></l><r>wipe<s n="vblex"/></r></p></e>
+    <e><p><l>wekked<s n="vblex"/></l><r>confirm<s n="vblex"/></r></p></e>
+    <e><p><l>akayad<s n="n"/><s n="m"/></l><r>exam<s n="n"/></r></p></e>
+    <e><p><l>huzz<s n="vblex"/></l><r>shake<s n="vblex"/></r></p></e>
+    <e><p><l>hudd<s n="vblex"/></l><r>destroy<s n="vblex"/></r></p></e>
+    <e><p><l>qsed<s n="vblex"/></l><r>mean<s n="vblex"/></r></p></e>
+    <e><p><l>abugaṭu<s n="n"/><s n="m"/></l><r>lawyer<s n="n"/></r></p></e>
+    <e><p><l>ḥukk<s n="vblex"/></l><r>rub<s n="vblex"/></r></p></e>
+    <e><p><l>cerreg<s n="vblex"/></l><r>tear<s n="vblex"/></r></p></e>
+    <e><p><l>ẓẓall<s n="vblex"/></l><r>pray<s n="vblex"/></r></p></e>
+    <e><p><l>sserkem<s n="vblex"/></l><r>boil<s n="vblex"/></r></p></e>
+    <e><p><l>seṭṭel<s n="vblex"/></l><r>shave<s n="vblex"/></r></p></e>
+    <e><p><l>gdel<s n="vblex"/></l><r>forbid<s n="vblex"/></r></p></e>
+    <e><p><l>qenneɛ<s n="vblex"/></l><r>convince<s n="vblex"/></r></p></e>
+    <e><p><l>ifker<s n="n"/><s n="m"/></l><r>turtle<s n="n"/></r></p></e>
+    <e><p><l>kukru<s n="vblex"/></l><r>hesitate<s n="vblex"/></r></p></e>
+    <e><p><l>tiremt<s n="n"/><s n="f"/></l><r>meal<s n="n"/></r></p></e>
+    <e><p><l>qdef<s n="vblex"/></l><r>dare<s n="vblex"/></r></p></e>
+    <e><p><l>sserɣ<s n="vblex"/></l><r>burn<s n="vblex"/></r></p></e>
+    <e><p><l>ḥqer<s n="vblex"/></l><r>despise<s n="vblex"/></r></p></e>
+    <e><p><l>ḥiwet<s n="vblex"/></l><r>beg<s n="vblex"/></r></p></e>
+    <e><p><l>taɣermant<s n="n"/><s n="f"/></l><r>citizen<s n="n"/></r></p></e>
+    <e><p><l>cabi<s n="vblex"/></l><r>resemble<s n="vblex"/></r></p></e>
+    <e><p><l>brez<s n="vblex"/></l><r>clean<s n="vblex"/></r></p></e>
+    <e><p><l>lfakya<s n="n"/><s n="m"/></l><r>fruit<s n="n"/></r></p></e>
 </section>
 </dictionary>
 
