@@ -530,27 +530,33 @@
         <choose>
           <when>
             <test><and><equal><clip pos="3" side="sl" part="a_pers" /><lit-tag v="p1" /></equal><equal><clip pos="3" side="sl" part="a_nbr" /><lit-tag v="sg" /></equal></and></test>
-            <out><chunk name="modal_verb" case="caseFirstWord"><tags><tag><lit-tag v="SV" /></tag></tags><lu><lit v="prpers" /><lit-tag v="prn.subj.p1.mf.sg" /></lu><b /><lu><lit v="must" /><lit-tag v="vbmod.pres" /></lu><b /><lu><clip pos="3" side="tl" part="lem" /><lit-tag v="vblex.inf" /></lu></chunk></out>
-          </when>
+            <choose><when><test><equal><clip pos="3" side="tl" part="a_vtype" /><lit-tag v="adj" /></equal></test><out><chunk name="modal_verb" case="caseFirstWord"><tags><tag><lit-tag v="SV" /></tag></tags><lu><lit v="prpers" /><lit-tag v="prn.subj.p1.mf.sg" /></lu><b /><lu><lit v="must" /><lit-tag v="vbmod.pres" /></lu><b /><lu><lit v="be" /><lit-tag v="vbser.inf" /></lu><b pos="1" /><lu><clip pos="3" side="tl" part="lemh" /><lit-tag v="adj" /><clip pos="3" side="tl" part="a_sint" /><clip pos="3" side="tl" part="lemq" /></lu></chunk></out>
+          </when><otherwise><out><chunk name="modal_verb" case="caseFirstWord"><tags><tag><lit-tag v="SV" /></tag></tags><lu><lit v="prpers" /><lit-tag v="prn.subj.p1.mf.sg" /></lu><b /><lu><lit v="must" /><lit-tag v="vbmod.pres" /></lu><b /><lu><clip pos="3" side="tl" part="lem" /><lit-tag v="vblex.inf" /></lu></chunk></out>
+          </otherwise></choose></when>
           <when>
             <test><and><equal><clip pos="3" side="sl" part="a_pers" /><lit-tag v="p1" /></equal><equal><clip pos="3" side="sl" part="a_nbr" /><lit-tag v="pl" /></equal></and></test>
-            <out><chunk name="modal_verb" case="caseFirstWord"><tags><tag><lit-tag v="SV" /></tag></tags><lu><lit v="prpers" /><lit-tag v="prn.subj.p1.mf.pl" /></lu><b /><lu><lit v="must" /><lit-tag v="vbmod.pres" /></lu><b /><lu><clip pos="3" side="tl" part="lem" /><lit-tag v="vblex.inf" /></lu></chunk></out>
-          </when>
+            <choose><when><test><equal><clip pos="3" side="tl" part="a_vtype" /><lit-tag v="adj" /></equal></test><out><chunk name="modal_verb" case="caseFirstWord"><tags><tag><lit-tag v="SV" /></tag></tags><lu><lit v="prpers" /><lit-tag v="prn.subj.p1.mf.pl" /></lu><b /><lu><lit v="must" /><lit-tag v="vbmod.pres" /></lu><b /><lu><lit v="be" /><lit-tag v="vbser.inf" /></lu><b pos="1" /><lu><clip pos="3" side="tl" part="lemh" /><lit-tag v="adj" /><clip pos="3" side="tl" part="a_sint" /><clip pos="3" side="tl" part="lemq" /></lu></chunk></out>
+          </when><otherwise><out><chunk name="modal_verb" case="caseFirstWord"><tags><tag><lit-tag v="SV" /></tag></tags><lu><lit v="prpers" /><lit-tag v="prn.subj.p1.mf.pl" /></lu><b /><lu><lit v="must" /><lit-tag v="vbmod.pres" /></lu><b /><lu><clip pos="3" side="tl" part="lem" /><lit-tag v="vblex.inf" /></lu></chunk></out>
+          </otherwise></choose></when>
           <when>
             <test><equal><clip pos="3" side="sl" part="a_pers" /><lit-tag v="p2" /></equal></test>
-            <out><chunk name="modal_verb" case="caseFirstWord"><tags><tag><lit-tag v="SV" /></tag></tags><lu><lit v="prpers" /><lit-tag v="prn.subj.p2.mf.sp" /></lu><b /><lu><lit v="must" /><lit-tag v="vbmod.pres" /></lu><b /><lu><clip pos="3" side="tl" part="lem" /><lit-tag v="vblex.inf" /></lu></chunk></out>
-          </when>
+            <choose><when><test><equal><clip pos="3" side="tl" part="a_vtype" /><lit-tag v="adj" /></equal></test><out><chunk name="modal_verb" case="caseFirstWord"><tags><tag><lit-tag v="SV" /></tag></tags><lu><lit v="prpers" /><lit-tag v="prn.subj.p2.mf.sp" /></lu><b /><lu><lit v="must" /><lit-tag v="vbmod.pres" /></lu><b /><lu><lit v="be" /><lit-tag v="vbser.inf" /></lu><b pos="1" /><lu><clip pos="3" side="tl" part="lemh" /><lit-tag v="adj" /><clip pos="3" side="tl" part="a_sint" /><clip pos="3" side="tl" part="lemq" /></lu></chunk></out>
+          </when><otherwise><out><chunk name="modal_verb" case="caseFirstWord"><tags><tag><lit-tag v="SV" /></tag></tags><lu><lit v="prpers" /><lit-tag v="prn.subj.p2.mf.sp" /></lu><b /><lu><lit v="must" /><lit-tag v="vbmod.pres" /></lu><b /><lu><clip pos="3" side="tl" part="lem" /><lit-tag v="vblex.inf" /></lu></chunk></out>
+          </otherwise></choose></when>
           <when>
             <test><and><equal><clip pos="3" side="sl" part="a_pers" /><lit-tag v="p3" /></equal><equal><clip pos="3" side="sl" part="a_nbr" /><lit-tag v="pl" /></equal></and></test>
-            <out><chunk name="modal_verb" case="caseFirstWord"><tags><tag><lit-tag v="SV" /></tag></tags><lu><lit v="prpers" /><lit-tag v="prn.subj.p3.mf.pl" /></lu><b /><lu><lit v="must" /><lit-tag v="vbmod.pres" /></lu><b /><lu><clip pos="3" side="tl" part="lem" /><lit-tag v="vblex.inf" /></lu></chunk></out>
-          </when>
+            <choose><when><test><equal><clip pos="3" side="tl" part="a_vtype" /><lit-tag v="adj" /></equal></test><out><chunk name="modal_verb" case="caseFirstWord"><tags><tag><lit-tag v="SV" /></tag></tags><lu><lit v="prpers" /><lit-tag v="prn.subj.p3.mf.pl" /></lu><b /><lu><lit v="must" /><lit-tag v="vbmod.pres" /></lu><b /><lu><lit v="be" /><lit-tag v="vbser.inf" /></lu><b pos="1" /><lu><clip pos="3" side="tl" part="lemh" /><lit-tag v="adj" /><clip pos="3" side="tl" part="a_sint" /><clip pos="3" side="tl" part="lemq" /></lu></chunk></out>
+          </when><otherwise><out><chunk name="modal_verb" case="caseFirstWord"><tags><tag><lit-tag v="SV" /></tag></tags><lu><lit v="prpers" /><lit-tag v="prn.subj.p3.mf.pl" /></lu><b /><lu><lit v="must" /><lit-tag v="vbmod.pres" /></lu><b /><lu><clip pos="3" side="tl" part="lem" /><lit-tag v="vblex.inf" /></lu></chunk></out>
+          </otherwise></choose></when>
           <when>
             <test><and><equal><clip pos="3" side="sl" part="a_pers" /><lit-tag v="p3" /></equal><equal><clip pos="3" side="sl" part="a_nbr" /><lit-tag v="sg" /></equal><equal><clip pos="3" side="sl" part="a_gen" /><lit-tag v="f" /></equal></and></test>
-            <out><chunk name="modal_verb" case="caseFirstWord"><tags><tag><lit-tag v="SV" /></tag></tags><lu><lit v="prpers" /><lit-tag v="prn.subj.p3.f.sg" /></lu><b /><lu><lit v="must" /><lit-tag v="vbmod.pres" /></lu><b /><lu><clip pos="3" side="tl" part="lem" /><lit-tag v="vblex.inf" /></lu></chunk></out>
-          </when>
+            <choose><when><test><equal><clip pos="3" side="tl" part="a_vtype" /><lit-tag v="adj" /></equal></test><out><chunk name="modal_verb" case="caseFirstWord"><tags><tag><lit-tag v="SV" /></tag></tags><lu><lit v="prpers" /><lit-tag v="prn.subj.p3.f.sg" /></lu><b /><lu><lit v="must" /><lit-tag v="vbmod.pres" /></lu><b /><lu><lit v="be" /><lit-tag v="vbser.inf" /></lu><b pos="1" /><lu><clip pos="3" side="tl" part="lemh" /><lit-tag v="adj" /><clip pos="3" side="tl" part="a_sint" /><clip pos="3" side="tl" part="lemq" /></lu></chunk></out>
+          </when><otherwise><out><chunk name="modal_verb" case="caseFirstWord"><tags><tag><lit-tag v="SV" /></tag></tags><lu><lit v="prpers" /><lit-tag v="prn.subj.p3.f.sg" /></lu><b /><lu><lit v="must" /><lit-tag v="vbmod.pres" /></lu><b /><lu><clip pos="3" side="tl" part="lem" /><lit-tag v="vblex.inf" /></lu></chunk></out>
+          </otherwise></choose></when>
           <otherwise>
-            <out><chunk name="modal_verb" case="caseFirstWord"><tags><tag><lit-tag v="SV" /></tag></tags><lu><lit v="prpers" /><lit-tag v="prn.subj.p3.m.sg" /></lu><b /><lu><lit v="must" /><lit-tag v="vbmod.pres" /></lu><b /><lu><clip pos="3" side="tl" part="lem" /><lit-tag v="vblex.inf" /></lu></chunk></out>
-          </otherwise>
+            <choose><when><test><equal><clip pos="3" side="tl" part="a_vtype" /><lit-tag v="adj" /></equal></test><out><chunk name="modal_verb" case="caseFirstWord"><tags><tag><lit-tag v="SV" /></tag></tags><lu><lit v="prpers" /><lit-tag v="prn.subj.p3.m.sg" /></lu><b /><lu><lit v="must" /><lit-tag v="vbmod.pres" /></lu><b /><lu><lit v="be" /><lit-tag v="vbser.inf" /></lu><b pos="1" /><lu><clip pos="3" side="tl" part="lemh" /><lit-tag v="adj" /><clip pos="3" side="tl" part="a_sint" /><clip pos="3" side="tl" part="lemq" /></lu></chunk></out>
+          </when><otherwise><out><chunk name="modal_verb" case="caseFirstWord"><tags><tag><lit-tag v="SV" /></tag></tags><lu><lit v="prpers" /><lit-tag v="prn.subj.p3.m.sg" /></lu><b /><lu><lit v="must" /><lit-tag v="vbmod.pres" /></lu><b /><lu><clip pos="3" side="tl" part="lem" /><lit-tag v="vblex.inf" /></lu></chunk></out>
+          </otherwise></choose></otherwise>
         </choose>
       </action>
     </rule>
@@ -1313,11 +1319,13 @@
         <choose>
           <when>
             <test><equal><clip pos="2" side="sl" part="a_tense" /><lit-tag v="past" /></equal></test>
-            <out><chunk name="vent_verb" case="caseFirstWord"><tags><tag><lit-tag v="SV" /></tag></tags><lu><clip pos="2" side="tl" part="lem" /><lit-tag v="vblex.past" /></lu></chunk></out>
-          </when>
+            <choose><when><test><equal><clip pos="2" side="tl" part="a_vtype" /><lit-tag v="adj" /></equal></test><out><chunk name="vent_verb" case="caseFirstWord"><tags><tag><lit-tag v="SV" /></tag></tags><lu><clip pos="2" side="tl" part="lemh" /><lit-tag v="adj" /><clip pos="2" side="tl" part="a_sint" /><clip pos="2" side="tl" part="lemq" /></lu></chunk></out>
+          </when><otherwise><out><chunk name="vent_verb" case="caseFirstWord"><tags><tag><lit-tag v="SV" /></tag></tags><lu><clip pos="2" side="tl" part="lem" /><lit-tag v="vblex.past" /></lu></chunk></out>
+          </otherwise></choose></when>
           <otherwise>
-            <out><chunk name="vent_verb" case="caseFirstWord"><tags><tag><lit-tag v="SV" /></tag></tags><lu><clip pos="2" side="tl" part="lem" /><lit-tag v="vblex.pres" /></lu></chunk></out>
-          </otherwise>
+            <choose><when><test><equal><clip pos="2" side="tl" part="a_vtype" /><lit-tag v="adj" /></equal></test><out><chunk name="vent_verb" case="caseFirstWord"><tags><tag><lit-tag v="SV" /></tag></tags><lu><clip pos="2" side="tl" part="lemh" /><lit-tag v="adj" /><clip pos="2" side="tl" part="a_sint" /><clip pos="2" side="tl" part="lemq" /></lu></chunk></out>
+          </when><otherwise><out><chunk name="vent_verb" case="caseFirstWord"><tags><tag><lit-tag v="SV" /></tag></tags><lu><clip pos="2" side="tl" part="lem" /><lit-tag v="vblex.pres" /></lu></chunk></out>
+          </otherwise></choose></otherwise>
         </choose>
       </action>
     </rule>
