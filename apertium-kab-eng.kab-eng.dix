@@ -1017,6 +1017,99 @@
     <e><p><l>cabi<s n="vblex"/></l><r>resemble<s n="vblex"/></r></p></e>
     <e><p><l>brez<s n="vblex"/></l><r>clean<s n="vblex"/></r></p></e>
     <e><p><l>lfakya<s n="n"/><s n="m"/></l><r>fruit<s n="n"/></r></p></e>
+
+    <!-- Batch auto-extrait (train[:25000], round-trip OK) -->
+    <e><p><l>anarag<s n="n"/><s n="m"/></l><r>neighbour<s n="n"/></r></p></e>
+    <e><p><l>aseklu<s n="n"/><s n="m"/></l><r>tree<s n="n"/></r></p></e>
+    <e><p><l>rray<s n="n"/><s n="m"/></l><r>decision<s n="n"/></r></p></e>
+    <e><p><l>sriffeg<s n="vblex"/></l><r>fly<s n="vblex"/></r></p></e>
+    <e><p><l>ssefti<s n="vblex"/></l><r>invest<s n="vblex"/></r></p></e>
+    <e><p><l>smesxer<s n="vblex"/></l><r>bluff<s n="vblex"/></r></p></e>
+    <e><p><l>ssiɣzef<s n="vblex"/></l><r>lengthen<s n="vblex"/></r></p></e>
+    <e><p><l>lqaɛa<s n="n"/><s n="m"/></l><r>earth<s n="n"/></r></p></e>
+    <e><p><l>ɛelleq<s n="vblex"/></l><r>hang<s n="vblex"/></r></p></e>
+    <e><p><l>dqiqa<s n="n"/><s n="m"/></l><r>minute<s n="n"/></r></p></e>
+    <e><p><l>nnal<s n="vblex"/></l><r>touch<s n="vblex"/></r></p></e>
+    <e><p><l>tatteffaḥt<s n="n"/><s n="f"/></l><r>apple<s n="n"/></r></p></e>
+    <e><p><l>rreḥma<s n="n"/><s n="m"/></l><r>grace<s n="n"/></r></p></e>
+    <e><p><l>lǧennet<s n="n"/><s n="m"/></l><r>paradise<s n="n"/></r></p></e>
+    <e><p><l>sduqqes<s n="vblex"/></l><r>startle<s n="vblex"/></r></p></e>
+    <e><p><l>lkar<s n="n"/><s n="m"/></l><r>bus<s n="n"/></r></p></e>
+    <e><p><l>allaɣ<s n="n"/><s n="m"/></l><r>brain<s n="n"/></r></p></e>
+    <e><p><l>ḍumm<s n="vblex"/></l><r>sweep<s n="vblex"/></r></p></e>
+    <e><p><l>cclaḍa<s n="n"/><s n="m"/></l><r>salad<s n="n"/></r></p></e>
+    <e><p><l>tukerḍa<s n="n"/><s n="m"/></l><r>theft<s n="n"/></r></p></e>
+    <e><p><l>aluḍ<s n="n"/><s n="m"/></l><r>mud<s n="n"/></r></p></e>
+    <e><p><l>wzen<s n="vblex"/></l><r>weigh<s n="vblex"/></r></p></e>
+    <e><p><l>ɛaned<s n="vblex"/></l><r>compete<s n="vblex"/></r></p></e>
+    <e><p><l>hdu<s n="vblex"/></l><r>dedicate<s n="vblex"/></r></p></e>
+    <e><p><l>cciṭan<s n="n"/><s n="m"/></l><r>devil<s n="n"/></r></p></e>
+    <e><p><l>tadimt<s n="n"/><s n="f"/></l><r>lid<s n="n"/></r></p></e>
+    <e><p><l>xneq<s n="vblex"/></l><r>strangle<s n="vblex"/></r></p></e>
+    <e><p><l>rgem<s n="vblex"/></l><r>insult<s n="vblex"/></r></p></e>
+    <e><p><l>xḍeb<s n="vblex"/></l><r>engage<s n="vblex"/></r></p></e>
+    <e><p><l>zdi<s n="vblex"/></l><r>ally<s n="vblex"/></r></p></e>
+    <e><p><l>mceḍ<s n="vblex"/></l><r>brush<s n="vblex"/></r></p></e>
+    <e><p><l>dux<s n="vblex"/></l><r>faint<s n="vblex"/></r></p></e>
+    <e><p><l>urti<s n="n"/><s n="m"/></l><r>zoo<s n="n"/></r></p></e>
+    <e><p><l>ḥḍer<s n="vblex"/></l><r>attend<s n="vblex"/></r></p></e>
+    <e><p><l>tigawt<s n="n"/><s n="f"/></l><r>action<s n="n"/></r></p></e>
+    <e><p><l>nder<s n="vblex"/></l><r>advise<s n="vblex"/></r></p></e>
+    <e><p><l>rgigi<s n="vblex"/></l><r>tremble<s n="vblex"/></r></p></e>
+    <e><p><l>lxir<s n="n"/><s n="m"/></l><r>charity<s n="n"/></r></p></e>
+    <e><p><l>asentel<s n="n"/><s n="m"/></l><r>topic<s n="n"/></r></p></e>
+    <e><p><l>lferḥ<s n="n"/><s n="m"/></l><r>joy<s n="n"/></r></p></e>
+    <e><p><l>ɣellet<s n="vblex"/></l><r>inherit<s n="vblex"/></r></p></e>
+    <e><p><l>trisiti<s n="n"/><s n="m"/></l><r>electricity<s n="n"/></r></p></e>
+    <e><p><l>tadyant<s n="n"/><s n="f"/></l><r>narrator<s n="n"/></r></p></e>
+    <e><p><l>nṭel<s n="vblex"/></l><r>bury<s n="vblex"/></r></p></e>
+    <e><p><l>aqrab<s n="n"/><s n="m"/></l><r>satchel<s n="n"/></r></p></e>
+    <e><p><l>sṭebṭeb<s n="vblex"/></l><r>knock<s n="vblex"/></r></p></e>
+    <e><p><l>ssexreb<s n="vblex"/></l><r>ruin<s n="vblex"/></r></p></e>
+    <e><p><l>ɣeẓẓ<s n="vblex"/></l><r>bite<s n="vblex"/></r></p></e>
+    <e><p><l>ssew<s n="vblex"/></l><r>water<s n="vblex"/></r></p></e>
+    <e><p><l>tamsirt<s n="n"/><s n="f"/></l><r>lesson<s n="n"/></r></p></e>
+    <e><p><l>leɛtab<s n="n"/><s n="m"/></l><r>effort<s n="n"/></r></p></e>
+    <e><p><l>ɛeggeḍ<s n="vblex"/></l><r>yell<s n="vblex"/></r></p></e>
+    <e><p><l>ḥareb<s n="vblex"/></l><r>protect<s n="vblex"/></r></p></e>
+    <e><p><l>sɣim<s n="vblex"/></l><r>ambush<s n="vblex"/></r></p></e>
+    <e><p><l>snuffes<s n="vblex"/></l><r>breathe<s n="vblex"/></r></p></e>
+    <e><p><l>asḥissef<s n="n"/><s n="m"/></l><r>remorse<s n="n"/></r></p></e>
+    <e><p><l>ccix<s n="n"/><s n="m"/></l><r>mentor<s n="n"/></r></p></e>
+    <e><p><l>ssečč<s n="vblex"/></l><r>feed<s n="vblex"/></r></p></e>
+    <e><p><l>arew<s n="vblex"/></l><r>spawn<s n="vblex"/></r></p></e>
+    <e><p><l>frez<s n="vblex"/></l><r>distinguish<s n="vblex"/></r></p></e>
+    <e><p><l>sseqcer<s n="vblex"/></l><r>peel<s n="vblex"/></r></p></e>
+    <e><p><l>lqanun<s n="n"/><s n="m"/></l><r>highway<s n="n"/></r></p></e>
+    <e><p><l>taḍṣa<s n="n"/><s n="m"/></l><r>laughter<s n="n"/></r></p></e>
+    <e><p><l>tislit<s n="n"/><s n="f"/></l><r>bride<s n="n"/></r></p></e>
+    <e><p><l>ṣber<s n="vblex"/></l><r>resist<s n="vblex"/></r></p></e>
+    <e><p><l>ssmaḥ<s n="n"/><s n="m"/></l><r>forgiveness<s n="n"/></r></p></e>
+    <e><p><l>ttnac<s n="n"/><s n="m"/></l><r>noon<s n="n"/></r></p></e>
+    <e><p><l>lqedd<s n="n"/><s n="m"/></l><r>height<s n="n"/></r></p></e>
+    <e><p><l>zzu<s n="vblex"/></l><r>smite<s n="vblex"/></r></p></e>
+    <e><p><l>tayemmat<s n="n"/><s n="f"/></l><r>speaker<s n="n"/></r></p></e>
+    <e><p><l>aqeṛṛu<s n="n"/><s n="m"/></l><r>leader<s n="n"/></r></p></e>
+    <e><p><l>lexrif<s n="n"/><s n="m"/></l><r>autumn<s n="n"/></r></p></e>
+    <e><p><l>ttiɛad<s n="n"/><s n="m"/></l><r>appointment<s n="n"/></r></p></e>
+    <e><p><l>ẓẓu<s n="vblex"/></l><r>plant<s n="vblex"/></r></p></e>
+    <e><p><l>beggen<s n="vblex"/></l><r>prove<s n="vblex"/></r></p></e>
+    <e><p><l>nnefs<s n="n"/><s n="m"/></l><r>breath<s n="n"/></r></p></e>
+    <e><p><l>aɛebbuḍ<s n="n"/><s n="m"/></l><r>belly<s n="n"/></r></p></e>
+    <e><p><l>ccef<s n="vblex"/></l><r>sweat<s n="vblex"/></r></p></e>
+    <e><p><l>lexlaṣ<s n="n"/><s n="m"/></l><r>payment<s n="n"/></r></p></e>
+    <e><p><l>xdeɛ<s n="vblex"/></l><r>betray<s n="vblex"/></r></p></e>
+    <e><p><l>bru<s n="vblex"/></l><r>dive<s n="vblex"/></r></p></e>
+    <e><p><l>stixxer<s n="vblex"/></l><r>fire<s n="vblex"/></r></p></e>
+    <e><p><l>leḥzen<s n="n"/><s n="m"/></l><r>sorrow<s n="n"/></r></p></e>
+    <e><p><l>sserfu<s n="vblex"/></l><r>anger<s n="vblex"/></r></p></e>
+    <e><p><l>wanes<s n="vblex"/></l><r>accompany<s n="vblex"/></r></p></e>
+    <e><p><l>ẓdem<s n="vblex"/></l><r>attack<s n="vblex"/></r></p></e>
+    <e><p><l>nɣel<s n="vblex"/></l><r>spill<s n="vblex"/></r></p></e>
+    <e><p><l>ssefrek<s n="vblex"/></l><r>manage<s n="vblex"/></r></p></e>
+    <e><p><l>nnif<s n="n"/><s n="m"/></l><r>dignity<s n="n"/></r></p></e>
+    <e><p><l>tadukli<s n="n"/><s n="m"/></l><r>friendship<s n="n"/></r></p></e>
+    <e><p><l>slek<s n="vblex"/></l><r>survive<s n="vblex"/></r></p></e>
 </section>
 </dictionary>
 
