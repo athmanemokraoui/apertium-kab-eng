@@ -1110,6 +1110,42 @@
     <e><p><l>nnif<s n="n"/><s n="m"/></l><r>dignity<s n="n"/></r></p></e>
     <e><p><l>tadukli<s n="n"/><s n="m"/></l><r>friendship<s n="n"/></r></p></e>
     <e><p><l>slek<s n="vblex"/></l><r>survive<s n="vblex"/></r></p></e>
+
+    <!-- Batch 4 auto-extrait : verbes d'état kabyles -> <adj> anglais (LR) -->
+    <e r="LR"><p><l>ames<s n="vblex"/></l><r>dirty<s n="adj"/><s n="sint"/></r></p></e>
+    <e r="LR"><p><l>ɣiḍ<s n="vblex"/></l><r>upset<s n="adj"/></r></p></e>
+    <e r="LR"><p><l>ḥzen<s n="vblex"/></l><r>sad<s n="adj"/><s n="sint"/></r></p></e>
+    <e r="LR"><p><l>ffad<s n="vblex"/></l><r>thirsty<s n="adj"/><s n="sint"/></r></p></e>
+    <e r="LR"><p><l>lal<s n="vblex"/></l><r>born<s n="adj"/></r></p></e>
+    <e r="LR"><p><l>bzeg<s n="vblex"/></l><r>wet<s n="adj"/><s n="sint"/></r></p></e>
+    <e r="LR"><p><l>ttwazdeɣ<s n="vblex"/></l><r>haunted<s n="adj"/></r></p></e>
+    <e r="LR"><p><l>iqriḥ<s n="vblex"/></l><r>painful<s n="adj"/></r></p></e>
+    <e r="LR"><p><l>gres<s n="vblex"/></l><r>frozen<s n="adj"/></r></p></e>
+    <e r="LR"><p><l>cmet<s n="vblex"/></l><r>ugly<s n="adj"/><s n="sint"/></r></p></e>
+    <e r="LR"><p><l>enz<s n="vblex"/></l><r>sold<s n="adj"/></r></p></e>
+    <e r="LR"><p><l>ssusem<s n="vblex"/></l><r>silent<s n="adj"/></r></p></e>
+    <e r="LR"><p><l>qḍeɛ<s n="vblex"/></l><r>sharp<s n="adj"/><s n="sint"/></r></p></e>
+    <e r="LR"><p><l>setḥi<s n="vblex"/></l><r>ashamed<s n="adj"/></r></p></e>
+    <e r="LR"><p><l>ḥaz<s n="vblex"/></l><r>affected<s n="adj"/></r></p></e>
+    <e r="LR"><p><l>ɛuẓẓeg<s n="vblex"/></l><r>deaf<s n="adj"/><s n="sint"/></r></p></e>
+    <e r="LR"><p><l>llez<s n="vblex"/></l><r>satisfied<s n="adj"/></r></p></e>
+    <e r="LR"><p><l>sbeɣ<s n="vblex"/></l><r>painted<s n="adj"/></r></p></e>
+    <e r="LR"><p><l>cudd<s n="vblex"/></l><r>tied<s n="adj"/></r></p></e>
+    <e r="LR"><p><l>semmi<s n="vblex"/></l><r>named<s n="adj"/></r></p></e>
+    <e r="LR"><p><l>lzem<s n="vblex"/></l><r>necessary<s n="adj"/></r></p></e>
+    <e r="LR"><p><l>ssemneɛ<s n="vblex"/></l><r>saved<s n="adj"/></r></p></e>
+    <e r="LR"><p><l>msefham<s n="vblex"/></l><r>agreed<s n="adj"/></r></p></e>
+    <e r="LR"><p><l>kres<s n="vblex"/></l><r>knotted<s n="adj"/></r></p></e>
+    <e r="LR"><p><l>fad<s n="vblex"/></l><r>thirsty<s n="adj"/><s n="sint"/></r></p></e>
+    <e r="LR"><p><l>nnudem<s n="vblex"/></l><r>sleepy<s n="adj"/><s n="sint"/></r></p></e>
+    <e r="LR"><p><l>mlelli<s n="vblex"/></l><r>dizzy<s n="adj"/><s n="sint"/></r></p></e>
+    <e r="LR"><p><l>kmel<s n="vblex"/></l><r>complete<s n="adj"/></r></p></e>
+    <e r="LR"><p><l>ḥettem<s n="vblex"/></l><r>forced<s n="adj"/></r></p></e>
+    <e r="LR"><p><l>xeyyeb<s n="vblex"/></l><r>disappointed<s n="adj"/></r></p></e>
+    <e r="LR"><p><l>ṣfu<s n="vblex"/></l><r>honest<s n="adj"/></r></p></e>
+    <e r="LR"><p><l>ssexleɛ<s n="vblex"/></l><r>scary<s n="adj"/><s n="sint"/></r></p></e>
+    <e r="LR"><p><l>qneɛ<s n="vblex"/></l><r>satisfied<s n="adj"/></r></p></e>
+    <e r="LR"><p><l>bbuḥru<s n="vblex"/></l><r>fresh<s n="adj"/><s n="sint"/></r></p></e>
 </section>
 </dictionary>
 
