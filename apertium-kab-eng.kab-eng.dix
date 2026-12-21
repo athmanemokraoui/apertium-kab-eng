@@ -788,7 +788,8 @@
     <e><p><l>ssikel<s n="vblex"/></l><r>travel<s n="vblex"/></r></p></e>
     <e><p><l>sseglef<s n="vblex"/></l><r>bark<s n="vblex"/></r></p></e>
     <e><p><l>fsi<s n="vblex"/></l><r>melt<s n="vblex"/></r></p></e>
-    <e><p><l>ɛqel<s n="vblex"/></l><r>recognize<s n="vblex"/></r></p></e>
+    <e r="LR"><p><l>ɛqel<s n="vblex"/></l><r>recognise<s n="vblex"/></r></p></e>
+    <e r="RL"><p><l>ɛqel<s n="vblex"/></l><r>recognize<s n="vblex"/></r></p></e>
     <e><p><l>sgunfu<s n="vblex"/></l><r>rest<s n="vblex"/></r></p></e>
     <e><p><l>qader<s n="vblex"/></l><r>respect<s n="vblex"/></r></p></e>
     <e><p><l>ḥseb<s n="vblex"/></l><r>count<s n="vblex"/></r></p></e>
