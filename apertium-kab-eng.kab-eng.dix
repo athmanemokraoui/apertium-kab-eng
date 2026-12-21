@@ -909,6 +909,73 @@
     <e r="RL"><p><l>ɣiwel<s n="vblex"/><s n="imp"/><s n="p2"/><s n="sg"/></l><r>hurry<b/>up<s n="ij"/></r></p></e>
     <e r="LR"><p><l>yessefk<s n="vblex"/></l><r>must<s n="vbmod"/><s n="pres"/></r></p></e>
     <e r="LR"><p><l>anta<s n="prn"/></l><r>who<s n="prn"/><s n="itg"/><s n="mf"/><s n="sp"/></r></p></e>
+
+    <!-- Batch auto-extrait (train[:25000], round-trip OK) -->
+    <e><p><l>aselway<s n="n"/><s n="m"/></l><r>president<s n="n"/></r></p></e>
+    <e><p><l>asensu<s n="n"/><s n="m"/></l><r>hotel<s n="n"/></r></p></e>
+    <e><p><l>seksu<s n="n"/><s n="m"/></l><r>couscous<s n="n"/></r></p></e>
+    <e><p><l>asaḍuf<s n="n"/><s n="m"/></l><r>law<s n="n"/></r></p></e>
+    <e><p><l>acennay<s n="n"/><s n="m"/></l><r>singer<s n="n"/></r></p></e>
+    <e><p><l>amezruy<s n="n"/><s n="m"/></l><r>history<s n="n"/></r></p></e>
+    <e><p><l>llufan<s n="n"/><s n="m"/></l><r>baby<s n="n"/></r></p></e>
+    <e><p><l>amedyaz<s n="n"/><s n="m"/></l><r>poet<s n="n"/></r></p></e>
+    <e><p><l>tabyirt<s n="n"/><s n="f"/></l><r>beer<s n="n"/></r></p></e>
+    <e><p><l>amtiweg<s n="n"/><s n="m"/></l><r>planet<s n="n"/></r></p></e>
+    <e><p><l>izem<s n="n"/><s n="m"/></l><r>lion<s n="n"/></r></p></e>
+    <e><p><l>ssiwan<s n="n"/><s n="m"/></l><r>umbrella<s n="n"/></r></p></e>
+    <e><p><l>acapun<s n="n"/><s n="m"/></l><r>hat<s n="n"/></r></p></e>
+    <e><p><l>aṭṭan<s n="n"/><s n="m"/></l><r>disease<s n="n"/></r></p></e>
+    <e><p><l>leḥcic<s n="n"/><s n="m"/></l><r>grass<s n="n"/></r></p></e>
+    <e><p><l>anagraw<s n="n"/><s n="m"/></l><r>system<s n="n"/></r></p></e>
+    <e><p><l>amagrad<s n="n"/><s n="m"/></l><r>article<s n="n"/></r></p></e>
+    <e><p><l>asigna<s n="n"/><s n="m"/></l><r>cloud<s n="n"/></r></p></e>
+    <e><p><l>anaẓur<s n="n"/><s n="m"/></l><r>artist<s n="n"/></r></p></e>
+    <e><p><l>akamyun<s n="n"/><s n="m"/></l><r>truck<s n="n"/></r></p></e>
+    <e><p><l>tafunast<s n="n"/><s n="f"/></l><r>cow<s n="n"/></r></p></e>
+    <e><p><l>takebbuḍt<s n="n"/><s n="f"/></l><r>jacket<s n="n"/></r></p></e>
+    <e><p><l>sbiṭar<s n="n"/><s n="m"/></l><r>hospital<s n="n"/></r></p></e>
+    <e><p><l>lwaǧeb<s n="n"/><s n="m"/></l><r>duty<s n="n"/></r></p></e>
+    <e><p><l>iɣisem<s n="n"/><s n="m"/></l><r>alcohol<s n="n"/></r></p></e>
+    <e><p><l>jeddi<s n="n"/><s n="m"/></l><r>grandfather<s n="n"/></r></p></e>
+    <e><p><l>lmus<s n="n"/><s n="m"/></l><r>knife<s n="n"/></r></p></e>
+    <e><p><l>amaru<s n="n"/><s n="m"/></l><r>writer<s n="n"/></r></p></e>
+    <e><p><l>ṣṣber<s n="n"/><s n="m"/></l><r>patience<s n="n"/></r></p></e>
+    <e><p><l>tugdut<s n="n"/><s n="f"/></l><r>democracy<s n="n"/></r></p></e>
+    <e><p><l>tiẓri<s n="n"/><s n="m"/></l><r>theory<s n="n"/></r></p></e>
+    <e><p><l>tadamsa<s n="n"/><s n="m"/></l><r>economy<s n="n"/></r></p></e>
+    <e><p><l>ččina<s n="n"/><s n="m"/></l><r>orange<s n="n"/></r></p></e>
+    <e><p><l>ttaṛ<s n="n"/><s n="m"/></l><r>revenge<s n="n"/></r></p></e>
+    <e><p><l>aẓayer<s n="n"/><s n="m"/></l><r>refugee<s n="n"/></r></p></e>
+    <e><p><l>akeddab<s n="n"/><s n="m"/></l><r>liar<s n="n"/></r></p></e>
+    <e><p><l>awtul<s n="n"/><s n="m"/></l><r>rabbit<s n="n"/></r></p></e>
+    <e><p><l>ddellaɛ<s n="n"/><s n="m"/></l><r>watermelon<s n="n"/></r></p></e>
+    <e><p><l>ǧahennama<s n="n"/><s n="m"/></l><r>hell<s n="n"/></r></p></e>
+    <e><p><l>rrbeḥ<s n="n"/><s n="m"/></l><r>success<s n="n"/></r></p></e>
+    <e><p><l>agerdas<s n="n"/><s n="m"/></l><r>degree<s n="n"/></r></p></e>
+    <e><p><l>lgirra<s n="n"/><s n="m"/></l><r>war<s n="n"/></r></p></e>
+    <e><p><l>bab<s n="n"/><s n="m"/></l><r>owner<s n="n"/></r></p></e>
+    <e><p><l>ddheb<s n="n"/><s n="m"/></l><r>gold<s n="n"/></r></p></e>
+    <e><p><l>abeckiḍ<s n="n"/><s n="m"/></l><r>rifle<s n="n"/></r></p></e>
+    <e><p><l>amakar<s n="n"/><s n="m"/></l><r>thief<s n="n"/></r></p></e>
+    <e><p><l>tixutert<s n="n"/><s n="f"/></l><r>importance<s n="n"/></r></p></e>
+    <e><p><l>lmir<s n="n"/><s n="m"/></l><r>mayor<s n="n"/></r></p></e>
+    <e><p><l>setti<s n="n"/><s n="m"/></l><r>grandmother<s n="n"/></r></p></e>
+    <e><p><l>tilin<s n="n"/><s n="m"/></l><r>existence<s n="n"/></r></p></e>
+    <e><p><l>lxaṭer<s n="n"/><s n="m"/></l><r>mood<s n="n"/></r></p></e>
+    <e><p><l>lgaz<s n="n"/><s n="m"/></l><r>gas<s n="n"/></r></p></e>
+    <e><p><l>lmelk<s n="n"/><s n="m"/></l><r>angel<s n="n"/></r></p></e>
+    <e><p><l>tuqqna<s n="n"/><s n="m"/></l><r>connection<s n="n"/></r></p></e>
+    <e><p><l>anesnas<s n="n"/><s n="m"/></l><r>ghost<s n="n"/></r></p></e>
+    <e><p><l>temẓi<s n="n"/><s n="m"/></l><r>childhood<s n="n"/></r></p></e>
+    <e><p><l>aseqqi<s n="n"/><s n="m"/></l><r>soup<s n="n"/></r></p></e>
+    <e><p><l>assaɣ<s n="n"/><s n="m"/></l><r>relationship<s n="n"/></r></p></e>
+    <e><p><l>takurt<s n="n"/><s n="f"/></l><r>ball<s n="n"/></r></p></e>
+    <e><p><l>leḥdaqa<s n="n"/><s n="m"/></l><r>kindness<s n="n"/></r></p></e>
+    <e><p><l>amgired<s n="n"/><s n="m"/></l><r>barley<s n="n"/></r></p></e>
+    <e><p><l>tamacahut<s n="n"/><s n="f"/></l><r>tale<s n="n"/></r></p></e>
+    <e><p><l>lkuca<s n="n"/><s n="m"/></l><r>oven<s n="n"/></r></p></e>
+    <e><p><l>tussna<s n="n"/><s n="m"/></l><r>science<s n="n"/></r></p></e>
+    <e><p><l>aḥbib<s n="n"/><s n="m"/></l><r>boyfriend<s n="n"/></r></p></e>
 </section>
 </dictionary>
 
