@@ -31,6 +31,14 @@
       <cat-item lemma="provide" tags="vblex.pres.p3.sg"/>
       <cat-item lemma="offer" tags="vblex.pres.p3.sg"/>
     </def-cat>
+    <def-cat n="adj_investigative">
+      <cat-item lemma="investigative" tags="adj"/>
+      <cat-item lemma="investigative" tags="adj.*"/>
+    </def-cat>
+    <def-cat n="adj_daily">
+      <cat-item lemma="daily" tags="adj"/>
+      <cat-item lemma="daily" tags="adv"/>
+    </def-cat>
     <def-cat n="verb">
       <cat-item tags="vblex.*"/>
       <cat-item tags="vbser.*"/>
@@ -1906,6 +1914,42 @@
             </out>
           </when>
           <when>
+            <test><equal caseless="yes"><var n="v_gen"/><lit v="tasestant"/></equal></test>
+            <out>
+              <chunk name="nom" case="caseFirstWord">
+                <tags><tag><lit-tag v="SN"/></tag></tags>
+                <lu>
+                  <clip pos="2" side="tl" part="lem"/>
+                  <lit-tag v="n"/>
+                  <clip pos="2" side="tl" part="a_gen"/>
+                  <clip pos="2" side="tl" part="a_num"/>
+                </lu>
+                <b pos="1"/>
+                <lu><lit v="n"/><lit-tag v="pr"/></lu>
+                <b/>
+                <lu><lit v="tasestant"/><lit-tag v="n"/><lit-tag v="f"/><lit-tag v="sg"/><lit-tag v="ann"/></lu>
+              </chunk>
+            </out>
+          </when>
+          <when>
+            <test><equal caseless="yes"><var n="v_gen"/><lit v="ass"/></equal></test>
+            <out>
+              <chunk name="nom" case="caseFirstWord">
+                <tags><tag><lit-tag v="SN"/></tag></tags>
+                <lu>
+                  <clip pos="2" side="tl" part="lem"/>
+                  <lit-tag v="n"/>
+                  <clip pos="2" side="tl" part="a_gen"/>
+                  <clip pos="2" side="tl" part="a_num"/>
+                </lu>
+                <b pos="1"/>
+                <lu><lit v="yal"/><lit-tag v="det"/></lu>
+                <b/>
+                <lu><lit v="ass"/><lit-tag v="n"/><lit-tag v="m"/><lit-tag v="sg"/></lu>
+              </chunk>
+            </out>
+          </when>
+          <when>
             <test><equal><clip pos="1" side="tl" part="a_pos"/><lit-tag v="adv"/></equal></test>
             <out>
               <chunk name="nom" case="caseFirstWord">
@@ -2339,6 +2383,36 @@
           <chunk name="verb" case="caseFirstWord">
             <tags><tag><lit-tag v="SV"/></tag></tags>
             <lu><lit v="efk"/><lit-tag v="vblex"/><lit-tag v="impf"/><lit-tag v="p3"/><lit-tag v="sg"/><lit-tag v="m"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+    <rule comment="REGLA: INVESTIGATIVE -> n tsestant">
+      <pattern>
+        <pattern-item n="adj_investigative"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="n_tsestant" case="caseFirstWord">
+            <tags><tag><lit-tag v="PP"/></tag></tags>
+            <lu><lit v="n"/><lit-tag v="pr"/></lu>
+            <b/>
+            <lu><lit v="tasestant"/><lit-tag v="n"/><lit-tag v="f"/><lit-tag v="sg"/><lit-tag v="ann"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+    <rule comment="REGLA: DAILY -> yal ass">
+      <pattern>
+        <pattern-item n="adj_daily"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="yal_ass" case="caseFirstWord">
+            <tags><tag><lit-tag v="ADV"/></tag></tags>
+            <lu><lit v="yal"/><lit-tag v="det"/></lu>
+            <b/>
+            <lu><lit v="ass"/><lit-tag v="n"/><lit-tag v="m"/><lit-tag v="sg"/></lu>
           </chunk>
         </out>
       </action>
