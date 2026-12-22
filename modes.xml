@@ -91,7 +91,7 @@
         <file name="eng-kab.t3x.bin"/>
       </program>
 
-      <program name="sed -u -E 's/\^([^$\/]+)\$/^\1\/\1$/g'"/>
+      <program name="sed -u -E 's/\^([^$\/]+)\$/^\1\/\1$/g; s/\$ {2,}\^/$ ^/g'"/>
       <program name="cg-proc -n">
         <file name="eng-kab.pregen.rlx.bin"/>
       </program>
