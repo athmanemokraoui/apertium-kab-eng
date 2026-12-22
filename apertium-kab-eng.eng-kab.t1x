@@ -46,6 +46,9 @@
     <def-cat n="prn_rel_which">
       <cat-item lemma="which" tags="prn.rel.*"/>
     </def-cat>
+    <def-cat n="cm_comma">
+      <cat-item tags="cm"/>
+    </def-cat>
     <def-cat n="verb">
       <cat-item tags="vblex.*"/>
       <cat-item tags="vbser.*"/>
@@ -1876,6 +1879,63 @@
       </action>
     </rule>
 
+    <rule comment="REGLA: ADJ , ADJ NOM -> NOM ADJ1 ADJ2">
+      <pattern>
+        <pattern-item n="adj"/>
+        <pattern-item n="cm_comma"/>
+        <pattern-item n="adj"/>
+        <pattern-item n="nom"/>
+      </pattern>
+      <action>
+        <choose>
+          <when>
+            <test><equal><clip pos="4" side="tl" part="a_num"/><lit v=""/></equal></test>
+            <let><clip pos="4" side="tl" part="a_num"/><lit-tag v="sg"/></let>
+          </when>
+        </choose>
+        <choose>
+          <when>
+            <test><equal caseless="yes"><clip pos="3" side="tl" part="lem"/><lit v="tasestant"/></equal></test>
+            <out>
+              <chunk name="nom" case="caseFirstWord">
+                <tags><tag><lit-tag v="SN"/></tag></tags>
+                <lu><clip pos="4" side="tl" part="lem"/><lit-tag v="n"/><clip pos="4" side="tl" part="a_gen"/><clip pos="4" side="tl" part="a_num"/></lu>
+              </chunk>
+              <b/><b/>
+              <chunk name="adj1">
+                <tags><tag><lit-tag v="SA"/></tag></tags>
+                <lu><clip pos="1" side="tl" part="lem"/><lit-tag v="adj"/><clip pos="4" side="tl" part="a_gen"/><clip pos="4" side="tl" part="a_num"/></lu>
+              </chunk>
+              <b/>
+              <chunk name="n_tsestant">
+                <tags><tag><lit-tag v="PP"/></tag></tags>
+                <lu><lit v="n"/><lit-tag v="pr"/></lu>
+                <b/>
+                <lu><lit v="tasestant"/><lit-tag v="n"/><lit-tag v="f"/><lit-tag v="sg"/><lit-tag v="ann"/></lu>
+              </chunk>
+            </out>
+          </when>
+          <otherwise>
+            <out>
+              <chunk name="nom" case="caseFirstWord">
+                <tags><tag><lit-tag v="SN"/></tag></tags>
+                <lu><clip pos="4" side="tl" part="lem"/><lit-tag v="n"/><clip pos="4" side="tl" part="a_gen"/><clip pos="4" side="tl" part="a_num"/></lu>
+              </chunk>
+              <b/><b/>
+              <chunk name="adj1">
+                <tags><tag><lit-tag v="SA"/></tag></tags>
+                <lu><clip pos="1" side="tl" part="lem"/><lit-tag v="adj"/><clip pos="4" side="tl" part="a_gen"/><clip pos="4" side="tl" part="a_num"/></lu>
+              </chunk>
+              <b/>
+              <chunk name="adj2">
+                <tags><tag><lit-tag v="SA"/></tag></tags>
+                <lu><clip pos="3" side="tl" part="lem"/><lit-tag v="adj"/><clip pos="4" side="tl" part="a_gen"/><clip pos="4" side="tl" part="a_num"/></lu>
+              </chunk>
+            </out>
+          </otherwise>
+        </choose>
+      </action>
+    </rule>
     <rule comment="REGLA: ADJ NOM - NOM ADJ">
       <pattern>
         <pattern-item n="adj"/>
