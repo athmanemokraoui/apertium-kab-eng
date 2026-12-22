@@ -46,6 +46,10 @@
     <def-cat n="prn_rel_which">
       <cat-item lemma="which" tags="prn.rel.*"/>
     </def-cat>
+    <def-cat n="nom_feature">
+      <cat-item lemma="feature" tags="n"/>
+      <cat-item lemma="feature" tags="n.*"/>
+    </def-cat>
     <def-cat n="cm_comma">
       <cat-item tags="cm"/>
     </def-cat>
@@ -1874,6 +1878,34 @@
               <lit-tag v="sg"/>
               <clip pos="1" side="tl" part="lemq"/>
             </lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+        <rule comment="REGLA: NOM_FEATURE NOM -> NOM n tɣamsa (feature articles)">
+      <pattern>
+        <pattern-item n="nom_feature"/>
+        <pattern-item n="nom"/>
+      </pattern>
+      <action>
+        <choose>
+          <when>
+            <test><equal><clip pos="2" side="tl" part="a_num"/><lit v=""/></equal></test>
+            <let><clip pos="2" side="tl" part="a_num"/><lit-tag v="sg"/></let>
+          </when>
+        </choose>
+        <out>
+          <chunk name="nom" case="caseFirstWord">
+            <tags><tag><lit-tag v="SN"/></tag></tags>
+            <lu><clip pos="2" side="tl" part="lem"/><lit-tag v="n"/><clip pos="2" side="tl" part="a_gen"/><clip pos="2" side="tl" part="a_num"/></lu>
+          </chunk>
+          <b/>
+          <chunk name="n_tghamsa">
+            <tags><tag><lit-tag v="PP"/></tag></tags>
+            <lu><lit v="n"/><lit-tag v="pr"/></lu>
+            <b/>
+            <lu><lit v="taɣamsa"/><lit-tag v="n"/><lit-tag v="f"/><lit-tag v="sg"/><lit-tag v="ann"/></lu>
           </chunk>
         </out>
       </action>
