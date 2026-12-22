@@ -30,6 +30,10 @@ CASES = [
     ("kab-eng", "ulac", "no"),
     ("kab-eng", "yiwet", "one"),
     ("kab-eng", "acimi", "why"),
+    ("eng-kab", "Without us, you wouldn't have known.", "Lemmer mačči d nekkni, tili ur teẓriḍ ara."),
+    ("eng-kab", "You wouldn't have known.", "Tili ur teẓriḍ ara."),
+    ("eng-kab", "He is a doctor.", "D ṭṭbib."),
+    ("eng-kab", "There is a book on the table.", "Din yili adlis ɣef ṭṭabla."),
 ]
 
 failed = 0

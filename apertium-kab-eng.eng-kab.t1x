@@ -202,6 +202,21 @@
       <cat-item lemma="without" tags="pr"/>
       <cat-item lemma="Without" tags="pr"/>
     </def-cat>
+    <def-cat n="there_adv">
+      <cat-item lemma="there" tags="adv"/>
+      <cat-item lemma="there" tags="adv.*"/>
+      <cat-item lemma="There" tags="adv"/>
+      <cat-item lemma="There" tags="adv.*"/>
+    </def-cat>
+    <def-cat n="prn_p3">
+      <cat-item tags="prn.subj.p3.*"/>
+    </def-cat>
+    <def-cat n="det_ind_a">
+      <cat-item lemma="a" tags="det.ind.*"/>
+      <cat-item lemma="A" tags="det.ind.*"/>
+      <cat-item lemma="an" tags="det.ind.*"/>
+      <cat-item lemma="An" tags="det.ind.*"/>
+    </def-cat>
     <def-cat n="v_pp_any">
       <cat-item tags="vblex.pp"/>
       <cat-item tags="vblex.past"/>
@@ -874,6 +889,47 @@
       </pattern>
       <action>
         <out><chunk name="lemmer_macci_d" case="caseFirstWord"><tags><tag><lit-tag v="ADV"/></tag></tags><lu><get-case-from pos="1"><lit v="lemmer"/></get-case-from><lit-tag v="cnjadv"/></lu><b/><lu><lit v="mačči"/><lit-tag v="adv"/></lu><b/><lu><lit v="d"/><lit-tag v="prt"/></lu><b/><lu><clip pos="2" side="tl" part="whole"/></lu></chunk></out>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: PRN_P3 + BE_PRES + A/AN -> d (nominal predicate, subject dropped)">
+      <pattern>
+        <pattern-item n="prn_p3"/>
+        <pattern-item n="be_pres"/>
+        <pattern-item n="det_ind_a"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="cop_d" case="caseFirstWord">
+            <tags><tag><lit-tag v="PRT"/></tag></tags>
+            <lu><get-case-from pos="1"><lit v="d"/></get-case-from><lit-tag v="prt"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: THERE + BE_PRES_P3_SG -> default output (existential, no copula d)">
+      <pattern>
+        <pattern-item n="there_adv"/>
+        <pattern-item n="be_pres_p3_sg"/>
+      </pattern>
+      <action>
+        <out><chunk name="default" case="caseFirstWord"><tags><tag><lit-tag v="default"/></tag></tags><lu><clip pos="1" side="tl" part="whole"/></lu></chunk><b pos="1"/><chunk name="verb"><tags><tag><lit-tag v="SV"/></tag></tags><lu><clip pos="2" side="tl" part="lemh"/><lit-tag v="vblex"/><lit-tag v="prs"/><lit-tag v="p3"/><lit-tag v="sg"/><lit-tag v="m"/><clip pos="2" side="tl" part="lemq"/></lu></chunk></out>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: BE_PRES_P3_SG + A/AN -> d (nominal predicate)">
+      <pattern>
+        <pattern-item n="be_pres_p3_sg"/>
+        <pattern-item n="det_ind_a"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="cop_d" case="caseFirstWord">
+            <tags><tag><lit-tag v="PRT"/></tag></tags>
+            <lu><lit v="d"/><lit-tag v="prt"/></lu>
+          </chunk>
+        </out>
       </action>
     </rule>
 
