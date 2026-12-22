@@ -39,6 +39,13 @@
       <cat-item lemma="daily" tags="adj"/>
       <cat-item lemma="daily" tags="adv"/>
     </def-cat>
+    <def-cat n="cnj_and">
+      <cat-item lemma="and" tags="cnjcoo"/>
+      <cat-item lemma="And" tags="cnjcoo"/>
+    </def-cat>
+    <def-cat n="prn_rel_which">
+      <cat-item lemma="which" tags="prn.rel.*"/>
+    </def-cat>
     <def-cat n="verb">
       <cat-item tags="vblex.*"/>
       <cat-item tags="vbser.*"/>
@@ -2413,6 +2420,20 @@
             <lu><lit v="yal"/><lit-tag v="det"/></lu>
             <b/>
             <lu><lit v="ass"/><lit-tag v="n"/><lit-tag v="m"/><lit-tag v="sg"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+    <rule comment="REGLA: AND + WHICH (rel) -> yerna">
+      <pattern>
+        <pattern-item n="cnj_and"/>
+        <pattern-item n="prn_rel_which"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="yerna" case="caseFirstWord">
+            <tags><tag><lit-tag v="CNJCOO"/></tag></tags>
+            <lu><lit v="yerna"/><lit-tag v="cnjcoo"/></lu>
           </chunk>
         </out>
       </action>
