@@ -26,6 +26,11 @@
       <cat-item tags="vblex.stat"/>
       <cat-item tags="vblex.stat.*"/>
     </def-cat>
+    <def-cat n="v_efk_impf">
+      <cat-item lemma="provide" tags="vblex.pprs"/>
+      <cat-item lemma="provide" tags="vblex.pres.p3.sg"/>
+      <cat-item lemma="offer" tags="vblex.pres.p3.sg"/>
+    </def-cat>
     <def-cat n="verb">
       <cat-item tags="vblex.*"/>
       <cat-item tags="vbser.*"/>
@@ -2325,6 +2330,19 @@
       </action>
     </rule>
 
+    <rule comment="REGLA: PROVIDE/OFFER (pprs/pres.p3.sg) -> efk impf p3 sg m (yettak)">
+      <pattern>
+        <pattern-item n="v_efk_impf"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="verb" case="caseFirstWord">
+            <tags><tag><lit-tag v="SV"/></tag></tags>
+            <lu><lit v="efk"/><lit-tag v="vblex"/><lit-tag v="impf"/><lit-tag v="p3"/><lit-tag v="sg"/><lit-tag v="m"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
     <rule comment="REGLA: VERB">
       <pattern>
         <pattern-item n="verb"/>
