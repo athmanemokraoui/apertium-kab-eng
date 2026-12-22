@@ -194,6 +194,14 @@
       <cat-item lemma="too" tags="preadv"/>
       <cat-item lemma="too" tags="adv"/>
     </def-cat>
+    <def-cat n="would_any">
+      <cat-item lemma="will" tags="vbmod.past"/>
+      <cat-item lemma="Will" tags="vbmod.past"/>
+    </def-cat>
+    <def-cat n="pr_without">
+      <cat-item lemma="without" tags="pr"/>
+      <cat-item lemma="Without" tags="pr"/>
+    </def-cat>
     <def-cat n="v_pp_any">
       <cat-item tags="vblex.pp"/>
       <cat-item tags="vblex.past"/>
@@ -296,6 +304,7 @@
     <def-var n="v_tense"/>
     <def-var n="v_num"/>
     <def-var n="v_gen"/>
+    <def-var n="v_lem"/>
       <def-var n="v_achal"/>
     <def-var n="v_px"/>
     <def-var n="o_num"/>
@@ -824,6 +833,47 @@
           </or></test><out><chunk name="verb" case="caseFirstWord"><tags><tag><lit-tag v="SV"/></tag></tags><lu><clip pos="3" side="tl" part="lemh"/><lit-tag v="vblex"/><lit-tag v="past"/><clip pos="2" side="tl" part="a_pers"/><var n="v_num"/><var n="v_gen"/><clip pos="3" side="tl" part="lemq"/></lu></chunk></out></when>
           <otherwise><out><chunk name="verb" case="caseFirstWord"><tags><tag><lit-tag v="SV"/></tag></tags><lu><clip pos="3" side="tl" part="lemh"/><lit-tag v="vblex"/><lit-tag v="past"/><clip pos="2" side="tl" part="a_pers"/><var n="v_num"/><clip pos="3" side="tl" part="lemq"/></lu></chunk></out></otherwise>
         </choose>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: PRN + WOULD + NOT + HAVE + V_PP -> tili ur V past ara">
+      <pattern>
+        <pattern-item n="prn"/>
+        <pattern-item n="would_any"/>
+        <pattern-item n="adv_not"/>
+        <pattern-item n="v_have"/>
+        <pattern-item n="v_pp_any"/>
+      </pattern>
+      <action>
+        <choose>
+          <when><test><equal><clip pos="5" side="tl" part="lemh"/><lit v="issin"/></equal></test><let><var n="v_lem"/><lit v="ẓer"/></let></when>
+          <otherwise><let><var n="v_lem"/><clip pos="5" side="tl" part="lemh"/></let></otherwise>
+        </choose>
+        <choose>
+          <when><test><equal><clip pos="1" side="tl" part="a_num"/><lit-tag v="pl"/></equal></test><let><var n="v_num"/><lit-tag v="pl"/></let></when>
+          <otherwise><let><var n="v_num"/><lit-tag v="sg"/></let></otherwise>
+        </choose>
+        <choose>
+          <when><test><equal><clip pos="1" side="tl" part="a_gen"/><lit-tag v="f"/></equal></test><let><var n="v_gen"/><lit-tag v="f"/></let></when>
+          <otherwise><let><var n="v_gen"/><lit-tag v="m"/></let></otherwise>
+        </choose>
+        <choose>
+          <when><test><or>
+            <equal><clip pos="1" side="tl" part="a_pers"/><lit-tag v="p3"/></equal>
+            <and><equal><clip pos="1" side="tl" part="a_pers"/><lit-tag v="p2"/></equal><equal><var n="v_num"/><lit-tag v="pl"/></equal></and>
+          </or></test><out><chunk name="ur" case="caseFirstWord"><tags><tag><lit-tag v="ADV"/></tag></tags><lu><get-case-from pos="1"><lit v="tili"/></get-case-from><lit-tag v="prt"/></lu><b/><lu><lit v="ur"/><lit-tag v="prt"/></lu></chunk><b/><chunk name="verb"><tags><tag><lit-tag v="SV"/></tag></tags><lu><var n="v_lem"/><lit-tag v="vblex"/><lit-tag v="neg"/><clip pos="1" side="tl" part="a_pers"/><var n="v_num"/><var n="v_gen"/><clip pos="5" side="tl" part="lemq"/></lu></chunk><b/><chunk name="ara"><tags><tag><lit-tag v="ADV"/></tag></tags><lu><lit v="ara"/><lit-tag v="prt"/></lu></chunk></out></when>
+          <otherwise><out><chunk name="ur" case="caseFirstWord"><tags><tag><lit-tag v="ADV"/></tag></tags><lu><get-case-from pos="1"><lit v="tili"/></get-case-from><lit-tag v="prt"/></lu><b/><lu><lit v="ur"/><lit-tag v="prt"/></lu></chunk><b/><chunk name="verb"><tags><tag><lit-tag v="SV"/></tag></tags><lu><var n="v_lem"/><lit-tag v="vblex"/><lit-tag v="neg"/><clip pos="1" side="tl" part="a_pers"/><var n="v_num"/><clip pos="5" side="tl" part="lemq"/></lu></chunk><b/><chunk name="ara"><tags><tag><lit-tag v="ADV"/></tag></tags><lu><lit v="ara"/><lit-tag v="prt"/></lu></chunk></out></otherwise>
+        </choose>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: WITHOUT + PRN -> lemmer mačči d PRN">
+      <pattern>
+        <pattern-item n="pr_without"/>
+        <pattern-item n="prn_obj"/>
+      </pattern>
+      <action>
+        <out><chunk name="lemmer_macci_d" case="caseFirstWord"><tags><tag><lit-tag v="ADV"/></tag></tags><lu><get-case-from pos="1"><lit v="lemmer"/></get-case-from><lit-tag v="cnjadv"/></lu><b/><lu><lit v="mačči"/><lit-tag v="adv"/></lu><b/><lu><lit v="d"/><lit-tag v="prt"/></lu><b/><lu><clip pos="2" side="tl" part="whole"/></lu></chunk></out>
       </action>
     </rule>
 
