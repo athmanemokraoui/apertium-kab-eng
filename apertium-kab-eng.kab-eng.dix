@@ -1146,6 +1146,35 @@
     <e r="LR"><p><l>ssexleɛ<s n="vblex"/></l><r>scary<s n="adj"/><s n="sint"/></r></p></e>
     <e r="LR"><p><l>qneɛ<s n="vblex"/></l><r>satisfied<s n="adj"/></r></p></e>
     <e r="LR"><p><l>bbuḥru<s n="vblex"/></l><r>fresh<s n="adj"/><s n="sint"/></r></p></e>
+
+    <!-- Batch 5 auto-extrait (train[:25000], min-dice=0.20, round-trip OK) -->
+    <e><p><l>aggur<s n="n"/><s n="m"/></l><r>month<s n="n"/></r></p></e>
+    <e><p><l>cqu<s n="vblex"/></l><r>interest<s n="vblex"/></r></p></e>
+    <e><p><l>ɛreq<s n="vblex"/></l><r>confuse<s n="vblex"/></r></p></e>
+    <e><p><l>nker<s n="vblex"/></l><r>deny<s n="vblex"/></r></p></e>
+    <e><p><l>sameḥ<s n="vblex"/></l><r>forgive<s n="vblex"/></r></p></e>
+    <e><p><l>ssulef<s n="vblex"/></l><r>allow<s n="vblex"/></r></p></e>
+    <e><p><l>leɛnaya<s n="n"/><s n="f"/></l><r>protection<s n="n"/></r></p></e>
+    <e><p><l>ccṛab<s n="n"/><s n="m"/></l><r>wine<s n="n"/></r></p></e>
+    <e><p><l>jbed<s n="vblex"/></l><r>pull<s n="vblex"/></r></p></e>
+    <e><p><l>cɛel<s n="vblex"/></l><r>light<s n="vblex"/></r></p></e>
+    <e><p><l>ungif<s n="n"/><s n="m"/></l><r>idiot<s n="n"/></r></p></e>
+    <e><p><l>ilem<s n="n"/><s n="m"/></l><r>zero<s n="n"/></r></p></e>
+    <e><p><l>lebda<s n="n"/><s n="m"/></l><r>eternity<s n="n"/></r></p></e>
+    <e><p><l>ḥelli<s n="vblex"/></l><r>earn<s n="vblex"/></r></p></e>
+    <e><p><l>afenǧal<s n="n"/><s n="m"/></l><r>mug<s n="n"/></r></p></e>
+    <e><p><l>xleɛ<s n="vblex"/></l><r>panic<s n="vblex"/></r></p></e>
+    <e><p><l>qeggel<s n="vblex"/></l><r>nap<s n="vblex"/></r></p></e>
+    <e><p><l>ḥkem<s n="vblex"/></l><r>govern<s n="vblex"/></r></p></e>
+    <e><p><l>cebbel<s n="vblex"/></l><r>bother<s n="vblex"/></r></p></e>
+    <e><p><l>aɣmis<s n="n"/><s n="m"/></l><r>newspaper<s n="n"/></r></p></e>
+    <e><p><l>ɣunzu<s n="vblex"/></l><r>ignore<s n="vblex"/></r></p></e>
+    <e><p><l>llebsa<s n="n"/><s n="m"/></l><r>outfit<s n="n"/></r></p></e>
+    <e><p><l>lbabur<s n="n"/><s n="m"/></l><r>boat<s n="n"/></r></p></e>
+    <e><p><l>ixef<s n="n"/><s n="m"/></l><r>chapter<s n="n"/></r></p></e>
+    <e><p><l>kellex<s n="vblex"/></l><r>trick<s n="vblex"/></r></p></e>
+    <e><p><l>lqeḍ<s n="vblex"/></l><r>pick<s n="vblex"/></r></p></e>
+    <e><p><l>ṭṭlam<s n="n"/><s n="m"/></l><r>darkness<s n="n"/></r></p></e>
 </section>
 </dictionary>
 
