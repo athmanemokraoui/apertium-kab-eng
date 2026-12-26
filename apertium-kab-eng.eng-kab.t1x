@@ -50,6 +50,16 @@
       <cat-item lemma="feature" tags="n"/>
       <cat-item lemma="feature" tags="n.*"/>
     </def-cat>
+    <def-cat n="adj_own">
+      <cat-item lemma="own" tags="adj"/>
+      <cat-item lemma="own" tags="adj.*"/>
+    </def-cat>
+    <def-cat n="v_offer_pres_p3sg">
+      <cat-item lemma="offer" tags="vblex.pres.p3.sg"/>
+    </def-cat>
+    <def-cat n="nom_subscriber">
+      <cat-item lemma="subscriber" tags="n.pl"/>
+    </def-cat>
     <def-cat n="cm_comma">
       <cat-item tags="cm"/>
     </def-cat>
@@ -1883,7 +1893,85 @@
       </action>
     </rule>
 
-        <rule comment="REGLA: NOM_FEATURE NOM -> NOM n tɣamsa (feature articles)">
+            <rule comment="REGLA: OFFER SUBSCRIBERS -> yettak-asen i yimeltaɣen-is">
+      <pattern>
+        <pattern-item n="v_offer_pres_p3sg"/>
+        <pattern-item n="nom_subscriber"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="verb" case="caseFirstWord">
+            <tags><tag><lit-tag v="SV"/></tag></tags>
+            <lu><lit v="efk"/><lit-tag v="vblex"/><lit-tag v="impf"/><lit-tag v="p3"/><lit-tag v="sg"/><lit-tag v="m"/><lit-tag v="prn"/><lit-tag v="iobj"/><lit-tag v="p3"/><lit-tag v="pl"/></lu>
+          </chunk>
+          <b/>
+          <chunk name="i_yimeltaghen">
+            <tags><tag><lit-tag v="PP"/></tag></tags>
+            <lu><lit v="i"/><lit-tag v="pr"/></lu>
+            <b/>
+            <lu><lit v="ameltaɣ"/><lit-tag v="n"/><lit-tag v="m"/><lit-tag v="pl"/><lit-tag v="ann"/><lit-tag v="px"/><lit-tag v="p3"/><lit-tag v="sg"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+    <rule comment="REGLA: DET.pos OWN NOM -> NOM-possessif">
+      <pattern>
+        <pattern-item n="det_pos"/>
+        <pattern-item n="adj_own"/>
+        <pattern-item n="nom"/>
+      </pattern>
+      <action>
+        <let><var n="v_px"/><lit v=""/></let>
+        <choose>
+          <when>
+            <test><equal caseless="yes"><clip pos="1" side="sl" part="lem"/><lit v="my"/></equal></test>
+            <let><var n="v_px"/><lit-tag v="px.p1.sg"/></let>
+          </when>
+          <when>
+            <test><equal caseless="yes"><clip pos="1" side="sl" part="lem"/><lit v="our"/></equal></test>
+            <let><var n="v_px"/><lit-tag v="px.p1.pl"/></let>
+          </when>
+          <when>
+            <test><equal caseless="yes"><clip pos="1" side="sl" part="lem"/><lit v="your"/></equal></test>
+            <let><var n="v_px"/><lit-tag v="px.p2.sg.m"/></let>
+          </when>
+          <when>
+            <test><or>
+              <equal caseless="yes"><clip pos="1" side="sl" part="lem"/><lit v="his"/></equal>
+              <equal caseless="yes"><clip pos="1" side="sl" part="lem"/><lit v="her"/></equal>
+              <equal caseless="yes"><clip pos="1" side="sl" part="lem"/><lit v="its"/></equal>
+            </or></test>
+            <let><var n="v_px"/><lit-tag v="px.p3.sg"/></let>
+          </when>
+          <when>
+            <test><equal caseless="yes"><clip pos="1" side="sl" part="lem"/><lit v="their"/></equal></test>
+            <let><var n="v_px"/><lit-tag v="px.p3.pl"/></let>
+          </when>
+        </choose>
+        <choose>
+          <when>
+            <test><equal><clip pos="3" side="tl" part="a_num"/><lit v=""/></equal></test>
+            <let><clip pos="3" side="tl" part="a_num"/><lit-tag v="sg"/></let>
+          </when>
+        </choose>
+        <out>
+          <chunk name="nom" case="caseFirstWord">
+            <tags><tag><lit-tag v="SN"/></tag></tags>
+            <lu><clip pos="3" side="tl" part="lem"/><lit-tag v="n"/><clip pos="3" side="tl" part="a_gen"/><clip pos="3" side="tl" part="a_num"/><var n="v_px"/></lu>
+          </chunk>
+        </out>
+      </action>
+    </rule>
+
+        <rule comment="REGLA: DROP ADJ_OWN (avoid #iman leak)">
+      <pattern>
+        <pattern-item n="adj_own"/>
+      </pattern>
+      <action/>
+    </rule>
+
+    <rule comment="REGLA: NOM_FEATURE NOM -> NOM n tɣamsa (feature articles)">
       <pattern>
         <pattern-item n="nom_feature"/>
         <pattern-item n="nom"/>
