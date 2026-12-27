@@ -1,0 +1,14 @@
+# Known Problems (`apertium-kab-eng`)
+
+Last updated: 2026-12-27 (`main` `db3dd05` + `apertium-kab` `c4b4d97`).
+
+## Frozen benchmark (`tests/frozen_test.tsv`, 5,000 pairs, SEED=42)
+- `eng-kab`: `* = 4 844`, `@ = 3`, `# = 103`, TER = `96.65%`, chrF++ = `20.52`, BLEU = `2.30`
+- `kab-eng`: `* = 6 068`, `@ = 0`, `# = 12`, TER = `89.73%`, chrF++ = `23.11`, BLEU = `3.54`
+
+## Open issues
+- **Thin bidirectional dictionary (`bidix`)**: Open-domain unknown-word rates (`*`) remain high (`4 844` in `eng-kab`, `6 068` in `kab-eng` over 5,000 sentences). New entries are added strictly from verified corpora (`taqbaylit/kabyle-english-TM`, `taqbaylit/kabyle-english-translatewiki`, `taqbaylit/libretranslate-en-kab-suggestions`, and `taqbaylit/tatoeba-en-kab` `train[:25000]`).
+- **Remaining `#` in `kab-eng` (`12`)**: `#Kabyle` (10), `#Kabyle-*nni` (1), `#french` (1) — upstream proper/language-name gaps in `apertium-eng`.
+- **Remaining `#` in `eng-kab` (`103`)**: Main sources include uncountable nouns receiving `<pl>` (`tudert` 7, `tayri` 2), missing plurals (`dqiqa` 5, `asigna` 3), stative verbs emitted as `<adj>` (`ḥmu` 3, `mecṭuḥ` 2), `Verbs_HF` verbs receiving `<prn><obj>` (`nder` 3), and `tira` emitted as `<n><sg>` (2).
+- **Upstream `apertium-eng` gaps**: Words such as `participative` are missing from upstream `apertium-eng`.
+- **`testvoc` and `apertium-regtest`**: Not yet clean/configured (planned for Staging readiness).
