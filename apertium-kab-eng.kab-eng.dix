@@ -1205,6 +1205,9 @@
     <e><p><l>tansa<s n="n"/><s n="f"/></l><r>address<s n="n"/></r></p></e>
     <e><p><l>teɣzi<s n="n"/><s n="f"/></l><r>length<s n="n"/></r></p></e>
     <e r="LR"><p><l>sɣur<s n="pr"/></l><r>from<s n="pr"/></r></p></e>
+    <e><p><l>tiddi<s n="n"/><s n="f"/></l><r>size<s n="n"/></r></p></e>
+    <e><p><l>aseqdec<s n="n"/><s n="m"/></l><r>use<s n="n"/></r></p></e>
+    <e><p><l>ales<s n="vblex"/></l><r>redo<s n="vblex"/></r></p></e>
 </section>
 </dictionary>
 
