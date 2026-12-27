@@ -1,6 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
 <transfer default="chunk">
   <section-def-cats>
+    <def-cat n="pr_prn">
+      <cat-item tags="pr.prn.*" />
+    </def-cat>
     <def-cat n="pr_px">
       <cat-item tags="pr.px.*" />
     </def-cat>
@@ -329,6 +332,53 @@
   </section-def-macros>
 
   <section-rules>
+    <rule comment="REGLA: PR PRN">
+      <pattern>
+        <pattern-item n="pr_prn"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="pr" case="caseFirstWord">
+            <tags><tag><lit-tag v="PP"/></tag></tags>
+            <lu>
+              <clip pos="1" side="tl" part="lemh"/>
+              <lit-tag v="pr"/>
+            </lu>
+          </chunk>
+          <b/>
+        </out>
+        <choose>
+          <when>
+            <test><and>
+              <equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p1"/></equal>
+              <equal><clip pos="1" side="sl" part="a_nbr"/><lit-tag v="sg"/></equal>
+            </and></test>
+            <out><chunk name="prn_obj"><tags><tag><lit-tag v="NP"/></tag></tags><lu><lit v="prpers"/><lit-tag v="prn.obj.p1.mf.sg"/></lu></chunk></out>
+          </when>
+          <when>
+            <test><equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p2"/></equal></test>
+            <out><chunk name="prn_obj"><tags><tag><lit-tag v="NP"/></tag></tags><lu><lit v="prpers"/><lit-tag v="prn.obj.p2.mf.sp"/></lu></chunk></out>
+          </when>
+          <when>
+            <test><and>
+              <equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p3"/></equal>
+              <equal><clip pos="1" side="sl" part="a_nbr"/><lit-tag v="sg"/></equal>
+            </and></test>
+            <out><chunk name="prn_obj"><tags><tag><lit-tag v="NP"/></tag></tags><lu><lit v="prpers"/><lit-tag v="prn.obj.p3.m.sg"/></lu></chunk></out>
+          </when>
+          <when>
+            <test><and>
+              <equal><clip pos="1" side="sl" part="a_pers"/><lit-tag v="p1"/></equal>
+              <equal><clip pos="1" side="sl" part="a_nbr"/><lit-tag v="pl"/></equal>
+            </and></test>
+            <out><chunk name="prn_obj"><tags><tag><lit-tag v="NP"/></tag></tags><lu><lit v="prpers"/><lit-tag v="prn.obj.p1.mf.pl"/></lu></chunk></out>
+          </when>
+          <otherwise>
+            <out><chunk name="prn_obj"><tags><tag><lit-tag v="NP"/></tag></tags><lu><lit v="prpers"/><lit-tag v="prn.obj.p3.mf.pl"/></lu></chunk></out>
+          </otherwise>
+        </choose>
+      </action>
+    </rule>
 
     <rule comment="REGLA: UR + CL + VERB (proclitic negation)">
       <pattern>
