@@ -60,6 +60,9 @@
     <def-cat n="nom_subscriber">
       <cat-item lemma="subscriber" tags="n.pl"/>
     </def-cat>
+    <def-cat n="v_provide_pprs">
+      <cat-item lemma="provide" tags="vblex.pprs"/>
+    </def-cat>
     <def-cat n="cm_comma">
       <cat-item tags="cm"/>
     </def-cat>
@@ -1989,11 +1992,9 @@
             <lu><clip pos="2" side="tl" part="lem"/><lit-tag v="n"/><clip pos="2" side="tl" part="a_gen"/><clip pos="2" side="tl" part="a_num"/></lu>
           </chunk>
           <b/>
-          <chunk name="n_tghamsa">
-            <tags><tag><lit-tag v="PP"/></tag></tags>
-            <lu><lit v="n"/><lit-tag v="pr"/></lu>
-            <b/>
-            <lu><lit v="taɣamsa"/><lit-tag v="n"/><lit-tag v="f"/><lit-tag v="sg"/><lit-tag v="ann"/></lu>
+          <chunk name="adj_alqayan">
+            <tags><tag><lit-tag v="SA"/></tag></tags>
+            <lu><lit v="alqayan"/><lit-tag v="adj"/><clip pos="2" side="tl" part="a_gen"/><clip pos="2" side="tl" part="a_num"/></lu>
           </chunk>
         </out>
       </action>
@@ -2558,6 +2559,20 @@
             </out>
           </otherwise>
         </choose>
+      </action>
+    </rule>
+
+        <rule comment="REGLA: PROVIDE (pprs) -> yettak-d">
+      <pattern>
+        <pattern-item n="v_provide_pprs"/>
+      </pattern>
+      <action>
+        <out>
+          <chunk name="verb" case="caseFirstWord">
+            <tags><tag><lit-tag v="SV"/></tag></tags>
+            <lu><lit v="efk"/><lit-tag v="vblex"/><lit-tag v="impf"/><lit-tag v="p3"/><lit-tag v="sg"/><lit-tag v="m"/><lit-tag v="dir"/><lit-tag v="prox"/></lu>
+          </chunk>
+        </out>
       </action>
     </rule>
 
