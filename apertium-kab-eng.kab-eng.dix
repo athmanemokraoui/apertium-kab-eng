@@ -1194,6 +1194,13 @@
     <e r="RL"><p><l>i<s n="prn"/><s n="rel"/></l><r>which<s n="prn"/><s n="rel"/><s n="an"/><s n="mf"/><s n="sp"/></r></p></e>
     <e r="RL"><p><l>tasestant<s n="n"/><s n="f"/></l><r>investigative<s n="adj"/></r></p></e>
     <e r="RL"><p><l>ass<s n="n"/><s n="m"/></l><r>daily<s n="adj"/></r></p></e>
+    <e><p><l>aḍris<s n="n"/><s n="m"/></l><r>text<s n="n"/></r></p></e>
+    <e><p><l>aqeddac<s n="n"/><s n="m"/></l><r>server<s n="n"/></r></p></e>
+    <e><p><l>tunigin<s n="n"/><s n="f"/></l><r>navigation<s n="n"/></r></p></e>
+    <e><p><l>sit<s n="vblex"/></l><r>tap<s n="vblex"/></r></p></e>
+    <e r="LR"><p><l>amḍan<s n="n"/><s n="m"/></l><r>number<s n="n"/></r></p></e>
+    <e r="LR"><p><l>seqdec<s n="vblex"/></l><r>use<s n="vblex"/></r></p></e>
+    <e><p><l>ticki<s n="cnjsub"/></l><r>when<s n="cnjsub"/></r></p></e>
 </section>
 </dictionary>
 
